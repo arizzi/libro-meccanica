@@ -1,0 +1,48 @@
+name: Compila il PDF di Meccanica
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Scarica il sorgente
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Installa TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-fonts-recommended \
+            texlive-lang-italian \
+            texlive-latex-extra \
+            texlive-pictures \
+            texlive-plain-generic \
+            texlive-science
+
+      - name: Compila il libro e risolvi i riferimenti
+        shell: bash
+        run: |
+          for pass in 1 2 3; do
+            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error meccanica.tex
+          done
+          if grep -Eq 'There were undefined references|Label\(s\) may have changed' meccanica.log; then
+            exit 1
+          fi
+
+      - name: Rendi disponibile il PDF
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: meccanica.pdf
+          archive: false
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,15 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.85]
+\draw[very thick,bookteal,domain=0:5.4,samples=80] plot(\x,{.2*(\x-2)^2+.5});
+\fill (0,1.3) circle (1.8pt) node[left] {$A$};\fill (5.4,2.812) circle (1.8pt) node[right] {$B$};
+\node[bookteal,below] at (2,.5) {$\gamma$};
+\foreach \x/\dx/\dy in {.8/.9/-.432,3/.9/.36,4.4/.65/.624}{
+\pgfmathsetmacro{\yy}{.2*(\x-2)^2+.5}
+\draw[->,very thick,bookgold] (\x,\yy)--++(\dx,\dy) node[pos=1,below right] {$\mathrm d\vec s$};}
+\draw[->,thick,bookterra] (.8,.788)--++(-.3,1.1) node[above] {$\vec F$};
+\draw[->,thick,bookterra] (3,.7)--++(.1,1.2) node[above] {$\vec F$};
+\draw[->,thick,bookterra] (4.4,1.652)--++(1.1,.1) node[right] {$\vec F$};
+\end{tikzpicture}%
+\end{document}

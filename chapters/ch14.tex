@@ -1,0 +1,292 @@
+\chapter{Cuneo mobile e vincoli circolari}\label{c14}\label{reg:lecture14}
+Il secondo principio di Newton permette di descrivere sistemi nei quali i corpi si influenzano attraverso forze di contatto. La difficoltà principale consiste spesso nello scegliere le variabili: un riferimento solidale a un vincolo mobile semplifica la geometria, ma richiede di introdurre le forze d'inerzia. Due applicazioni chiariscono il metodo: un blocco che scivola su un cuneo mobile e un elastico avvolto attorno a una ruota in rotazione.
+
+\section{Cuneo mobile e blocco: il modello fisico}\label{reg:moving-wedge}
+
+Un cuneo di massa $M$ può scorrere su un piano orizzontale. La sua faccia superiore è inclinata di un angolo $\alpha$ rispetto all'orizzontale e scende verso destra. Su di essa è appoggiato un blocco di massa $m$. Tutte le superfici sono lisce: non vi è attrito né fra blocco e cuneo né fra cuneo e piano orizzontale. Si vogliono determinare le accelerazioni dei due corpi rispetto al terreno.
+
+Assumiamo $M>0$, $m>0$ e $0<\alpha<\pi/2$. Il cuneo trasla senza ruotare; il blocco resta in contatto con la faccia inclinata durante il tratto di moto considerato. La gravità è uniforme, di modulo $g$.
+
+\bookfigure{\input{figures/ch14_fig01}}{Il blocco scende rispetto alla rampa mentre il cuneo accelera verso sinistra: i due moti vanno distinti.\label{c14:fig:cuneo}}
+
+
+La massa $m$, attraverso la forza normale di contatto, spinge il cuneo verso sinistra. Di conseguenza il blocco scende su una superficie che, contemporaneamente, si sposta sotto di esso. La sua accelerazione rispetto al terreno non è parallela alla rampa: occorre distinguere il moto del blocco \emph{rispetto al cuneo} dal moto \emph{rispetto al terreno}.
+
+\newpage
+\subsection{Le incognite e la scelta dei riferimenti}
+
+Nel riferimento del terreno il cuneo ha una sola componente di accelerazione, orizzontale. Il blocco ne ha invece due, orizzontale e verticale. Il problema è risolvibile in questo riferimento, ma il vincolo geometrico deve collegare esplicitamente le componenti dei due corpi.
+
+Per il cuneo usiamo il riferimento del terreno e scegliamo l'asse $x$ orizzontale, positivo verso sinistra. Indichiamo con $A$ la sua accelerazione lungo questo asse:
+\[
+\vec a_M=A\,\hat{e}_x.
+\]
+Per il blocco usiamo un riferimento solidale al cuneo, con l'asse $u$ lungo la rampa e positivo verso il basso, e l'asse $v$ perpendicolare alla rampa, positivo verso l'esterno. Il moto relativo si svolge soltanto lungo $u$: se $a$ è l'accelerazione relativa lungo la rampa,
+\[
+\vec a_{m/M}=a\,\hat{e}_u,
+\qquad a_{m/M,v}=0.
+\]
+Questo annullamento riguarda l'accelerazione \emph{relativa} normale alla rampa. Non impone che la componente verticale dell'accelerazione del blocco nel terreno sia nulla.
+
+Il riferimento solidale al cuneo accelera e quindi non è inerziale. Per applicare il secondo principio al blocco in questo riferimento bisogna aggiungere alle forze reali la forza d'inerzia
+\begin{equation}
+\vec F_I=-m\vec a_M.
+\label{c14:eq:inerzia}
+\end{equation}
+Poiché il cuneo accelera verso sinistra, questa forza è diretta verso destra. Il riferimento non ruota: in questo esercizio non compaiono forze centrifughe o di Coriolis.
+
+\section{Diagrammi delle forze ed equazioni del moto}
+
+\subsection{Le forze sul cuneo}
+
+Indichiamo con $N\geq0$ il modulo della forza normale fra blocco e cuneo e con $N_1\geq0$ la reazione del piano orizzontale sul cuneo. Sul cuneo agiscono il peso $Mg$ verso il basso, la reazione $N_1$ verso l'alto e la forza esercitata dal blocco, diretta perpendicolarmente alla rampa verso il basso e verso sinistra.
+
+Le due forze di contatto fra blocco e cuneo hanno lo stesso modulo $N$ e versi opposti, per il terzo principio. Agiscono però su corpi diversi e devono entrare nei rispettivi diagrammi delle forze.
+
+Proiettando sul verso $x$ positivo si ottiene
+\begin{equation}
+N\sin\alpha=MA.
+\label{c14:eq:cuneo}
+\end{equation}
+In verticale il cuneo non accelera e quindi
+\begin{equation}
+N_1-Mg-N\cos\alpha=0.
+\label{c14:eq:terreno}
+\end{equation}
+La seconda equazione serve a trovare $N_1$. Poiché qui si cercano le accelerazioni, $N_1$ può essere eliminata dalle incognite senza svolgere ulteriori calcoli: non compare nelle altre equazioni.
+
+\subsection{Le forze sul blocco nel riferimento del cuneo}
+
+Sul blocco agiscono il peso $m\vec g$ e la normale del cuneo, diretta lungo $+v$. A queste forze reali aggiungiamo la forza d'inerzia~\eqref{c14:eq:inerzia}, orizzontale verso destra.
+
+La componente del peso lungo $u$ è $mg\sin\alpha$, positiva perché favorisce la discesa. Anche la forza d'inerzia ha componente positiva lungo $u$, pari a $mA\cos\alpha$. Pertanto
+\begin{equation}
+mg\sin\alpha+mA\cos\alpha=ma.
+\label{c14:eq:tangente}
+\end{equation}
+Lungo $v$ la normale è positiva, il peso ha componente $-mg\cos\alpha$ e la forza d'inerzia ha componente $+mA\sin\alpha$. Essendo nulla l'accelerazione relativa lungo $v$,
+\begin{equation}
+N-mg\cos\alpha+mA\sin\alpha=0.
+\label{c14:eq:normale}
+\end{equation}
+
+\bookfigure{\input{figures/ch14_fig02}}{I diagrammi si riferiscono a corpi diversi. La forza d'inerzia compare soltanto nel riferimento accelerato usato per il blocco.\label{c14:fig:forze}}
+
+\subsection{Come controllare i segni delle proiezioni}
+
+Il segno meno in $\vec F_I=-m\vec a_M$ stabilisce che la forza d'inerzia è opposta all'accelerazione del riferimento. Dopo averne determinato la direzione, ogni componente va calcolata rispetto al proprio asse. In generale, per un vettore $\vec F$ e un versore $\hat{e}$,
+\[
+F_e=\vec F\cdot\hat{e}=|\vec F|\cos\theta,
+\]
+dove $\theta$ è l'angolo fra \emph{il vettore effettivo} e il verso positivo dell'asse. La componente è negativa quando questo angolo è ottuso. Il modulo è sempre non negativo: il segno della componente è contenuto nel coseno.
+
+Qui la forza d'inerzia punta a destra e forma un angolo acuto sia con $+u$ sia con $+v$. Le sue due componenti sono quindi positive. Trasferire automaticamente il segno meno della definizione nelle proiezioni porterebbe a un errore: la direzione opposta è già stata utilizzata nel disegno del vettore.
+
+\section{Soluzione del sistema e significato dei risultati}
+
+Dalle equazioni~\eqref{c14:eq:cuneo},~\eqref{c14:eq:tangente} e~\eqref{c14:eq:normale} restano tre incognite: $N$, $A$ e $a$.
+
+\subsection{Accelerazione del cuneo}
+
+Ricaviamo la normale dalla prima equazione:
+\[
+N=\frac{MA}{\sin\alpha}.
+\]
+Sostituendo nella proiezione normale del blocco,
+\[
+\frac{MA}{\sin\alpha}-mg\cos\alpha+mA\sin\alpha=0.
+\]
+Raccogliendo $A$ e moltiplicando numeratore e denominatore per $\sin\alpha$ si trova
+\begin{equation}
+\boxed{A=\frac{mg\sin\alpha\cos\alpha}{M+m\sin^2\alpha}}.
+\label{c14:eq:A}
+\end{equation}
+Nell'intervallo di angoli considerato tutte le quantità sono positive. Il cuneo accelera dunque verso sinistra, in accordo con il diagramma delle forze.
+
+\subsection{Accelerazione relativa del blocco}
+
+Dividiamo~\eqref{c14:eq:tangente} per $m$:
+\[
+a=g\sin\alpha+A\cos\alpha.
+\]
+Inserendo~\eqref{c14:eq:A} si ottiene
+\begin{align*}
+a&=g\sin\alpha+
+\frac{mg\sin\alpha\cos^2\alpha}{M+m\sin^2\alpha}\\
+&=\frac{g\sin\alpha\left(M+m\sin^2\alpha+m\cos^2\alpha\right)}
+{M+m\sin^2\alpha}.
+\end{align*}
+L'identità $\sin^2\alpha+\cos^2\alpha=1$ consente di semplificare il numeratore:
+\begin{equation}
+\boxed{a=\frac{g(M+m)\sin\alpha}{M+m\sin^2\alpha}}.
+\label{c14:eq:a}
+\end{equation}
+Per $0<\alpha<\pi/2$ si ha $a>g\sin\alpha$: rispetto al cuneo il blocco scende con un'accelerazione maggiore di quella che avrebbe su un piano inclinato fisso. Nel riferimento accelerato questo aumento è descritto dalla componente tangenziale della forza d'inerzia.
+
+\subsection{La normale e il mantenimento del contatto}
+
+Come controllo del vincolo, sostituendo~\eqref{c14:eq:A} in~\eqref{c14:eq:normale} si ricava
+\begin{equation}
+N=mg\cos\alpha-mA\sin\alpha
+=\frac{mMg\cos\alpha}{M+m\sin^2\alpha}.
+\label{c14:eq:N}
+\end{equation}
+La normale è positiva nel dominio considerato: l'ipotesi di contatto è coerente. Inoltre $N_1=Mg+N\cos\alpha>0$, quindi anche il cuneo resta appoggiato al piano orizzontale. Questi risultati valgono finché il blocco si trova sulla faccia inclinata, prima di raggiungerne un bordo.
+
+\section{Dall'accelerazione relativa a quella assoluta}
+
+Il risultato~\eqref{c14:eq:a} descrive il moto del blocco rispetto alla rampa. Per rispondere alla domanda sulle accelerazioni rispetto al terreno serve ancora una composizione vettoriale.
+
+Se due riferimenti differiscono per una traslazione, senza rotazione relativa degli assi, la posizione di un punto $P$ si scrive
+\[
+\vec r_{P/\mathcal A}=
+\vec r_{P/\mathcal B}+\vec r_{\mathcal B/\mathcal A}.
+\]
+Derivando una e due volte rispetto al medesimo tempo si ottengono
+\begin{align}
+\vec v_{P/\mathcal A}&=\vec v_{P/\mathcal B}+\vec v_{\mathcal B/\mathcal A},\\
+\vec a_{P/\mathcal A}&=\vec a_{P/\mathcal B}+\vec a_{\mathcal B/\mathcal A}.
+\label{c14:eq:composizione}
+\end{align}
+La relazione cinematica~\eqref{c14:eq:composizione} è valida anche se il riferimento traslante accelera. L'equivalenza fra la forma delle leggi dinamiche nei riferimenti inerziali richiede invece una velocità relativa costante; qui si è introdotta la forza d'inerzia proprio perché il riferimento del cuneo accelera.
+
+Applicando la composizione al nostro problema,
+\begin{equation}
+\vec a_{m/\mathrm{terra}}=a\,\hat{e}_u+A\,\hat{e}_x.
+\label{c14:eq:assoluta}
+\end{equation}
+La somma di un vettore verso il basso a destra e di un vettore orizzontale verso sinistra produce una direzione più inclinata rispetto all'orizzontale.
+
+\bookfigure{\input{figures/ch14_fig03}}{La somma vettoriale dell'accelerazione relativa e di quella del cuneo dà l'accelerazione assoluta del blocco.\label{c14:fig:composizione}}
+
+
+Manteniamo $x$ positivo a sinistra e scegliamo $y$ positivo verso il basso. Poiché
+\[
+\hat{e}_u=-\cos\alpha\,\hat{e}_x
++\sin\alpha\,\hat{e}_y,
+\]
+le componenti assolute sono
+\begin{equation}
+\boxed{a_{m,x}=-a\cos\alpha+A,
+\qquad a_{m,y}=a\sin\alpha}.
+\label{c14:eq:componenti}
+\end{equation}
+Sostituendo i risultati già trovati e semplificando,
+\begin{equation}
+\boxed{
+ a_{m,x}=-\frac{Mg\sin\alpha\cos\alpha}{M+m\sin^2\alpha},
+ \qquad
+ a_{m,y}=\frac{g(M+m)\sin^2\alpha}{M+m\sin^2\alpha}}
+\label{c14:eq:esplicite}
+\end{equation}
+Il segno negativo della prima componente indica un'accelerazione verso destra, perché $x$ era stato scelto verso sinistra. La seconda è positiva e indica un'accelerazione verso il basso.
+
+\subsection{Controlli e interpretazione}
+
+Le seguenti verifiche permettono di controllare indipendentemente i risultati.
+
+\textbf{Dimensioni.} In~\eqref{c14:eq:A},~\eqref{c14:eq:a} e~\eqref{c14:eq:esplicite} il rapporto fra masse è adimensionale e l'unica scala di accelerazione è $g$. La normale~\eqref{c14:eq:N} ha invece le dimensioni di una forza.
+
+\textbf{Cuneo molto pesante.} Se $M\gg m$, il cuneo accelera pochissimo: $A\to0$, mentre $a\to g\sin\alpha$. Si recupera il piano inclinato praticamente fisso.
+
+\textbf{Blocco molto pesante rispetto al cuneo.} Per $m/M\to\infty$, ad angolo fissato nell'intervallo aperto, le componenti assolute tendono a $a_{m,x}\to0$ e $a_{m,y}\to g$. Il blocco tende alla caduta verticale mentre il cuneo si sposta verso sinistra. Si tratta di un limite del modello con masse positive, non di una sostituzione $M=0$ nelle ipotesi fisiche.
+
+\textbf{Bilancio orizzontale del sistema.} Non vi sono forze esterne orizzontali; quindi deve risultare $MA+ma_{m,x}=0$. Inserendo~\eqref{c14:eq:A} e~\eqref{c14:eq:esplicite}, i due contributi si cancellano.
+
+\textbf{Direzione del moto.} Indicando con $\beta$ l'inclinazione dell'accelerazione assoluta rispetto all'orizzontale verso destra,
+\[
+\tan\beta=\frac{a_{m,y}}{|a_{m,x}|}
+=\frac{M+m}{M}\tan\alpha,
+\]
+quindi $\beta>\alpha$. Se il sistema parte da fermo, la velocità e lo spostamento del blocco hanno questa stessa direzione durante il moto ad accelerazione costante. Con condizioni iniziali generiche, la direzione della traiettoria va invece determinata anche dalle velocità iniziali.
+
+\section{Un elastico su una ruota: tensione e distacco}\label{reg:elastic-wheel}
+
+Un elastico omogeneo ha lunghezza naturale $L$, massa $m$ e costante elastica $K$. Viene avvolto attorno a una ruota di raggio $R$, in modo che la sua lunghezza sia $2\pi R$. Si confrontano stati successivi nei quali la ruota e l'elastico ruotano insieme con velocità angolare uniforme di modulo $\omega$, al crescere di questo parametro. Si cerca la condizione oltre la quale l'elastico perde il contatto con la ruota.
+
+Si considera un elastico sottile, nel regime della legge di Hooke, con deformazione e tensione uniformi. Il bilancio seguente considera gli effetti radiali della rotazione e della tensione, trascurando il peso. Il parametro $K$ è la costante dell'elastico completo, con unità $\mathrm{N/m}$.
+
+\subsection{L'allungamento determina la tensione}
+
+L'elastico deve essere teso già quando avvolge la ruota:
+\begin{equation}
+2\pi R>L.
+\label{c14:eq:teso}
+\end{equation}
+L'allungamento totale è $2\pi R-L$. La legge elastica fornisce il modulo della tensione
+\begin{equation}
+\boxed{T=K(2\pi R-L)}.
+\label{c14:eq:tensione}
+\end{equation}
+Questa tensione è una forza tangente all'elastico in ciascuna sezione. Non è diretta radialmente; la sua risultante su un piccolo arco diventa radiale perché le tangenti alle due estremità hanno direzioni diverse.
+
+\subsection{Un elemento infinitesimo di elastico}
+
+Consideriamo un arco che sottende un angolo infinitesimo $d\theta>0$. La sua lunghezza è
+\[
+dl=R\,d\theta.
+\]
+Per omogeneità, la massa per unità di lunghezza \emph{nella configurazione allungata} vale $m/(2\pi R)$. La massa dell'arco è dunque
+\begin{equation}
+dm=\frac{m}{2\pi R}dl=\frac{m}{2\pi}\,d\theta.
+\label{c14:eq:dm}
+\end{equation}
+Non si deve usare la lunghezza naturale $L$ al denominatore insieme all'elemento allungato $dl$: densità lineare ed elemento di lunghezza devono riferirsi alla stessa configurazione.
+
+\bookfigure{\input{figures/ch14_fig04}}{Sul piccolo arco le tensioni sono tangenti e la loro
+risultante punta verso il centro. La freccia verso l'esterno somma la
+normale della ruota e la forza centrifuga del riferimento rotante.\label{c14:fig:elastico}}
+
+
+Le componenti tangenziali delle due tensioni si annullano per simmetria.
+Le componenti radiali puntano entrambe verso il centro. Il modulo totale è
+\[
+2T\sin\!\left(\frac{d\theta}{2}\right).
+\]
+Poiché $\sin(d\theta/2)=d\theta/2+O(d\theta^3)$, al primo ordine si ottiene
+\begin{equation}
+dF_{T,\mathrm{in}}=T\,d\theta.
+\label{c14:eq:radialeT}
+\end{equation}
+
+\subsection{Il riferimento rotante e la soglia di distacco}
+
+Nel riferimento solidale alla ruota l'elemento è fermo. La forza centrifuga è diretta verso l'esterno e ha modulo
+\begin{equation}
+dF_c=dm\,\omega^2R
+=\frac{mR\omega^2}{2\pi}\,d\theta.
+\label{c14:eq:centrifuga}
+\end{equation}
+Non compare un contributo di Coriolis perché, finché l'elastico coruota senza scorrere, la sua velocità relativa è nulla; la velocità angolare costante esclude inoltre il termine d'inerzia dovuto all'accelerazione angolare.
+
+Indichiamo con $dN$ la reazione normale della ruota sull'arco, positiva verso l'esterno. Il contatto esterno permette alla ruota di spingere l'elastico, non di tirarlo: deve essere $dN\geq0$. Il bilancio radiale nel riferimento rotante è
+\[
+dN+dF_c-T\,d\theta=0.
+\]
+Ne segue
+\begin{equation}
+dN=\left[T-\frac{mR\omega^2}{2\pi}\right]d\theta.
+\label{c14:eq:reazione}
+\end{equation}
+Al crescere di $\omega$ la reazione richiesta diminuisce. Quando si annulla si raggiunge la soglia del contatto. Per velocità superiori, il vincolo richiederebbe una reazione diretta verso l'interno, che la ruota non può esercitare: l'elastico si stacca.
+
+Usando~\eqref{c14:eq:tensione}, il criterio di distacco è
+\begin{equation}
+\boxed{\frac{mR\omega^2}{2\pi}>K(2\pi R-L)}.
+\label{c14:eq:distacco}
+\end{equation}
+La velocità angolare critica si può quindi esprimere come
+\begin{equation}
+\boxed{\omega_{\mathrm{crit}}=
+\sqrt{\frac{2\pi K(2\pi R-L)}{mR}}}.
+\label{c14:eq:critica}
+\end{equation}
+Per $0\leq\omega<\omega_{\mathrm{crit}}$ il modello ammette contatto con reazione positiva; all'uguaglianza la reazione è nulla; per $\omega>\omega_{\mathrm{crit}}$ il contatto non è più sostenibile. La condizione~\eqref{c14:eq:teso} garantisce che il radicando sia positivo. Il limite di distacco è un limite del vincolo, distinto da un eventuale limite di rottura del materiale.
+
+\subsection{La stessa condizione nel laboratorio}
+
+Nel riferimento del terreno l'elemento percorre una circonferenza e accelera verso il centro. Scegliendo positivo il verso radiale esterno, il secondo principio dà
+\[
+dN-T\,d\theta=-dm\,\omega^2R.
+\]
+Inserendo~\eqref{c14:eq:dm} si ritrova precisamente~\eqref{c14:eq:reazione}. In questo riferimento non si aggiunge la forza centrifuga: la forza centripeta è il nome della risultante reale diretta verso il centro. Nel riferimento rotante si descrive invece l'equilibrio relativo includendo la forza d'inerzia centrifuga. Le due descrizioni conducono allo stesso criterio fisico.

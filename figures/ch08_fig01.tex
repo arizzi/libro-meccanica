@@ -1,0 +1,12 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.9]
+\coordinate(O) at (0,0);\coordinate(Q) at (5,0);\coordinate(P) at (3,3);
+\draw[->,very thick,blue!70!black] (O)--(P) node[midway,left] {$\vec r_P$};
+\draw[->,very thick,orange!85!black] (O)--(Q) node[midway,below] {$\vec r_{O'}$};
+\draw[->,very thick] (Q)--(P) node[midway,right] {$\vec r'_P$};
+\foreach \p/\lab/\pos in {O/O/below left,Q/O'/below right,P/P/above}{\fill(\p) circle (2pt) node[\pos] {$\lab$};}
+\draw[->] (O)--(1,0);\draw[->] (O)--(0,1);\draw[->] (Q)--(6,0);\draw[->] (Q)--(5,1);
+\end{tikzpicture}%
+\end{document}

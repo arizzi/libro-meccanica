@@ -1,0 +1,15 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.85]
+\begin{scope}
+\draw[->] (-2.2,0)--(2,0) node[right] {$x$};\draw[->] (0,-.4)--(0,3.7) node[above] {$y$};
+\draw[thick,blue!65!black,domain=-2:1.25,samples=70] plot(\x,{exp(\x)});
+\fill (0,1) circle(1.5pt) node[left] {$1$};\node at (1.1,2.4) {$e^x$};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\draw[->] (-.4,0)--(4,0) node[right] {$x$};\draw[->] (0,-2)--(0,2) node[above] {$y$};
+\draw[thick,blue!65!black,domain=.15:3.8,samples=70] plot(\x,{ln(\x)});
+\fill (1,0) circle(1.5pt) node[below right] {$1$};\node at (2.6,1.65) {$\ln x$};
+\end{scope}\end{tikzpicture}%
+\end{document}

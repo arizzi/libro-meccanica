@@ -1,0 +1,12 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.9]
+\coordinate(P) at (0,0);\coordinate(T) at (4,0);\coordinate(A) at (4,2.5);
+\draw[->,very thick,blue!70!black] (P)--(T) node[midway,below] {$a_T\hat\theta$};
+\draw[->,very thick,orange!85!black] (T)--(A) node[midway,right] {$-a_c\hat\rho$};
+\draw[->,very thick] (P)--(A) node[midway,above left] {$\vec a$};
+\draw[->] (1,0) arc(0:32:1);\node at (1.3,.32) {$\beta$};
+\draw (3.7,0)--(3.7,.3)--(4,.3);\draw[->,dashed] (0,-.55)--(2,-.55) node[right] {$\vec v\parallel\hat\theta$};
+\end{tikzpicture}%
+\end{document}

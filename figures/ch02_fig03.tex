@@ -1,0 +1,13 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.95]
+\begin{scope}
+\draw[->] (-2,0)--(2.2,0) node[right] {$x$};\draw[->] (0,-1.9)--(0,2) node[above] {$y$};\draw (0,0) circle(1.6);
+\draw[thick,blue!65!black,->] (0,0)--(1.131,1.131) node[midway,above left] {$R$};
+\draw[dashed] (1.131,0)--(1.131,1.131)--(0,1.131);
+\draw[->] (.5,0) arc(0:45:.5) node[midway,right] {$\theta$};
+\node[below] at (.8,0) {$R\cos\theta$};\node[left] at (0,1.13) {$R\sin\theta$};
+\end{scope}
+\end{tikzpicture}%
+\end{document}

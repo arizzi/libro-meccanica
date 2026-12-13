@@ -1,0 +1,15 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,line width=.8pt,font=\small]
+
+\fill[blue!6] (1,-.8) rectangle (5,1.2);\draw[thick] (1,-.8)--(1,1.2);\draw[thick] (5,-.8)--(5,1.2);
+\draw[->] (-1,0)--(7,0) node[right]{$x$};
+\draw[->,thick,blue!65!black] (-.7,.65)--(.7,.65) node[midway,above]{$v_0$};
+\draw[->,thick,blue!65!black] (5.2,.65)--(6.1,.65) node[midway,above]{$v_1$};
+\fill (3,.15) circle (.12);\draw[->,thick] (3,.15)--(1.7,.15) node[midway,below]{$\vec F_r$};
+\node[below] at (1,-.8) {$0$};\node[below] at (5,-.8) {$H$};
+\draw[<->] (1,1.6)--(5,1.6) node[midway,above]{$H$};
+
+\end{tikzpicture}%
+\end{document}

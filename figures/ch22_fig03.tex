@@ -1,0 +1,28 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[pattern=north east lines,pattern color=booknavy!42]
+  (-.18,0) rectangle (0,3.54);
+\fill[pattern=north east lines,pattern color=booknavy!42]
+  (0,-.18) rectangle (4.38,0);
+\draw[booknavy,thick] (0,3.54)--(0,0)--(4.38,0);
+\coordinate (O) at (1.55,1.55);
+\coordinate (A) at (1.55,0);
+\coordinate (B) at (0,1.55);
+\draw[booknavy,thick,fill=bookteal!8] (O) circle (1.55);
+\fill[booknavy] (O) circle (2pt) node[above left] {$O$};
+\draw[->,very thick,bookteal] (A)--++(0,.82) node[left=3pt] {$\vec N_1$};
+\draw[->,very thick,bookteal] (B)--++(.81,0) node[above] {$\vec N_2$};
+\draw[->,very thick,bookterra] (A)--++(-1.11,0) node[below] {$\vec f_1$};
+\draw[->,very thick,bookterra] (B)--++(0,1.07) node[left] {$\vec f_2$};
+\draw[->,thick,booknavy] (O)--++(0,-.56) node[right] {$m\vec g$};
+\draw[booknavy!65,densely dashed] (O)--(2.84,.687)
+  node[pos=.69,above right] {$R$};
+\draw[->,very thick,bookterra] (2.51,1.55)
+  arc[start angle=0,end angle=90,radius=.96];
+\node[bookterra,above right] at (2.06,2.44) {$\omega_0$};
+\draw[->,booknavy] (3.61,.64)--++(.57,0) node[right] {$x$};
+\draw[->,booknavy] (3.61,.64)--++(0,.57) node[above] {$y$};
+\end{tikzpicture}%
+\end{document}

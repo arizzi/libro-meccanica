@@ -1,0 +1,24 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.84,
+spring/.style={thick,decorate,decoration={coil,aspect=.5,segment length=5pt,amplitude=3pt}}]
+\foreach \y/\x/\col/\captiontext in {0/2.8/bookteal/finale,2/5.2/booknavy/a riposo,4/9.3/bookterra/iniziale}{
+\begin{scope}[yshift=\y cm]
+\fill[pattern=north east lines,pattern color=booknavy!35] (0,-.15) rectangle (10.6,0);
+\draw[booknavy] (0,0)--(10.6,0);
+\fill[pattern=north east lines,pattern color=booknavy!50] (-.2,-.15) rectangle (0,1.1);
+\draw[thick,booknavy] (0,0)--(0,1.1);
+\draw[spring,\col] (0,.35)--(\x,.35);
+\draw[thick,\col,fill=\col!9] (\x,0) rectangle ++(.65,.7);
+\node[\col] at ({\x+.325},.35) {$m$};
+\node[above,\col] at ({\x+.325},.8) {\captiontext};
+\draw[<->,\col] (0,-.45)--(\x,-.45);
+\end{scope}}
+\node[fill=white,inner sep=1pt] at (1.4,-.45) {$d$};
+\node[fill=white,inner sep=1pt] at (2.6,1.55) {$\ell_0$};
+\node[fill=white,inner sep=1pt] at (4.65,3.55) {$D$};
+\draw[->,bookterra,thick] (8.8,4.95)--(7,4.95);
+\draw[->] (10.6,0)--(11.1,0) node[right] {$x$};
+\end{tikzpicture}%
+\end{document}

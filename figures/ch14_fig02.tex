@@ -1,0 +1,20 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.88]
+\node[above,font=\bfseries,align=center,text width=4.6cm] at (0,2.1) {Cuneo\\riferimento del terreno};
+\draw[draw=booknavy,fill=booklight] (-.5,-.3)--(-.5,.335085)--(.6,-.3)--cycle;
+\draw[->,very thick] (0,0)--(0,-1.5) node[right] {$M\vec g$};
+\draw[->,very thick,bookteal] (0,0)--(0,1.6) node[right] {$\vec N_1$};
+\draw[->,very thick,bookterra] (0,0)--(-.8,-1.38564) node[left] {$-\vec N$};
+\begin{scope}[xshift=6cm]
+\node[above,font=\bfseries,align=center,text width=4.6cm] at (0,2.1) {Blocco\\riferimento del cuneo};
+\draw[draw=booknavy,fill=bookgold!65] (-.22,-.22) rectangle (.22,.22);
+\draw[->,very thick] (0,0)--(0,-1.5) node[right] {$m\vec g$};
+\draw[->,very thick,bookteal] (0,0)--(.8,1.38564) node[right] {$\vec N$};
+\draw[->,very thick,bookterra] (0,0)--(1.8,0) node[right] {$\vec F_I$};
+\draw[->,booknavy!45] (-1.2,.2)--(-.3,-.31962) node[below] {$u$};
+\draw[->,booknavy!45] (-1.2,.2)--(-.7,1.066) node[above] {$v$};
+\end{scope}
+\end{tikzpicture}%
+\end{document}

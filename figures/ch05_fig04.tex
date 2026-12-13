@@ -1,0 +1,21 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.95]
+\fill[booklight!35] (.65,-4.25) rectangle (3.35,-.25);
+\draw[booknavy!30] (.65,-.25)--(.65,-4.25) (3.35,-.25)--(3.35,-4.25);
+\fill[white] (1,-2.36103) rectangle (3,-3.5);
+\draw[very thick,bookteal] (1,-2.36103)--(3,-2.36103)--(3,-3.5)--(1,-3.5)--cycle;
+\draw[booknavy,line width=1pt] (.85,-3.58)--(3.15,-3.58);
+\pic[scale=.42] at (2,-.126) {book pot};
+\pic[scale=.34,opacity=.65] at (2,-2.46303) {book pot};
+\pic[scale=.34,opacity=.65] at (2,-3.602) {book pot};
+\fill[booknavy] (2,0) circle (1.4pt);\node[above] at (2,.85) {rilascio};
+\fill[booknavy] (2,-2.36103) circle (1.4pt);\fill[booknavy] (2,-3.5) circle (1.4pt);
+\node[left] at (1,-2.36103) {$t_1$};\node[left] at (1,-3.5) {$t_2$};
+\draw[<->] (3.7,-2.36103)--(3.7,-3.5) node[midway,right] {$h=2\,\mathrm m$};
+\draw[<->] (5.25,0)--(5.25,-3.5) node[midway,right] {$H$};
+\draw[->] (0,0)--(0,-4.3) node[below] {$y$};
+\draw[->,thick] (2.85,-.65)--(2.85,-1.4) node[right] {$\vec g$};
+\end{tikzpicture}%
+\end{document}

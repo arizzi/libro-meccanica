@@ -1,0 +1,300 @@
+\chapter{Quantità di moto, impulso e urti}\label{c19}
+\label{reg:lecture19}
+\begingroup
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt minus 1pt}
+
+L'energia descrive con un numero lo stato di moto di un sistema. La quantità
+di moto aggiunge un'informazione essenziale: la direzione del moto. Il suo
+bilancio permette di collegare lo stato precedente e quello successivo a
+un'interazione anche quando non conosciamo l'andamento delle forze durante
+l'interazione stessa. Questo è particolarmente utile nello studio degli urti.
+
+\section{Dal punto materiale al sistema}\label{reg:c19-momentum}
+Per un punto materiale di massa costante $m$, la \textbf{quantità di moto} è
+il vettore
+\begin{equation}
+\vec p=m\vec v,\qquad [p]=\mathrm{kg\,m/s}.
+\end{equation}
+Ha la direzione e il verso della velocità. In un riferimento inerziale,
+derivando rispetto al tempo e applicando il secondo principio:
+\begin{equation}
+\frac{d\vec p}{dt}=m\frac{d\vec v}{dt}=m\vec a=\vec F_r.
+\end{equation}
+La relazione $\vec F_r=d\vec p/dt$ è dunque una forma del secondo principio
+per il punto materiale. L'ipotesi di massa costante è parte della derivazione:
+un sistema che scambia materia richiede un bilancio che tenga conto anche
+della quantità di moto trasportata dalla materia entrante o uscente.
+
+Consideriamo ora un sistema costituito da $N$ punti di masse costanti $m_i$.
+Indichiamo con $M=\sum_i m_i$ la massa totale e con $\vec P$ la quantità di
+moto totale:
+\begin{equation}
+\vec P=\sum_{i=1}^{N}\vec p_i=\sum_{i=1}^{N}m_i\vec v_i.
+\end{equation}
+La definizione di centro di massa, già introdotta nello studio dei sistemi,
+fornisce
+\[
+M\vec R_{\mathrm{CM}}=\sum_i m_i\vec r_i.
+\]
+Derivando, poiché tutte le masse sono costanti, si ricava
+\begin{equation}
+\boxed{\vec P=M\vec V_{\mathrm{CM}}.}\label{c19:p-cm}
+\end{equation}
+La quantità di moto totale dipende quindi dalla velocità del centro di massa,
+anche se i punti hanno moti relativi molto diversi fra loro.
+
+Derivando ancora e sommando le equazioni di Newton dei singoli punti,
+le forze interne si cancellano a coppie per il principio di azione e reazione.
+Rimangono soltanto le forze esercitate da corpi esterni al sistema:
+\begin{equation}
+\boxed{\frac{d\vec P}{dt}=M\vec a_{\mathrm{CM}}
+=\vec F_{\mathrm{ext}}.}\label{c19:cardinal}
+\end{equation}
+Questa è la \textbf{prima equazione cardinale} dei sistemi meccanici.
+La scelta del sistema è decisiva: la forza scambiata da due corpi è interna
+se entrambi appartengono al sistema, esterna se ne includiamo uno soltanto.
+La cancellazione delle forze interne non implica che il loro lavoro totale
+sia nullo, come mostrano gli esempi energetici dei capitoli precedenti.
+
+\section{Conservazione e componenti cartesiane}\label{reg:c19-conservation}
+Se la risultante esterna è nulla durante un intervallo,
+\begin{equation}
+\vec F_{\mathrm{ext}}=\vec0
+\quad\Longrightarrow\quad
+\frac{d\vec P}{dt}=\vec0
+\quad\Longrightarrow\quad
+\vec P=\text{costante}.
+\end{equation}
+Non occorre che ciascuna forza esterna sia nulla: è la loro somma vettoriale
+a dover annullarsi. In queste condizioni anche $\vec V_{\mathrm{CM}}$ è
+costante, mentre le velocità dei singoli punti possono cambiare per effetto
+delle interazioni interne.
+
+In assi cartesiani fissi l'equazione vettoriale equivale a tre equazioni:
+\begin{equation}
+F_{\mathrm{ext},x}=\frac{dP_x}{dt},\qquad
+F_{\mathrm{ext},y}=\frac{dP_y}{dt},\qquad
+F_{\mathrm{ext},z}=\frac{dP_z}{dt}.
+\end{equation}
+La conservazione può dunque valere per una sola componente. Se, per esempio,
+$F_{\mathrm{ext},x}=0$, allora $P_x$ è costante anche se la risultante esterna
+ha una componente verticale non nulla. È sempre necessario specificare la
+direzione lungo la quale si applica la conservazione.
+
+Questo distingue il bilancio della quantità di moto dai bilanci energetici.
+L'energia è scalare: ogni bilancio energetico fornisce un'equazione scalare.
+Le relazioni $\Delta K=\mathcal L_{\mathrm{tot}}$,
+$\Delta U=-\mathcal L_{\mathrm{cons}}$ e
+$\Delta E=\mathcal L_{\mathrm{non\ cons}}$ non sono, in generale, leggi di
+conservazione dell'energia meccanica. Quest'ultima si conserva quando
+$\mathcal L_{\mathrm{non\ cons}}=0$. La conservazione di $\vec P$ e quella
+di $E$ richiedono condizioni diverse e vanno verificate separatamente.
+
+\section{Impulso di una forza}\label{reg:c19-impulse}
+Si chiama \textbf{impulso} di una forza nell'intervallo $[t_i,t_f]$ il vettore
+\begin{equation}
+\vec I=\int_{t_i}^{t_f}\vec F(t)\,dt,
+\qquad [I]=\mathrm{N\,s}=\mathrm{kg\,m/s}.
+\end{equation}
+Per una forza costante, $\vec I=\vec F(t_f-t_i)$. Per una forza variabile
+si integra ciascuna componente: nel grafico di $F_x$ in funzione del tempo,
+$I_x$ è l'area con segno compresa fra la curva e l'asse temporale.
+
+Integrando la prima equazione cardinale si ottiene il
+\textbf{teorema dell'impulso} per un sistema:
+\begin{align}
+\vec I_{\mathrm{ext}}
+&=\int_{t_i}^{t_f}\vec F_{\mathrm{ext}}(t)\,dt
+=\int_{t_i}^{t_f}\frac{d\vec P}{dt}\,dt \notag\\
+&=\vec P_f-\vec P_i=\Delta\vec P.
+\label{c19:impulse}
+\end{align}
+Per un singolo punto materiale si usa invece la risultante di tutte le forze
+che agiscono su quel punto e si ottiene $\vec I_r=\Delta\vec p$.
+
+Anche il teorema dell'impulso è vettoriale:
+\[
+I_{\mathrm{ext},x}=\Delta P_x,\qquad
+I_{\mathrm{ext},y}=\Delta P_y,\qquad
+I_{\mathrm{ext},z}=\Delta P_z.
+\]
+Se l'impulso esterno è nullo, le quantità di moto iniziale e finale sono uguali.
+Questa condizione riguarda il bilancio fra gli estremi: non richiede che la
+forza esterna sia nulla in ogni istante intermedio.
+
+\section{Urti e forze impulsive}\label{reg:c19-collisions}
+Un urto è un'interazione concentrata in un intervallo breve rispetto ai tempi
+del moto che vogliamo descrivere. Distinguiamo lo stato immediatamente prima
+dell'interazione, l'interazione stessa e lo stato immediatamente dopo.
+Nel caso di due corpi che aderiscono, dopo l'urto essi possono continuare il
+moto insieme: non è necessario che si separino.
+
+La brevità è relativa alle scale del problema. Un contatto fra corpi può
+durare una piccola frazione di secondo; nello studio di una deviazione
+gravitazionale, l'interazione significativa può durare molto più a lungo,
+pur occupando una porzione limitata del viaggio complessivo. Nel modello di
+urto breve usato qui, le forze del contatto producono variazioni apprezzabili
+di quantità di moto in un intervallo $\Delta t=t_f-t_i$ molto piccolo.
+
+Una \textbf{forza impulsiva} è molto intensa nell'intervallo dell'urto e
+produce un impulso finito e non trascurabile. Una forza non impulsiva rimane
+invece limitata. Se $|\vec F_{\mathrm{non\ imp}}|\leq F_*$, il suo impulso
+soddisfa
+\begin{equation}
+|\vec I_{\mathrm{non\ imp}}|
+\leq\int_{t_i}^{t_f}|\vec F_{\mathrm{non\ imp}}|\,dt
+\leq F_*\Delta t.
+\end{equation}
+L'approssimazione consiste nel trascurare quest'ultimo contributo rispetto
+alla scala degli impulsi rilevanti per il problema. Una forza molto grande
+ma di durata ancora più breve non produce necessariamente un impulso grande:
+conta l'area nel grafico forza-tempo.
+
+\bookfigure{\input{figures/ch19_fig01}}%
+{L'area colorata rappresenta l'impulso della forza d'urto lungo la direzione
+$x$ del grafico. Peso e tensione restano limitati, quindi i loro impulsi
+si riducono per urti più brevi.}
+
+Per il sistema complessivo il teorema rimane esattamente
+\begin{equation}
+\Delta\vec P=\vec I_{\mathrm{ext,imp}}
++\vec I_{\mathrm{ext,non\ imp}}.
+\end{equation}
+Gli impulsi delle forze di contatto fra i due corpi sono \emph{interni}:
+possono essere grandi su ciascun corpo, ma si cancellano nella somma.
+Se non vi sono impulsi esterni rilevanti, si può pertanto scrivere
+\begin{equation}
+\Delta\vec P\simeq\vec0,\qquad \vec P_f\simeq\vec P_i.
+\end{equation}
+La conservazione durante un urto reale è un'approssimazione quando abbiamo
+trascurato impulsi piccoli; diventa esatta nel modello ideale che li pone nulli.
+
+Peso, tensione e reazione normale non si classificano soltanto dal nome.
+Il peso è normalmente non impulsivo negli urti brevi ordinari. Un vincolo
+può invece esercitare una forza impulsiva: è il caso di una parete che devia
+bruscamente un corpo o di un filo teso che ne impedisce il moto lungo il filo.
+Per un pendolo verticale urtato orizzontalmente, l'impulso della tensione
+non interviene nel bilancio orizzontale; in un urto con componente lungo il
+filo, la tensione può essere impulsiva e il bilancio va riesaminato.
+
+\section{Urti unidimensionali e comportamento energetico}\label{reg:c19-1d}
+Consideriamo due punti materiali di masse positive $m_1$ e $m_2$ che si
+muovono lungo l'asse $x$. Prima dell'urto, il primo ha velocità $v_{0x}>0$
+e il secondo è fermo. Le velocità dopo l'urto, $v_{1x}$ e $v_{2x}$, sono
+componenti con segno. Supponiamo trascurabile l'impulso esterno lungo $x$.
+
+\bookfigure{\input{figures/ch19_fig02}}%
+{Il corpo di massa $m_1$ si avvicina a un bersaglio inizialmente fermo.
+L'asse $x$ fissa il segno di tutte le velocità.}
+
+La conservazione della quantità di moto fornisce
+\begin{equation}
+m_1v_{0x}=m_1v_{1x}+m_2v_{2x}.\label{c19:momentum-1d}
+\end{equation}
+Abbiamo un'equazione e due incognite. Per determinare lo stato finale occorre
+un'altra informazione fisica sull'urto. Il solo fatto che la quantità di moto
+si conservi non impone che si conservi anche l'energia cinetica.
+
+Nel modello di due punti materiali si distinguono:
+\begin{itemize}
+\item \textbf{urto elastico}: l'energia cinetica totale prima e dopo è la stessa;
+\item \textbf{urto totalmente anelastico}: dopo l'urto i corpi hanno la stessa
+velocità e proseguono insieme; a quantità di moto fissata, la diminuzione
+di energia cinetica è massima;
+\item \textbf{urto parzialmente anelastico}: si perde una parte dell'energia
+cinetica, ma i corpi conservano un moto relativo dopo l'urto.
+\end{itemize}
+Una pallina di gomma che rimbalza con perdite trascurabili suggerisce il
+modello elastico. Una pallina di stucco che aderisce al corpo colpito
+suggerisce invece il modello totalmente anelastico: i materiali aiutano a
+scegliere il modello, ma è il comportamento osservato a giustificarlo.
+L'energia cinetica persa può trasformarsi in energia interna, deformazioni
+e altre forme di energia. L'energia totale continua a conservarsi nel sistema
+isolato che include tali forme. Negli urti brevi qui considerati la variazione
+di energia potenziale esterna è trascurabile: il confronto energetico fra
+prima e dopo si concentra quindi su $K$.
+
+\subsection{Perché la perdita massima corrisponde alla velocità comune}
+La dimostrazione usa il teorema di König nel riferimento del centro di massa,
+con assi paralleli a quelli del laboratorio. Ponendo $M=m_1+m_2$ e
+$\vec v_i'=\vec v_i-\vec V_{\mathrm{CM}}$:
+\begin{equation}
+K=\frac12 M V_{\mathrm{CM}}^2+K',\qquad
+K'=\frac12m_1|\vec v_1'|^2+\frac12m_2|\vec v_2'|^2.
+\end{equation}
+In questo riferimento la quantità di moto totale è nulla:
+\begin{equation}
+\vec P'=\vec P-M\vec V_{\mathrm{CM}}=\vec0.
+\end{equation}
+Se $\vec P$ si conserva, $\vec V_{\mathrm{CM}}=\vec P/M$ non cambia
+fra prima e dopo; il primo termine di König è quindi fissato. Poiché
+$K'\geq0$, il minimo valore possibile di $K$ è
+\begin{equation}
+K_{\min}=\frac12 M V_{\mathrm{CM}}^2.
+\end{equation}
+Lo si raggiunge quando $K'_f=0$. Con masse positive, ogni addendo di $K'_f$
+deve allora essere nullo: $\vec v_1'=\vec v_2'=\vec0$. Nel laboratorio ciò
+equivale a $\vec v_1=\vec v_2=\vec V_{\mathrm{CM}}$.
+La perdita massima riguarda quindi l'energia del moto relativo, non quella
+associata al moto del centro di massa. La descrizione riguarda due punti
+materiali; eventuali rotazioni di corpi estesi richiedono ulteriori termini.
+
+\section{Urto totalmente anelastico: svolgimento}\label{reg:c19-solutions}
+Indichiamo con $v_f$ la componente della velocità comune dopo l'urto.
+Sostituendo $v_{1x}=v_{2x}=v_f$ nella~\eqref{c19:momentum-1d}:
+\begin{equation}
+m_1v_{0x}=(m_1+m_2)v_f
+\quad\Longrightarrow\quad
+\boxed{v_f=\frac{m_1}{m_1+m_2}v_{0x}.}
+\end{equation}
+Il risultato è proprio la velocità iniziale del centro di massa. Essendo
+$0<m_1/(m_1+m_2)<1$, i corpi proseguono nel verso del primo, ma con velocità
+inferiore a $v_{0x}$. La conservazione della quantità di moto non ha richiesto
+di conoscere la forza di contatto né la durata dell'urto.
+
+\section{Urto elastico: riduzione a un sistema lineare}
+Per un urto elastico si conserva anche l'energia cinetica:
+\begin{equation}
+\begin{cases}
+m_1v_{0x}=m_1v_{1x}+m_2v_{2x},\\[3pt]
+\dfrac12m_1v_{0x}^2=\dfrac12m_1v_{1x}^2+\dfrac12m_2v_{2x}^2.
+\end{cases}\label{c19:elastic-system}
+\end{equation}
+Portiamo a sinistra i termini relativi a $m_2$ e a destra quelli relativi
+a $m_1$, eliminando il fattore $1/2$ nell'equazione energetica:
+\begin{align}
+m_2v_{2x}&=m_1(v_{0x}-v_{1x}),\label{c19:divide1}\\
+m_2v_{2x}^2&=m_1(v_{0x}^2-v_{1x}^2)
+=m_1(v_{0x}-v_{1x})(v_{0x}+v_{1x}).\label{c19:divide2}
+\end{align}
+Il sistema ammette formalmente anche $v_{1x}=v_{0x}$, $v_{2x}=0$:
+nessun trasferimento di quantità di moto. Per descrivere l'urto effettivo
+consideriamo il ramo non banale, con $v_{2x}\ne0$ e $v_{1x}\ne v_{0x}$.
+Possiamo allora dividere la~\eqref{c19:divide2} per la~\eqref{c19:divide1}:
+il rapporto a sinistra dà $v_{2x}$; a destra si cancellano $m_1$ e
+$v_{0x}-v_{1x}$, lasciando $v_{0x}+v_{1x}$. Quindi
+\begin{equation}
+\boxed{v_{2x}-v_{1x}=v_{0x}.}\label{c19:relative-speed}
+\end{equation}
+La velocità relativa di allontanamento dopo l'urto è uguale alla velocità
+relativa di avvicinamento prima dell'urto. Non è necessario che il primo corpo
+si fermi o rimbalzi: il segno di $v_{1x}$ dipende dalle masse.
+
+Per il ramo fisico non banale, il sistema quadratico~\eqref{c19:elastic-system}
+è quindi sostituito dal sistema lineare
+\begin{equation}
+\begin{cases}
+m_1v_{0x}=m_1v_{1x}+m_2v_{2x},\\[3pt]
+v_{2x}-v_{1x}=v_{0x}.
+\end{cases}\label{c19:linear-system}
+\end{equation}
+\begin{esercizioteoria}{Velocità finali nell'urto elastico: esercizio proposto}
+Risolvere il sistema~\eqref{c19:linear-system} per ricavare $v_{1x}$ e
+$v_{2x}$ in funzione di $m_1$, $m_2$ e $v_{0x}$. Controllare le dimensioni,
+la conservazione di quantità di moto ed energia cinetica e il caso di masse
+uguali.
+\end{esercizioteoria}
+\par\endgroup

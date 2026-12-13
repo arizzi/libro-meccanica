@@ -1,0 +1,53 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},line cap=round,line join=round]
+% Proiezione parallela: bordo frontale orizzontale u=(1,0).
+% Per beta=30 gradi: s=(-.45,.68), y_oriz=(-.519615,.207846), z=(0,1).
+% La normale fisica si proietta in (.259808,.762102).
+\coordinate (V) at (0,0);
+\coordinate (H) at (-2.115,.846);
+\coordinate (R) at (-2.115,3.196);
+\filldraw[fill=booknavy!5,draw=booknavy!45] (V)--(H)--(R)--cycle;
+\draw[booknavy!45] (H)--(V)--(.65,0);
+\begin{scope}[x={(1cm,0cm)},y={(-.45cm,.68cm)}]
+ \filldraw[fill=booklight!55,draw=booknavy,thick] (0,0)--(6.8,0)--(6.8,4.7)--(0,4.7)--cycle;
+ \coordinate (O) at (3.2,2.3);
+ \coordinate (A) at (3.2,.6);
+ \coordinate (B) at ({3.2+1.7*sin(100)},{2.3-1.7*cos(100)});
+ \draw[booknavy,densely dashed] (O) circle (1.7);
+ \draw[booknavy!60,densely dashed] (O)--(A);
+ \draw[booknavy,thick] (O)--(B) node[midway,above] {$L$};
+ \draw[booknavy] ($(O)+(0,-.55)$) arc[start angle=270,end angle=370,radius=.55];
+ \node[booknavy] at (3.66,1.79) {$\theta$};
+ \draw[booknavy!40,densely dashed] (A)--(6.2,.6);
+ \draw[booknavy!40,densely dashed] (B)--(6.2,{2.3-1.7*cos(100)});
+ \draw[<->,booknavy!65] (6.05,.6)--(6.05,{2.3-1.7*cos(100)})
+  node[midway,right=3pt] {$\Delta s$};
+\end{scope}
+\fill[booknavy] (O) circle (1.8pt);
+\fill[booknavy] (A) circle (2pt);
+\fill[bookterra] (B) circle (2.6pt);
+\node[booknavy,above left] at (O) {$O$};
+\node[booknavy,below left] at (A) {$A$};
+\node[booknavy,above right] at (B) {$B$};
+% L'angolo beta viene proiettato insieme alla faccia laterale.
+\draw[booknavy] plot[domain=0:30,samples=20]
+ ({-.519615*.95*cos(\x)},{.207846*.95*cos(\x)+.95*sin(\x)});
+\node[booknavy] at (-.78,.62) {$\beta$};
+\node[booknavy] at (-.95,-.35) {$\beta=30^\circ$};
+\node[booknavy] at (2.1,3.75) {Traiettoria sul piano};
+% Stessa proiezione, diagramma ingrandito e separato dalla geometria.
+\coordinate (Bf) at (9.25,2.05);
+\draw[->,very thick,bookteal] (Bf)--++(-1.25,-.163) node[left] {$\vec T$};
+\draw[->,very thick,bookgold!80!black] (Bf)--++(.71,-.77) node[right] {$\vec F_A$};
+\draw[->,very thick,bookteal] (Bf)--++(.36,1.056) node[above] {$\vec N$};
+\draw[->,very thick,bookterra] (Bf)--++(0,-1.17) node[below] {$m\vec g$};
+\draw[->,thick,booknavy,densely dashed] (Bf)--++(-.75,.815) node[above left] {$\vec v$};
+\fill[bookterra] (Bf) circle (2.6pt);
+\node[booknavy,right=4pt] at (Bf) {$B$};
+\node[booknavy] at (9.25,3.75) {Forze in $B$};
+\node[booknavy,align=center] at (9.25,-.12)
+ {$\Delta s=L(1-\cos\theta)$\\$\Delta h=\Delta s\sin\beta$};
+\end{tikzpicture}%
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,line width=.8pt,font=\small]
+
+\draw (-.8,0)--(3.5,0);
+\draw[fill=blue!6] (0,0) rectangle (1.2,.8);
+\coordinate (P) at (.6,.4);
+\draw[->,thick,blue!65!black] (P)--++(0,1.5) node[above]{$\vec N$};
+\draw[->,thick,blue!65!black] (P)--++(1.7,0) node[right]{$\vec F_A$};
+\draw[->,thick] (P)--++(1.7,1.5) node[above right]{$\vec F_c$};
+\draw[dashed] (.6,1.9)--(2.3,1.9)--(2.3,.4);
+\draw[->,thick] (P)--++(0,-1.5) node[below]{$m\vec g$};
+\node[align=left] at (6,1) {$\vec F_c=\vec N+\vec F_A$\\[4pt]$\vec N\perp$ superficie\\[4pt]$\vec F_A\parallel$ superficie};
+
+\end{tikzpicture}%
+\end{document}

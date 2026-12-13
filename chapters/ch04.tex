@@ -1,0 +1,248 @@
+\chapter{Prodotto scalare e cinematica del punto}
+\label{c04:chapter}
+Il calcolo per componenti permette di sommare e riscalare vettori. Il prodotto scalare aggiunge un legame fra algebra e geometria: consente di misurare angoli e proiezioni e prepara la descrizione del moto.
+
+\section{Il prodotto scalare}
+\label{reg:dot-product}
+
+Il \textbf{prodotto scalare} tra due vettori $\vec{a}$ e $\vec{b}$ è un'operazione binaria che associa a una coppia di vettori uno scalare reale ($s \in \mathbb{R}$), indicata con il punto: $\vec{a} \cdot \vec{b}$.
+
+\subsection{Definizione geometrica e analitica}
+Per due vettori non nulli applicati alla stessa origine si definisce l'angolo compreso $\theta\in[0,\pi]$. Se non sono collineari, i vettori individuano anche un unico piano. Il prodotto scalare è:
+\begin{equation}
+    \vec{a} \cdot \vec{b} = |\vec{a}| |\vec{b}| \cos\theta.
+    \label{c04:eq:scalare_geom}
+\end{equation}
+Tale definizione è puramente intrinseca: non dipende dal sistema di coordinate adottato. Se almeno uno dei vettori è nullo, si pone $\vec a\cdot\vec b=0$ senza definire un angolo.
+\begin{itemize}
+    \item Se $\vec{a} \parallel \vec{b}$ concordi ($\theta = 0$), $\vec{a} \cdot \vec{b} = |\vec{a}| |\vec{b}|$;
+    \item Se $\vec{a} \perp \vec{b}$ ($\theta = \pi/2$), $\cos(\pi/2) = 0 \implies \vec{a} \cdot \vec{b} = 0$. Per vettori non nulli, l'annullarsi del prodotto scalare è condizione necessaria e sufficiente di ortogonalità.
+\end{itemize}
+
+In termini di componenti cartesiane ortonormali, il prodotto scalare si esprime come:
+\begin{equation}
+    \vec{a} \cdot \vec{b} = a_x b_x + a_y b_y + a_z b_z.
+    \label{c04:eq:scalare_comp}
+\end{equation}
+
+\paragraph{Osservazione critica.} L'equivalenza tra la formula geometrica \eqref{c04:eq:scalare_geom} e l'espressione cartesiana \eqref{c04:eq:scalare_comp} non è banale: essa garantisce che la somma $\sum_i a_i b_i$ sia uno scalare invariante per rotazione degli assi. La terna dei prodotti componente per componente, $(a_xb_x,a_yb_y,a_zb_z)$, non definisce invece un vettore geometrico: al cambiare della base non segue in generale la legge di trasformazione delle componenti di un vettore.
+
+\subsection{Proprietà e proiezioni ortogonali}
+Il prodotto scalare gode delle seguenti proprietà:
+\begin{itemize}
+    \item \textbf{Commutatività}: $\vec{a} \cdot \vec{b} = \vec{b} \cdot \vec{a}$;
+    \item \textbf{Distributività rispetto alla somma}: $\vec{a} \cdot (\vec{b} + \vec{c}) = \vec{a} \cdot \vec{b} + \vec{a} \cdot \vec{c}$;
+    \item \textbf{Omogeneità rispetto alla scalatura}: $\lambda(\vec{a} \cdot \vec{b}) = (\lambda\vec{a}) \cdot \vec{b} = \vec{a} \cdot (\lambda\vec{b})$.
+\end{itemize}
+
+Per i versori degli assi coordinati valgono le relazioni di ortonormalità:
+\begin{equation}
+    \hat{i} \cdot \hat{i} = \hat{j} \cdot \hat{j} = \hat{k} \cdot \hat{k} = 1, \qquad \hat{i} \cdot \hat{j} = \hat{j} \cdot \hat{k} = \hat{k} \cdot \hat{i} = 0.
+\end{equation}
+
+\paragraph{Proiezione ortogonale.}
+Dato un versore $\hat{n}$, la proiezione scalare di un generico vettore $\vec{a}$ lungo la direzione individuata da $\hat{n}$ è fornita direttamente da:
+\begin{equation}
+    a_n = \vec{a} \cdot \hat{n} = |\vec{a}| |\hat{n}| \cos\theta = |\vec{a}| \cos\theta.
+\end{equation}
+\begin{figure}[htbp]
+\centering
+\input{figures/ch04_fig01}
+\caption{La proiezione scalare misura la componente orientata lungo il versore scelto.}
+\label{c04:projection}
+\end{figure}
+
+In particolare, per gli assi cartesiani:
+\begin{equation}
+    a_x = \vec{a} \cdot \hat{i}, \qquad a_y = \vec{a} \cdot \hat{j}, \qquad a_z = \vec{a} \cdot \hat{k}.
+\end{equation}
+
+\paragraph{Modulo quadro e Teorema del Coseno.}
+Il modulo quadro coincide con l'auto-prodotto scalare:
+\begin{equation}
+    |\vec{a}|^2 = \vec{a} \cdot \vec{a} = a_x^2 + a_y^2 + a_z^2 \implies |\vec{a}| = \sqrt{\vec{a} \cdot \vec{a}}.
+\end{equation}
+Sviluppando il quadrato della somma di due vettori:
+\begin{equation}
+    |\vec{a} + \vec{b}|^2 = (\vec{a} + \vec{b}) \cdot (\vec{a} + \vec{b}) = |\vec{a}|^2 + |\vec{b}|^2 + 2\vec{a}\cdot\vec{b} = a^2 + b^2 + 2ab\cos\theta.
+\end{equation}
+Analogamente, per il modulo quadro del vettore differenza $|\vec{a} - \vec{b}|^2$:
+\begin{equation}
+    |\vec{a} - \vec{b}|^2 = a^2 + b^2 - 2ab\cos\theta,
+\end{equation}
+che esprime formalmente il celebre teorema del coseno (o di Carnot).
+
+\Needspace{24\baselineskip}
+\subsection{Esempi ed applicazioni geometriche}
+
+
+\begin{esercizioteoria}{L’angolo fra due vettori}
+\textbf{Prova tu.} I vettori $\vec a=(4,3)$ e $\vec b=(2,2)$ sono quasi paralleli: quanto misura esattamente l'angolo fra loro?
+
+\textbf{Svolgimento.} Calcoliamo prodotto scalare e moduli:
+\begin{align}
+    \vec{a} \cdot \vec{b} &= a_x b_x + a_y b_y = 4\cdot 2 + 3\cdot 2 = 8 + 6 = 14, \\
+    |\vec{a}| &= \sqrt{4^2 + 3^2} = \sqrt{25} = 5, \\
+    |\vec{b}| &= \sqrt{2^2 + 2^2} = \sqrt{8} = 2\sqrt{2}.
+\end{align}
+Dalla definizione geometrica:
+\begin{equation}
+    \cos\theta = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}| |\vec{b}|} = \frac{14}{5 \cdot 2\sqrt{2}} = \frac{14}{10\sqrt{2}} \approx 0{,}9899.
+\end{equation}
+Invertendo la funzione coseno:
+\begin{equation}
+    \theta = \arccos\!\left(\frac{7}{5\sqrt2}\right) \approx 0{,}142\text{ rad} \approx 8{,}13^\circ.
+\end{equation}
+\end{esercizioteoria}
+
+\begin{esercizioteoria}{Lo spigolo e la diagonale del cubo}
+\textbf{Prova tu.} In un cubo, che angolo forma la diagonale interna con uno spigolo che parte dallo stesso vertice? Scegli prima gli assi più comodi.
+
+\textbf{Svolgimento.} Consideriamo un cubo di spigolo $L$. Posizioniamo l'origine degli assi cartesiani in uno dei vertici del cubo, in modo che:
+\begin{itemize}
+    \item Lo spigolo lungo l'asse $x$ sia descritto dal vettore: $\vec{L} = (L, 0, 0)$;
+    \item La diagonale principale che congiunge l'origine con il vertice opposto sia: $\vec{d} = (L, L, L)$.
+\end{itemize}
+I rispettivi moduli valgono:
+\begin{equation}
+    |\vec{L}| = L, \qquad |\vec{d}| = \sqrt{L^2 + L^2 + L^2} = L\sqrt{3}.
+\end{equation}
+Il prodotto scalare calcolato con le coordinate cartesiane fornisce:
+\begin{equation}
+    \vec{L} \cdot \vec{d} = L\cdot L + 0\cdot L + 0\cdot L = L^2.
+\end{equation}
+Eguagliando con l'espressione geometrica:
+\begin{equation}
+    \vec{L} \cdot \vec{d} = |\vec{L}| |\vec{d}| \cos\theta \implies L^2 = L (L\sqrt{3}) \cos\theta = L^2 \sqrt{3} \cos\theta.
+\end{equation}
+Semplificando $L^2$, si ottiene:
+\begin{equation}
+    \cos\theta = \frac{1}{\sqrt{3}} \implies \theta = \arccos\left(\frac{1}{\sqrt{3}}\right) \approx 54{,}74^\circ.
+\end{equation}
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\input{figures/ch04_fig02}
+\captionof{figure}{La diagonale principale del cubo forma lo stesso angolo con ciascuno spigolo uscente dal vertice.}
+\label{c04:cube}
+\end{minipage}\par
+\end{esercizioteoria}
+
+\section{Cinematica del punto materiale}
+\label{reg:kinematics-intro}
+
+La cinematica è la branca della meccanica che descrive quantitativamente il moto dei corpi, astraendo dalle cause che lo generano (le forze).
+
+\subsection{Il modello di punto materiale e la posizione}
+Il \textbf{punto materiale} rappresenta un corpo mediante un punto dotato di massa. Il modello è adeguato quando estensione, rotazioni e deformazioni non incidono sul fenomeno studiato.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ch04_fig03}
+\caption{La legge oraria associa a ogni istante un punto della traiettoria.}
+\label{c04:fig:traiettoria_3d}
+\end{figure}
+
+Fissato un punto di osservazione $O$, la posizione di un punto materiale $P$ all'istante temporale $t$ è data dal raggio vettore:
+\begin{equation}
+    \vec{r}(t) = \overrightarrow{OP}(t) = (x(t), y(t), z(t)).
+\end{equation}
+La funzione vettoriale continua $\vec{r}: \mathbb{R} \to \mathbb{R}^3$ prende il nome di \textbf{legge oraria}. Il luogo geometrico dei punti occupati nello spazio da $P$ al variare di $t$ è detto \textbf{traiettoria}.
+
+\subsection{Cinematica unidimensionale (moto rettilineo)}
+Nel moto rettilineo si sceglie l'asse $x$ lungo la traiettoria. Si ha $\vec r(t)=(x(t),0,0)$ e basta studiare la coordinata algebrica $x(t)$.
+
+\paragraph{Spostamento.}
+Dati due istanti generici $t_1$ e $t_2$, o più comunemente un istante iniziale $t_0$ e un istante generico $t$, lo \textbf{spostamento} è definito come la variazione della posizione:
+\begin{equation}
+    \Delta x = x(t) - x(t_0) = x(t) - x_0.
+\end{equation}
+Lo spostamento indica la variazione netta di coordinate e differisce in generale dallo spazio totale percorso (distanza scalare coperta).
+
+\subsection{Velocità e accelerazione}
+\subsubsection{Velocità media e velocità istantanea}
+La \textbf{velocità media} in un intervallo temporale finito $\Delta t = t_2 - t_1$ è il rapporto incrementale:
+\begin{equation}
+    v_{\text{media}} = \frac{\Delta x}{\Delta t} = \frac{x(t_2) - x(t_1)}{t_2 - t_1}.
+\end{equation}
+L'unità di misura nel S.I. è il metro al secondo ($\text{m/s}$).
+
+La \textbf{velocità istantanea} si ottiene passando al limite per $\Delta t\to0$:
+\begin{equation}
+    v(t) = \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t} = \frac{dx}{dt} = \dot{x}(t).
+\end{equation}
+
+
+\subsubsection{Accelerazione media e accelerazione istantanea}
+Se la velocità varia nel tempo, si definisce l'\textbf{accelerazione media}:
+\begin{equation}
+    a_{\text{media}} = \frac{\Delta v}{\Delta t} = \frac{v(t_2) - v(t_1)}{t_2 - t_1}, \qquad [a] = \frac{\text{m}}{\text{s}^2}.
+\end{equation}
+L'\textbf{accelerazione (istantanea)} è definita dal limite di tale rapporto, corrispondendo alla derivata prima della velocità, ovvero alla derivata seconda della posizione:
+\begin{equation}
+    a(t) = \lim_{\Delta t \to 0} \frac{\Delta v}{\Delta t} = \frac{dv}{dt} = \frac{d^2 x}{dt^2} = \dot{v}(t) = \ddot{x}(t).
+\end{equation}
+
+\paragraph{Il ruolo dell'accelerazione.}
+Si possono definire derivate temporali di ordine superiore, come la derivata terza, detta \emph{jerk}, e la derivata quarta. Nella dinamica newtoniana, tuttavia, la relazione $\vec F=m\ddot{\vec r}$ lega le forze all'accelerazione: l'equazione del moto è quindi del secondo ordine.
+
+\section{Il problema diretto e il problema inverso del moto}
+\label{reg:direct-inverse}
+
+\subsection{Problema diretto (differenziazione)}
+Nel problema diretto, dalla legge oraria nota $x(t)$ si ricavano per derivazione velocità e accelerazione.
+
+\begin{esempioteoria}{Dalla posizione a velocità e accelerazione}
+Sia assegnata la legge oraria $x(t) = A t^2 + B t^3$, con $A$ e $B$ costanti. Calcoliamo per derivazione:
+\begin{align}
+    v(t) &= \frac{dx}{dt} = 2 A t + 3 B t^2, \\
+    a(t) &= \frac{dv}{dt} = \frac{d^2 x}{dt^2} = 2 A + 6 B t.
+\end{align}
+\end{esempioteoria}
+
+\subsection{Problema inverso (integrazione e condizioni iniziali)}
+Nel problema inverso si ricostruisce la legge oraria integrando la velocità o l'accelerazione assegnata e imponendo le condizioni iniziali.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ch04_fig04}
+\caption{L'area orientata nel grafico velocità-tempo rappresenta lo spostamento.}
+\label{c04:fig:integrale_velocita}
+\end{figure}
+
+\subsubsection{Dalla velocità alla posizione}
+Consideriamo la relazione differenziale infinitesima $dx = v(t)\,dt$. Integrando entrambi i membri tra l'istante iniziale $t_0$ e l'istante generico $t$:
+\begin{equation}
+    \Delta x = \int_{x(t_0)}^{x(t)} dx = \int_{t_0}^t v(s)\,ds.
+\end{equation}
+Poiché $\Delta x = x(t) - x(t_0)$, ricaviamo la legge oraria:
+\begin{equation}
+    x(t) = x(t_0) + \int_{t_0}^t v(s)\,ds.
+\end{equation}
+L'integrale fornisce lo spostamento. La \textbf{condizione iniziale}
+$x(t_0)=x_0$ permette di ricavare anche la posizione.
+
+\paragraph{Caso particolare: Moto rettilineo uniforme.}
+Se $v(t) = v_0 = \text{costante}$, l'integrale diventa immediato:
+\begin{equation}
+    x(t) = x_0 + \int_{t_0}^t v_0\,ds = x_0 + v_0(t - t_0).
+\end{equation}
+Nel diagramma posizione-tempo la retta ha pendenza $v_0$ e passa per
+$(t_0,x_0)$. Nello spazio il punto percorre un tratto di retta se
+$v_0\ne0$ e rimane in $x_0$ se $v_0=0$.
+
+\subsubsection{Dall'accelerazione alla legge oraria}
+Conoscendo la funzione accelerazione $a(t)$, la relazione differenziale $dv = a(t)\,dt$ viene integrata:
+\begin{equation}
+    \Delta v = \int_{v(t_0)}^{v(t)} dv = \int_{t_0}^t a(s)\,ds \implies v(t) = v_0 + \int_{t_0}^t a(s)\,ds,
+\end{equation}
+dove $v_0 = v(t_0)$ è la condizione iniziale sulla velocità.
+
+Sostituendo l'espressione di $v(t)$ nell'integrale della posizione, si perviene alla forma a doppio integrale:
+\begin{equation}
+    x(t) = x_0 + \int_{t_0}^t \left[ v_0 + \int_{t_0}^{t'} a(t'')\,dt'' \right] dt'.
+\end{equation}
+Per $a(t)$ assegnata e continua, l'equazione del secondo ordine
+$\ddot x=a(t)$ ha due costanti di integrazione. Le condizioni iniziali
+$x(t_0)=x_0$ e $\dot x(t_0)=v_0$ selezionano una soluzione.
+
+In dinamica si incontrano anche equazioni del tipo $\ddot x=f(x,\dot x,t)$. In questo caso l'integrazione diretta rispetto al solo tempo non basta; esistenza e unicità richiedono opportune condizioni su $f$.

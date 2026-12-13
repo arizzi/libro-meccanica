@@ -1,0 +1,99 @@
+\chapter{Moto relativo e composizione delle velocità}
+\label{c08:chapter}
+
+\section{Traslazioni fra sistemi di riferimento}
+\label{reg:galilean-translations}
+Consideriamo un riferimento $S$ con origine $O$ e un riferimento $S'$ con origine $O'$. Gli assi omologhi restano paralleli: il riferimento mobile trasla senza ruotare. Per lo stesso punto $P$,
+\begin{equation}
+\vec r_P=\vec r_{O'}+\vec r'_P,\qquad
+\vec r'_P=\vec r_P-\vec r_{O'}.
+\end{equation}
+È una relazione geometrica fra vettori posizione, non fra distanze scalari.
+
+\bookfigure{\input{figures/ch08_fig01}}{La posizione assoluta è la somma della posizione dell'origine mobile e della posizione relativa.}
+
+Con un tempo comune $t'=t$, derivando rispetto al tempo si ottiene
+\begin{equation}
+\vec v_P=\vec v_{O'}+\vec v'_P,\qquad
+\vec a_P=\vec a_{O'}+\vec a'_P.
+\end{equation}
+Per una traslazione uniforme, $\vec v_{O'}=\vec V$ costante e $\vec a_{O'}=\vec0$, queste sono le trasformazioni galileiane:
+\begin{equation}
+\vec r'_P=\vec r_P-\vec r_{O'}(0)-\vec Vt,\qquad
+\vec v'_P=\vec v_P-\vec V,\qquad
+\vec a'_P=\vec a_P.
+\end{equation}
+La velocità dipende dall'osservatore; l'accelerazione è la stessa fra riferimenti in traslazione uniforme. Una rotazione degli assi richiederebbe termini aggiuntivi e non rientra in queste formule.
+
+\subsection{Lanciare una pallina su un treno}
+\label{reg:train-ball}
+Un treno viaggia a velocità orizzontale costante $\vec V=V\hat\imath$. Nel riferimento del vagone la pallina lanciata verticalmente ha $v'_{0x}=0$. Per un osservatore a terra, invece, $v_{0x}=V$: durante il volo sia la pallina sia il passeggero avanzano di $Vt$. Trascurando l'aria, la pallina ricade nello stesso punto del vagone.
+La traiettoria è verticale per il passeggero e parabolica per l'osservatore a terra. Non vi è contraddizione: si descrive lo stesso evento con coordinate diverse.
+
+\section{Applicazioni della composizione delle velocità}
+\label{reg:relative-velocity}
+\subsection{Un passaggio da un giocatore in corsa}
+\label{reg:rugby}
+Un giocatore corre con velocità $v_G=6\,\mathrm{m/s}$ lungo $+x$ e imprime al pallone una velocità relativa di modulo $v'_P=10\,\mathrm{m/s}$. Nel modello cinematico dell'esercizio si richiede che il pallone abbia componente longitudinale non positiva rispetto al terreno.
+Se $\theta$ è l'angolo della velocità relativa rispetto alla direzione di corsa,
+\begin{equation}
+\vec v_G=(v_G,0),\qquad
+\vec v'_P=(v'_P\cos\theta,v'_P\sin\theta),
+\end{equation}
+e quindi
+\begin{equation}
+v_{Px}=v_G+v'_P\cos\theta,\qquad v_{Py}=v'_P\sin\theta.
+\end{equation}
+Per $0\le\theta\le\pi$, la condizione richiesta è
+\begin{equation}
+\cos\theta\le-\frac{v_G}{v'_P}=-0{,}6,
+\qquad \theta\ge\arccos(-0{,}6)\simeq126{,}87^\circ.
+\end{equation}
+Al limite il pallone si muove lateralmente nel riferimento del terreno: la componente all'indietro rispetto al giocatore compensa esattamente la velocità di corsa. La condizione è un vincolo cinematico assegnato, senza identificarla con un criterio arbitrale generale.
+
+\bookfigure{\input{figures/ch08_fig02}}{Alla soglia la somma vettoriale elimina la componente longitudinale rispetto al terreno.}
+
+\subsection{Il canoista e la papera}
+\label{reg:canoe-duck}
+Un canoista incontra una papera che si lascia trascinare dalla corrente. Prosegue a favore di corrente per $t_1=30\,\mathrm{min}$, poi inverte la marcia mantenendo lo stesso modulo della velocità rispetto all'acqua. Il secondo incontro avviene $L=3\,\mathrm{km}$ più a valle del primo. Si cerca la velocità $V_c$ della corrente.
+
+Nel riferimento dell'acqua, la papera è ferma. Se $u$ è la velocità della canoa rispetto all'acqua, nel primo tratto essa si allontana di $d'=ut_1$; tornando alla velocità $-u$ impiega
+\begin{equation}
+t_2=\frac{d'}u=t_1.
+\end{equation}
+Il tempo totale è dunque $T=2t_1=1\,\mathrm h$. Per la riva, la papera ha percorso $L=V_cT$, da cui
+\begin{equation}
+V_c=\frac{L}{2t_1}=3\,\mathrm{km/h}\simeq0{,}833\,\mathrm{m/s}.
+\end{equation}
+La rapidità della canoa non serve nel risultato. L'ipotesi essenziale è che il suo modulo relativo all'acqua sia uguale nei due tratti; il solo dato di potenza non basterebbe senza un modello della resistenza.
+
+\bookfigure{\input{figures/ch08_fig03}}{Rispetto all'acqua l'andata e il ritorno della canoa sono simmetrici; la papera resta nella stessa posizione.}
+
+\Needspace{.70\textheight}
+\subsection{Attraversare un fiume: tempo o percorso minimo}
+\label{reg:river-crossing}
+Un fiume largo $L$ scorre con velocità uniforme $\vec v_c=v_c\hat\imath$. La barca ha velocità rispetto all'acqua di modulo $u=kv_c$, con $k>1$, e la prua forma un angolo $\alpha$ con la corrente. Le componenti rispetto alla riva sono
+\begin{equation}
+v_x=v_c+kv_c\cos\alpha,\qquad v_y=kv_c\sin\alpha.
+\end{equation}
+Per $\sin\alpha>0$, il tempo di attraversamento è $t=L/(kv_c\sin\alpha)$.
+
+\bookfigure{\input{figures/ch08_fig04}}{La traversata più rapida ammette deriva; quella più breve compensa la corrente e richiede più tempo.}
+
+\paragraph{Tempo minimo.}
+La componente trasversale è massima per $\alpha=90^\circ$. La barca punta perpendicolarmente alle rive e subisce la deriva:
+\begin{equation}
+t_{\min}=\frac{L}{kv_c},\qquad
+\Delta x=\frac Lk,\qquad \Delta y=L,\qquad
+\ell=L\sqrt{1+\frac1{k^2}}.
+\end{equation}
+Il percorso rispetto alla riva è un segmento obliquo, perché la velocità risultante è costante.
+
+\paragraph{Percorso minimo.}
+Il tragitto più breve unisce perpendicolarmente le due sponde. Richiede $v_x=0$, cioè
+\begin{equation}
+\cos\alpha=-\frac1k,\qquad
+v_y=v_c\sqrt{k^2-1},\qquad
+\ell=L,\qquad t=\frac{L}{v_c\sqrt{k^2-1}}.
+\end{equation}
+La prua è diretta controcorrente, $90^\circ<\alpha<180^\circ$. La condizione $k>1$ permette una traversata senza deriva in tempo finito: per $k=1$ tutta la velocità disponibile servirebbe a compensare la corrente.

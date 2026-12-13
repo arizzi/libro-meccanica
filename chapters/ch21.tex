@@ -1,0 +1,306 @@
+\chapter{Rotazioni di un corpo rigido attorno a un asse fisso}\label{c21}
+\label{reg:lecture21}
+\begingroup
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt minus 1pt}
+
+\section{Orientamento e asse fisso}\label{reg:c21-axis}
+
+Un corpo rigido mantiene costante la distanza fra ogni coppia dei suoi punti.
+In una traslazione tutti i punti subiscono lo stesso spostamento e
+l'orientamento del corpo resta costante. In una rotazione cambia
+l'orientamento, come accade a un libro che viene girato o a una ruota
+attorno al suo asse.
+
+Due traslazioni successive si compongono sommando i loro vettori, perciò
+l'ordine è irrilevante. Per due rotazioni finite attorno ad assi diversi
+l'ordine conta in generale. Si può verificarlo ruotando un libro di $90^\circ$
+attorno all'asse $x$ e poi di $90^\circ$ attorno all'asse $y$, entrambi fissi
+nello spazio. Ripartendo dalla stessa posa e invertendo l'ordine, si ottiene
+un orientamento diverso. Nel linguaggio delle matrici questo significa che
+i prodotti $R_yR_x$ e $R_xR_y$ possono essere diversi.
+
+Studiamo la rotazione attorno a un asse $z$ immobile nel riferimento inerziale
+scelto. Il modello descrive, per esempio, un cilindro che gira attorno al
+proprio asse di simmetria e una lastra che gira attorno a un asse
+perpendicolare al suo piano. Scegliamo il verso positivo dell'asse mediante
+il versore $\hat e_z$. La regola della mano destra fissa il verso positivo
+degli angoli. Se l'asse è perpendicolare al piano del disegno, $\odot$ indica
+il verso uscente dal piano, mentre $\otimes$ indica quello entrante.
+
+\section{Cinematica angolare}\label{reg:c21-kinematics}
+
+L'angolo $\theta$ misura l'orientamento rispetto a una configurazione di
+riferimento. È comune a tutti i punti del corpo e si misura in radianti.
+La velocità e l'accelerazione angolari sono
+\begin{equation}
+ \omega=\dot\theta=\frac{d\theta}{dt},\qquad
+ \alpha=\dot\omega=\ddot\theta=\frac{d^2\theta}{dt^2}.
+ \label{c21:angular-rates}
+\end{equation}
+Le loro unità sono rispettivamente $\mathrm{rad/s}$ e $\mathrm{rad/s^2}$.
+Per un asse fisso, $\omega$ e $\alpha$ sono le componenti con segno dei
+vettori $\vec\omega=\omega\hat e_z$ e $\vec\alpha=\alpha\hat e_z$.
+Il segno della velocità angolare individua il verso istantaneo della
+rotazione.
+
+\newpage
+\subsection{Leggi orarie}
+La corrispondenza $x\leftrightarrow\theta$, $v_x\leftrightarrow\omega$,
+$a_x\leftrightarrow\alpha$ permette di riutilizzare le integrazioni della
+cinematica rettilinea. Con origine dei tempi nello stato iniziale, se
+$\omega$ è costante si ha $\theta(t)=\theta_0+\omega t$. Se $\alpha$ è
+costante,
+\begin{equation}
+ \omega(t)=\omega_0+\alpha t,\qquad
+ \theta(t)=\theta_0+\omega_0t+\frac12\alpha t^2.
+ \label{c21:angular-motion}
+\end{equation}
+
+\subsection{Velocità e accelerazione di un punto}
+Un punto $P$ a distanza $r>0$ dall'asse percorre una circonferenza di raggio
+$r$. Indichiamo con $\hat e_r$ il versore radiale uscente e con
+$\hat e_\theta$ il versore tangente nel verso positivo di rotazione.
+Lo spostamento elementare è $d\vec s=r\,d\theta\,\hat e_\theta$, con
+$d\theta$ dotato di segno. I versori seguono il punto lungo la circonferenza
+e cambiano direzione durante il moto. Derivando si trova
+\begin{equation}
+ \vec v=\omega r\,\hat e_\theta,\qquad
+ \vec a=\alpha r\,\hat e_\theta-\omega^2r\,\hat e_r.
+ \label{c21:linear-rates}
+\end{equation}
+Il modulo della velocità è $|\omega|r$. L'accelerazione tangenziale
+ha componente $\alpha r$ e quella centripeta ha modulo
+$|\vec v|^2/r=\omega^2r$. Anche nella rotazione uniforme, con $\alpha=0$,
+rimane la componente centripeta. I punti sull'asse restano fermi.
+
+\bookfigure{%
+\input{figures/ch21_fig01}}%
+{Il punto $P$ gira a distanza $r$ dall'asse e la sua velocità istantanea
+è tangente alla traiettoria.}
+
+\section{Energia cinetica e momento d'inerzia}\label{reg:c21-inertia}
+
+Suddividiamo il corpo in elementi di massa $m_i$ a distanza $r_i$ dall'asse.
+Tutti condividono la stessa $\omega$, mentre il modulo della velocità varia
+con $r_i$. Sommando le energie cinetiche dei singoli elementi si ottiene
+\begin{equation}
+ K=\frac12\sum_i m_i|\vec v_i|^2
+   =\frac12\left(\sum_i m_i r_i^2\right)\omega^2
+   =\frac12 I_z\omega^2.
+ \label{c21:kinetic-energy}
+\end{equation}
+Il \textbf{momento d'inerzia} rispetto all'asse $z$ è
+\begin{equation}
+ I_z=\sum_i m_i r_i^2,\qquad
+ I_z=\int r^2\,dm\quad\text{per una distribuzione continua}.
+ \label{c21:inertia}
+\end{equation}
+L'integrale è esteso a tutto il corpo. L'elemento di massa può essere
+$dm=\rho\,dV$, $dm=\sigma\,dS$ oppure $dm=\lambda\,d\ell$, a seconda che
+si usi una densità volumica, superficiale o lineare. L'unità di $I_z$ è
+$\mathrm{kg\,m^2}$. Il pedice identifica l'asse e distingue questo scalare
+dall'impulso $\vec I$ del capitolo~\ref{c19}.
+
+A parità di massa, gli elementi più lontani dall'asse pesano di più nel
+calcolo di $I_z$ per la dipendenza quadratica da $r$. Il valore dipende
+dalla distribuzione della massa rispetto all'asse, quindi resta costante
+per un corpo rigido che gira attorno allo stesso asse fisico.
+
+Una ruota che rotola combina la rotazione con la traslazione del suo
+centro di massa. Il teorema di K\"onig~\eqref{c18:eq:konig} separa
+l'energia della traslazione da quella della rotazione attorno all'asse
+parallelo passante per il centro di massa.
+
+\section{Calcolo dei momenti d'inerzia}\label{reg:c21-inertia-examples}
+
+\subsection{Sbarra sottile omogenea}
+Sia $M$ la massa della sbarra e $L$ la sua lunghezza. L'asse di rotazione
+è perpendicolare alla sbarra e $x$ è la coordinata misurata lungo di essa,
+con origine nel punto in cui i due assi si incontrano. La densità lineare
+è $M/L$, quindi $dm=(M/L)\,dx$ e la distanza dall'asse è $|x|$.
+Se l'asse passa per un'estremità,
+\begin{equation}
+ I_{\mathrm{estr}}=\frac ML\int_0^L x^2\,dx
+ =\frac ML\left[\frac{x^3}{3}\right]_0^L
+ =\frac13 ML^2.
+\end{equation}
+Per l'asse che passa per il centro, gli estremi sono $-L/2$ e $L/2$.
+\begin{equation}
+ I_{\mathrm{CM}}=\frac ML\int_{-L/2}^{L/2} x^2\,dx
+ =\frac ML\left[\frac{x^3}{3}\right]_{-L/2}^{L/2}
+ =\frac1{12} ML^2.
+\end{equation}
+La stessa sbarra ha perciò un momento d'inerzia quattro volte maggiore
+rispetto all'asse che passa per l'estremità.
+
+\subsection{Anello sottile e cilindro pieno}
+In un anello sottile di massa $M$ e raggio $R$, tutti i punti distano $R$
+dall'asse perpendicolare al piano dell'anello e passante per il centro.
+Si ottiene direttamente $I_z=R^2\int dm=MR^2$.
+
+Per un cilindro pieno omogeneo di massa $M$ e raggio $R$ si usa come asse
+quello di simmetria. Ogni guscio cilindrico di raggio $r$ e spessore $dr$
+ha massa proporzionale all'area $dS=2\pi r\,dr$ della corona corrispondente
+sulla base. Tutti i gusci hanno la stessa altezza. Con l'area della base
+pari a $\pi R^2$ si ha $dm=(2M/R^2)r\,dr$.
+
+\bookfigure{%
+\input{figures/ch21_fig02}}%
+{Un guscio cilindrico di raggio $r$ e spessore $dr$ si proietta su una
+corona circolare della base.}
+
+Il momento d'inerzia del cilindro vale quindi
+\begin{equation}
+ I_z=\frac{2M}{R^2}\int_0^R r^3\,dr
+    =\frac{2M}{R^2}\left[\frac{r^4}{4}\right]_0^R
+    =\frac12 MR^2.
+\end{equation}
+A parità di massa e di raggio esterno, il cilindro pieno ha momento
+d'inerzia inferiore a quello dell'anello, perché parte della massa si
+trova più vicina all'asse.
+
+\subsection{Cilindro cavo e momenti d'inerzia tabulati}
+Per un cilindro cavo omogeneo indichiamo con $R_{\mathrm i}$ e
+$R_{\mathrm e}$ i raggi interno ed esterno. Integrando sulla sola corona,
+la massa per unità di area proiettata è
+$\sigma=M/\bigl[\pi(R_{\mathrm e}^2-R_{\mathrm i}^2)\bigr]$.
+Rispetto all'asse di simmetria si trova
+\begin{align}
+ I_z&=2\pi\sigma\int_{R_{\mathrm i}}^{R_{\mathrm e}} r^3\,dr
+     =\frac{\pi\sigma}{2}(R_{\mathrm e}^4-R_{\mathrm i}^4) \notag\\
+    &=\frac12M(R_{\mathrm e}^2+R_{\mathrm i}^2).
+ \label{c21:hollow-cylinder}
+\end{align}
+La differenza delle quarte potenze equivale a sottrarre il contributo
+del cilindro interno, usando la stessa densità per entrambi i cilindri.
+Per $R_{\mathrm i}=0$ si ritrova il cilindro pieno e, al limite di parete
+sottile con $R_{\mathrm i}\to R_{\mathrm e}$, si ottiene $MR_{\mathrm e}^2$.
+
+Per i solidi omogenei più comuni si possono usare valori tabulati.
+Nella tabella, $M$ è la massa del corpo e l'asse indicato passa per il
+centro di massa.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+ \toprule
+ Corpo & Asse & Momento d'inerzia\\
+ \midrule
+ Parallelepipedo & Parallelo al terzo spigolo, perpendicolare alla faccia di
+ lati $a$ e $b$ & $\tfrac1{12}M(a^2+b^2)$\\
+ Sfera piena & Diametro della sfera di raggio $R$ & $\tfrac25 MR^2$\\
+ Guscio sferico sottile & Diametro della sfera di raggio $R$ & $\tfrac23 MR^2$\\
+ \bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+\subsection{Teorema di Huygens--Steiner}
+Siano $A$ un asse e $\mathrm{CM}$ l'asse a esso parallelo e passante per il
+centro di massa. Se $d$ è la distanza perpendicolare fra i due assi,
+\begin{equation}
+ \boxed{I_A=I_{\mathrm{CM}}+Md^2}.
+ \label{c21:steiner}
+\end{equation}
+A parità di direzione, l'asse che passa per il centro di massa ha il
+momento d'inerzia minimo.
+
+\begin{esempioteoria}{Parallelepipedo attorno a uno spigolo}
+Per un parallelepipedo omogeneo, cerchiamo il momento d'inerzia rispetto
+a uno spigolo parallelo all'asse baricentrico della tabella. Nella sezione
+perpendicolare ai due assi, la distanza $d$ va dal centro a un vertice del
+rettangolo. Per Pitagora,
+\[
+ d^2=\left(\frac a2\right)^2+\left(\frac b2\right)^2.
+\]
+Il teorema degli assi paralleli dà
+\[
+ I_A=\frac1{12}M(a^2+b^2)+\frac14M(a^2+b^2)
+    =\frac13M(a^2+b^2).
+\]
+Il limite $b\to0$, a massa $M$ fissata, restituisce il risultato
+per una sbarra sottile di lunghezza $a$.
+\end{esempioteoria}
+
+\begin{esercizioteoria}{Assi paralleli, esercizio proposto}
+Dimostrare il teorema di Huygens--Steiner applicando la scomposizione di
+K\"onig~\eqref{c18:eq:konig} all'energia cinetica di un corpo in rotazione
+attorno ad $A$. Qual è il modulo della velocità del centro di massa,
+espresso in funzione di $d$ e $\omega$?
+\end{esercizioteoria}
+
+\section{Momento di una forza e dinamica}\label{reg:c21-torque}
+
+Consideriamo un punto $P$ di massa $m$ vincolato a distanza $r$ dall'asse.
+La risultante delle forze, compresa la reazione del vincolo, deve fornire
+la componente radiale $-m\omega^2r$ per mantenere la traiettoria circolare.
+La componente tangenziale soddisfa $F_\theta=m\alpha r$. Moltiplicando
+quest'ultima relazione per $r$ si ottiene $rF_\theta=(mr^2)\alpha$.
+
+Per una forza $\vec F$ applicata in $P$, preso un punto $O$ sull'asse,
+\begin{equation}
+ \vec\tau_O=\overrightarrow{OP}\times\vec F,\qquad
+ \tau_z=\vec\tau_O\cdot\hat e_z=rF_\theta.
+ \label{c21:torque}
+\end{equation}
+$\tau_z$ è il \textbf{momento della forza rispetto all'asse} e si misura in
+$\mathrm{N\,m}$. La componente tangenziale della forza è presa con segno.
+Le componenti radiale e parallela all'asse hanno momento assiale nullo.
+Per esempio, una forza applicata perpendicolarmente al manico di una
+chiave produce un momento assiale di modulo $r|\vec F|$, dove $r$ è la
+distanza dal centro del dado. Se la forza giace nel piano della rotazione
+e forma un angolo $\phi$ con il manico, il modulo è $r|\vec F||\sin\phi|$.
+
+\bookfigure{%
+\input{figures/ch21_fig03}}%
+{La forza perpendicolare al manico di una chiave esercita sul dado un
+momento con braccio $r$.}
+
+Per passare dal singolo punto al corpo rigido, sommiamo le equazioni
+tangenziali moltiplicate per i rispettivi raggi $r_i$. Se le forze
+interne agiscono in coppie opposte lungo la congiungente dei due punti,
+ogni coppia ha momento totale nullo. Infatti, indicando con $\vec F_{ij}$
+la forza esercitata da $j$ su $i$, il suo contributo insieme a
+$\vec F_{ji}=-\vec F_{ij}$ è
+$(\vec r_i-\vec r_j)\times\vec F_{ij}=\vec 0$.
+Poiché $\alpha$ è la stessa per tutto il corpo, otteniamo
+\begin{equation}
+ \boxed{\sum_{\mathrm{ext}}\tau_z=I_z\alpha}.
+ \label{c21:rotation-dynamics}
+\end{equation}
+La somma comprende anche l'eventuale momento assiale delle forze di vincolo.
+Una volta fissato il verso positivo, i momenti che tendono a far ruotare il
+corpo in quel verso si sommano con segno positivo, gli altri con segno
+negativo. A parità di momento esterno, un momento d'inerzia maggiore dà
+un'accelerazione angolare minore in modulo.
+
+L'equazione riguarda la componente lungo l'asse. Il momento vettoriale
+può avere anche componenti trasversali. Un corpo privo di simmetria attorno
+all'asse può richiedere reazioni vincolari che mantengano fissa la direzione
+dell'asse, anche quando il bilancio assiale ha questa forma semplice.
+
+\section{Lavoro e potenza}\label{reg:c21-work}
+
+Nella rotazione ad asse fisso lo spostamento di un punto è tangenziale.
+Per una forza applicata al corpo si ha
+$d\mathcal L=\vec F\cdot d\vec s=F_\theta r\,d\theta=\tau_z\,d\theta$.
+Integrando lungo il moto e derivando rispetto al tempo per la potenza
+istantanea si ottiene
+\begin{equation}
+ \mathcal L=\int_{\theta_i}^{\theta_f}\tau_z\,d\theta,\qquad
+ P=\tau_z\omega.
+ \label{c21:rotational-work}
+\end{equation}
+L'integrale segue l'orientamento percorso. Se la rotazione cambia verso
+e il momento varia nel tempo, si può scrivere direttamente
+$\mathcal L=\int_{t_i}^{t_f}\tau_z(t)\omega(t)\,dt$.
+Usando il momento assiale risultante esterno si ottengono il lavoro e la
+potenza totali per il corpo rigido. Infatti, per $I_z$ costante,
+\[
+ \frac{dK}{dt}=I_z\omega\alpha
+             =\omega\sum_{\mathrm{ext}}\tau_z.
+\]
+Questa relazione è la forma rotazionale del teorema dell'energia cinetica.
+
+\par\endgroup

@@ -1,0 +1,16 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,line width=.8pt,font=\small]
+
+\draw[->] (-.5,-.6)--(6,-.6) node[right]{$x$};
+\draw[fill=blue!6] (0,0) rectangle (.8,.65) node[midway]{$1$};
+\draw[fill=blue!6] (4,0) rectangle (4.8,.65) node[midway]{$2$};
+\draw[line width=2pt] (.8,.32)--(4,.32);
+\draw[dashed] (.4,.65)--(.4,1.1) (4.4,.65)--(4.4,1.1);
+\draw[<->] (.4,1.1)--(4.4,1.1) node[midway,above]{$L$};
+\draw[dashed] (.4,0)--(.4,-.6) node[below]{$x_1$};
+\draw[dashed] (4.4,0)--(4.4,-.6) node[below]{$x_2$};
+
+\end{tikzpicture}%
+\end{document}

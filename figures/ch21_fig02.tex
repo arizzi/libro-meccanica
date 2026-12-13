@@ -1,0 +1,36 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round]
+\path[fill=booklight!60] (-1.12,.73)--(-1.12,-.57)
+ arc[start angle=180,end angle=360,x radius=1.12,y radius=.31]
+ --(1.12,.73)--cycle;
+\draw[booknavy] (-1.12,.73)--(-1.12,-.57)
+ arc[start angle=180,end angle=360,x radius=1.12,y radius=.31]
+ --(1.12,.73);
+\filldraw[fill=booklight,draw=booknavy] (0,.73) ellipse (1.12 and .31);
+\path[fill=bookteal!45,even odd rule] (0,.73) ellipse (.73 and .202)
+ (0,.73) ellipse (.57 and .158);
+\draw[bookteal] (0,.73) ellipse (.73 and .202);
+\draw[bookteal] (0,.73) ellipse (.57 and .158);
+\draw[booknavy!70,densely dashed] (0,-1.05)--(0,.82);
+\draw[->,booknavy] (0,.82)--(0,1.52) node[above] {$z$};
+\node[booknavy,below] at (0,-1.25) {Cilindro};
+\draw[->,booknavy!60] (1.55,0)--(2.60,0);
+\begin{scope}[shift={(4.25,0)}]
+ \path[fill=bookteal!45,even odd rule] (0,0) circle (.78) (0,0) circle (.61);
+ \draw[booknavy] (0,0) circle (1.2);
+ \draw[bookteal] (0,0) circle (.78) (0,0) circle (.61);
+ \draw[->,booknavy] (0,0)--(151:1.2) node[midway,above] {$R$};
+ \draw[->,booknavy] (0,0)--(19:.61) node[pos=.57,above] {$r$};
+ \draw[bookteal,{Stealth[length=1.5pt]}-{Stealth[length=1.5pt]}]
+  (45:.61)--(45:.78);
+ \draw[bookteal] (45:.78)--(.94,1.19)
+  node[above right,inner sep=1pt] {$dr$};
+ \draw[bookteal] (-36:.695)--(1.14,-.94)
+  node[right,inner sep=1pt] {$dS$};
+ \fill[booknavy] (0,0) circle (1.35pt);
+\end{scope}
+\node[booknavy,below] at (4.25,-1.25) {Sezione di base};
+\end{tikzpicture}%
+\end{document}

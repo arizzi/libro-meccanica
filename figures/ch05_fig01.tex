@@ -1,0 +1,10 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,x=1.05cm,y=1cm]
+\draw[->] (0,0)--(6.3,0) node[right] {$t/\tau$};\draw[->] (0,0)--(0,2.8) node[above] {$v_y/v_{\mathrm{lim}}$};
+\draw[dashed] (0,2)--(6,2) node[right] {$1$};
+\draw[very thick,blue!70!black,domain=0:6,samples=80] plot(\x,{2*(1-exp(-\x))});
+\draw[dotted] (1,0) node[below] {$1$}--(1,1.264)--(0,1.264) node[left] {$1-e^{-1}$};
+\end{tikzpicture}%
+\end{document}

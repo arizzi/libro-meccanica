@@ -1,0 +1,460 @@
+\chapter{Energia potenziale e conservazione dell'energia}\label{c17}\label{reg:lecture17}
+Il lavoro permette di confrontare due stati del moto senza ricostruire ogni
+istante intermedio. Per alcune forze il vantaggio è ancora maggiore: il lavoro
+si può ricavare conoscendo soltanto la posizione iniziale e quella finale.
+L'energia potenziale traduce questa proprietà in una funzione della posizione.
+Combinandola con l'energia cinetica otterremo un bilancio utile per studiare
+velocità, regioni accessibili e condizioni di contatto con una guida.
+
+\section{Dal lavoro alle forze conservative}\label{reg:c17-conservative}
+\subsection{Il percorso conta?}
+Il teorema dell'energia cinetica afferma che
+\[
+ \Delta K=\sum_i\mathcal L_i,
+ \qquad \mathcal L_i=\int_\gamma\vec F_i\cdot\mathrm d\vec r.
+\]
+Per la forza peso, con l'asse $y$ verticale verso l'alto, abbiamo trovato
+$\mathcal L_{\mathrm p}=-mg(y_B-y_A)$; per una molla ideale con un estremo
+fisso,
+\[
+ \mathcal L_{\mathrm{el}}
+ =-\frac{k}{2}\bigl[(\Delta\ell_B)^2-(\Delta\ell_A)^2\bigr].
+\]
+Contano soltanto gli estremi. Al contrario, su un piano orizzontale fermo,
+se la normale vale $mg$ e $\mu_d$ è costante, l'attrito dinamico compie lavoro
+\[
+ \mathcal L_{\mathrm{attr}}=-\mu_d mgL,
+\]
+dove $L$ è la lunghezza dell'intero percorso. Due traiettorie tra gli stessi
+punti possono avere lunghezze diverse e quindi dare lavori diversi.
+
+Per confrontare percorsi arbitrari consideriamo un \textbf{campo di forze
+stazionario} $\vec F(\vec r)$: una forza assegnata in ogni punto del dominio
+che dipende soltanto dalla posizione. La forza peso uniforme ne è un esempio.
+L'attrito dinamico, invece, dipende anche dalla direzione della velocità:
+passando per lo stesso punto in direzioni diverse si ottengono forze diverse.
+Anche una reazione vincolare dipende generalmente dal moto e dalle altre
+forze, e non si descrive con una funzione della sola posizione.
+
+\subsection{Indipendenza dal percorso e circuitazione nulla}
+Un campo è \textbf{conservativo} se il lavoro tra due punti qualsiasi del suo
+dominio è indipendente dal percorso che li collega. Per due curve
+$\gamma$ e $\gamma'$ da $A$ a $B$,
+\[
+ \mathcal L_{A\to B}^{\gamma}=\mathcal L_{A\to B}^{\gamma'}.
+\]
+Invertendo il verso di una curva, ciascuno spostamento elementare cambia
+segno, mentre il campo nello stesso punto rimane identico:
+\[
+ \vec F\cdot(-\mathrm d\vec r)=-\vec F\cdot\mathrm d\vec r,
+ \qquad \mathcal L_{B\to A}^{\gamma'}=-\mathcal L_{A\to B}^{\gamma'}.
+\]
+Perciò il percorso chiuso ottenuto andando da $A$ a $B$ lungo $\gamma$ e
+ritornando lungo $\gamma'$ ha lavoro nullo. Viceversa, se il lavoro su
+\emph{ogni} curva chiusa del dominio è nullo, allora
+\[
+ 0=\mathcal L_{A\to B}^{\gamma}+\mathcal L_{B\to A}^{\gamma'}
+  =\mathcal L_{A\to B}^{\gamma}-\mathcal L_{A\to B}^{\gamma'},
+\]
+e si recupera l'indipendenza dal percorso. Le due formulazioni equivalenti sono
+\begin{equation}
+ \boxed{\mathcal L_{A\to B}\ \text{indipendente dal percorso}
+ \quad\Longleftrightarrow\quad
+ \oint\vec F\cdot\mathrm d\vec r=0\ \text{su ogni curva chiusa}.}
+\end{equation}
+L'integrale chiuso si chiama \textbf{circuitazione}. Tutti i percorsi devono
+rimanere nel dominio del campo. La condizione riguarda ogni curva chiusa,
+non soltanto alcune curve di prova; in questa forma non occorrono ulteriori
+ipotesi sulla presenza o assenza di buchi nel dominio.
+% FIGURA: due cammini e circuito chiuso, se selezionata.
+
+\section{Definizione e scelta dello zero}\label{reg:c17-potential}
+A un campo conservativo associamo una funzione scalare della posizione,
+$U(\vec r)$, chiamata \textbf{energia potenziale}, tale che
+\begin{equation}
+ \boxed{U(B)-U(A)=-\mathcal L_{A\to B}
+ =-\int_A^B\vec F\cdot\mathrm d\vec r.}\label{c17:eq:potential}
+\end{equation}
+L'unità di misura è il joule. Scelti un punto di riferimento $\vec r_0$ e il
+valore $U(\vec r_0)$, l'integrale determina $U$ in ogni punto collegabile a
+$\vec r_0$ nel dominio. L'indipendenza dal percorso assicura che il risultato
+sia univoco.
+
+La definizione fissa le differenze, non il valore assoluto. Se $U$ è un'energia
+potenziale, anche $U'=U+C$, con $C$ costante, descrive la medesima forza,
+perché $\Delta U'=\Delta U$. Scegliere lo zero serve a semplificare i calcoli:
+non cambia né il lavoro né il moto. Un'energia potenziale negativa è quindi
+perfettamente ammissibile.
+
+\subsection{Forza peso e superfici equipotenziali}
+Nell'approssimazione di gravità uniforme,
+\[
+ \Delta U=mg\,\Delta y,
+ \qquad \boxed{U=mgh,}
+\]
+dove $h$ è la quota verticale rispetto al piano scelto come $h=0$ e $U=0$.
+Il piano di riferimento può essere il pavimento, un tavolo o qualunque altro
+livello utile: sotto quel piano $h<0$ e $U<0$.
+I punti che hanno la stessa energia potenziale costituiscono una
+\textbf{superficie equipotenziale}; per il peso sono piani orizzontali.
+
+\subsection{Energia elastica}
+Per una molla ideale con un estremo fisso e lunghezza a riposo $\ell_0$,
+posto $\Delta\ell=\ell-\ell_0$, scegliamo $U=0$ a riposo e otteniamo
+\begin{equation}
+ \boxed{U_{\mathrm{el}}=\frac12k(\ell-\ell_0)^2.}
+\end{equation}
+La stessa energia positiva corrisponde a uguali moduli di allungamento e
+compressione. Il fissaggio di un estremo permette di esprimere la forza
+sull'altro come funzione della sua sola posizione. Se entrambi gli estremi
+si muovono, l'energia elastica resta definita in funzione della loro distanza,
+ma è un'energia della configurazione dei due estremi: la forza su uno non
+dipende dalla sua sola posizione.
+
+\section{Il bilancio dell'energia meccanica}\label{reg:c17-mechanical-energy}
+Separiamo il lavoro delle forze conservative da quello delle altre forze:
+\begin{align*}
+ \Delta K
+ &=\sum_{\mathrm c}\mathcal L_i+\sum_{\mathrm{nc}}\mathcal L_i\\
+ &=-\sum_{\mathrm c}\Delta U_i+\sum_{\mathrm{nc}}\mathcal L_i.
+\end{align*}
+La somma delle energie potenziali è $U_{\mathrm{tot}}=\sum_{\mathrm c}U_i$.
+Definendo l'\textbf{energia meccanica}
+\[
+ E_M=K+U_{\mathrm{tot}},
+\]
+si trova
+\begin{equation}
+ \boxed{\Delta E_M=\sum_{\mathrm{nc}}\mathcal L_i.}
+ \label{c17:eq:mechanical}
+\end{equation}
+Se il lavoro complessivo delle forze non conservative è nullo lungo il moto,
+\begin{equation}
+ \boxed{E_M=\frac12mv^2+U_{\mathrm{tot}}=\text{costante}.}
+\end{equation}
+Non occorre che tutte le forze siano conservative: una normale ideale su una
+guida \emph{fissa} e liscia è ortogonale allo spostamento e non compie lavoro.
+Se il vincolo si muove, la perpendicolarità alla superficie non garantisce
+invece la perpendicolarità allo spostamento del corpo nel riferimento scelto.
+
+L'attrito può ridurre l'energia meccanica senza distruggere energia: in un
+sistema che comprende anche le superfici a contatto, il bilancio comprende
+l'energia interna, legata ai moti e alle interazioni microscopiche. Per un
+sistema isolato è l'energia totale a conservarsi. L'energia meccanica è una
+parte di tale bilancio; il lavoro delle altre forze ne descrive la variazione.
+Inoltre una forza non conservativa può anche compiere lavoro positivo,
+come accade quando un supporto mobile trascina un corpo mediante attrito.
+
+\section{Ricavare la forza dall'energia potenziale}\label{reg:c17-gradient}
+\subsection{Una dimensione ed equilibrio}
+Dalla relazione infinitesima $\mathrm dU=-F_x\,\mathrm dx$ segue
+\begin{equation}
+ \boxed{F_x(x)=-\frac{\mathrm dU}{\mathrm dx}.}
+\end{equation}
+Se il grafico di $U$ sale verso destra, la forza è diretta verso sinistra;
+se scende, la forza è diretta verso destra. La forza tende dunque a ridurre
+l'energia potenziale, senza che ciò implichi che la velocità abbia sempre lo
+stesso verso della forza.
+
+Una posizione $x_E$ è di \textbf{equilibrio} quando $U'(x_E)=0$.
+Se il punto materiale vi si trova inizialmente fermo e non agiscono altre
+forze, vi rimane. Per capire che cosa accade dopo un piccolo spostamento
+si studia il segno della forza nelle vicinanze:
+\begin{itemize}
+ \item un minimo locale stretto dà un equilibrio stabile. Se $U$ ha pendenza
+ non nulla e cresce allontanandosi dal minimo, la forza punta verso
+ il minimo da entrambi i lati;
+ \item un massimo locale stretto dà un equilibrio instabile. Se $U$ ha
+ pendenza non nulla e decresce allontanandosi dal massimo, la forza punta
+ verso l'esterno da entrambi i lati;
+ \item in un intervallo in cui $U$ è costante, la forza è nulla e un piccolo
+ spostamento seguito da rilascio da fermo lascia il corpo nella nuova
+ posizione: si parla di equilibrio indifferente.
+\end{itemize}
+Per estremi non degeneri il criterio si esprime come
+$U''(x_E)>0$ per il minimo e $U''(x_E)<0$ per il massimo; se la derivata seconda
+è nulla occorre studiare il profilo. L'equilibrio stabile non implica un
+ritorno definitivo alla quiete: senza dissipazione il corpo può oscillare.
+\bookfigure{\input{figures/ch17_fig01}}{Le frecce ai lati di $x_2$ mostrano la forza che allontana
+dal massimo. Le frecce ai lati di $x_3$ mostrano la forza di richiamo verso
+il minimo. Nel tratto piatto ogni posizione è di equilibrio indifferente.}
+
+\subsection{Derivate parziali e gradiente}
+In tre dimensioni,
+\[
+ \mathrm dU=-\vec F\cdot\mathrm d\vec r
+ =-F_x\,\mathrm dx-F_y\,\mathrm dy-F_z\,\mathrm dz.
+\]
+Facendo variare $x$ e tenendo $y,z$ fissi si isola la componente $F_x$.
+La derivata così calcolata è una \textbf{derivata parziale}; analogamente per
+gli altri due assi cartesiani:
+\begin{equation}
+ F_x=-\frac{\partial U}{\partial x},\qquad
+ F_y=-\frac{\partial U}{\partial y},\qquad
+ F_z=-\frac{\partial U}{\partial z}.
+\end{equation}
+Il vettore delle tre derivate parziali si chiama \textbf{gradiente}:
+\begin{equation}
+ \nabla U=\frac{\partial U}{\partial x}\hat x
+ +\frac{\partial U}{\partial y}\hat y
+ +\frac{\partial U}{\partial z}\hat z,
+ \qquad \boxed{\vec F=-\nabla U.}
+\end{equation}
+Questa espressione per le componenti vale in coordinate cartesiane ortonormali.
+Ogni componente ha dimensioni $\mathrm{J/m}=\mathrm N$.
+
+Non si deve prima sostituire una traiettoria $y=y(x)$ e poi chiamare
+$-\mathrm dU/\mathrm dx$ la componente $F_x$: lungo quella traiettoria,
+nel piano, la regola di derivazione dà invece
+\[
+ \frac{\mathrm d}{\mathrm dx}U(x,y(x))
+ =\frac{\partial U}{\partial x}
+  +\frac{\partial U}{\partial y}\frac{\mathrm dy}{\mathrm dx}.
+\]
+Si stanno facendo variare due coordinate, non una sola.
+
+\subsection{Il significato geometrico}
+Su una curva di livello $U(x,y)=\text{costante}$, uno spostamento tangente
+produce $\mathrm dU=\nabla U\cdot\mathrm d\vec r=0$.
+Dove il gradiente è non nullo, esso è quindi perpendicolare alla curva;
+in tre dimensioni è normale alla superficie equipotenziale. Il gradiente
+punta verso la massima crescita di $U$, mentre la forza punta verso la
+massima diminuzione. Nei punti stazionari il gradiente si annulla e non
+definisce una direzione.
+
+Per il peso, $U=mgy$ dà immediatamente $F_x=F_z=0$ e $F_y=-mg$.
+L'analogia con una carta topografica aiuta a leggere il verso di discesa delle
+quote; la gravità fisica resta verticale, mentre il moto vincolato a una
+superficie dipende anche dalla reazione della superficie stessa.
+In più dimensioni un punto stazionario può essere una \textbf{sella}:
+un minimo lungo una direzione e un massimo lungo un'altra. È instabile,
+perché esiste almeno una direzione di allontanamento.
+
+La stessa idea matematica compare nella discesa del gradiente: per ridurre
+una funzione che misura un errore si modificano i suoi parametri nel verso
+opposto al gradiente, calcolato rispetto a quei parametri. È un'analogia sul
+significato del gradiente, non una nuova legge del moto.
+\bookfigure{% Curve di livello schematiche: la normale e' calcolata dall'ellisse.
+\input{figures/ch17_fig02}}{Forza e gradiente sono opposti e normali alla curva equipotenziale. Il gradiente punta verso valori maggiori di $U$, la forza verso valori minori.}
+
+\section{Leggere il moto dal diagramma energetico}\label{reg:c17-energy-diagram}
+Per un moto unidimensionale conservativo, dati $x_0$ e $v_0$, l'energia è
+\[
+ E_0=\frac12mv_0^2+U(x_0).
+\]
+Sul grafico di $U(x)$ rappresentiamo $E_0$ con una retta orizzontale.
+La distanza verticale tra la retta e la curva è l'energia cinetica:
+\begin{equation}
+ K(x)=E_0-U(x)\ge0,
+ \qquad |v(x)|=\sqrt{\frac{2}{m}[E_0-U(x)]}.
+\end{equation}
+Sono \textbf{permesse} le posizioni con $U(x)\le E_0$ e \textbf{proibite}
+quelle con $U(x)>E_0$. Due regioni permesse separate da una barriera proibita
+non sono comunicanti: se il corpo parte in una, non può raggiungere l'altra
+conservando quella stessa energia.
+
+In un punto $x_*$ in cui $U(x_*)=E_0$ la velocità è nulla.
+Se $U'(x_*)\ne0$, la forza è non nulla e il punto è un ordinario
+\textbf{punto di inversione}: il corpo riparte verso la regione permessa.
+L'uguaglianza $U=E_0$, da sola, non basta a garantire un'inversione:
+se coincide con un punto di equilibrio, il corpo può rimanervi fermo oppure,
+per opportune condizioni iniziali, avvicinarvisi asintoticamente.
+Il diagramma determina il modulo della velocità e i limiti energetici del
+moto; il verso iniziale va ancora specificato.
+\bookfigure{% Due livelli distinti: quattro inversioni sotto la barriera, due sopra.
+\input{figures/ch17_fig03}}{Sotto la barriera si hanno due intervalli permessi separati; sopra la barriera un solo intervallo. I pallini indicano i punti di inversione dei due moti. La doppia freccia misura $K_0=E_{\rm bassa}-U(x_0)$.}
+
+\section{Energia e condizioni di contatto}\label{reg:c17-applications}
+Nei problemi seguenti il bilancio energetico determina la velocità, mentre
+l'equazione radiale della dinamica verifica che il vincolo possa esercitare
+la forza richiesta. Conservare energia non garantisce, da solo, di restare
+su una traiettoria assegnata.
+
+\Needspace{10\baselineskip}
+\subsection{Il giro della morte}\label{reg:c17-loop}
+
+\paragraph{Testo.} Una macchinina di massa $m$ viene lasciata partire da fermo da un'altezza $h$ lungo una pista priva di attrito che termina con un anello circolare verticale di raggio $R$ (giro della morte). Determinare l'altezza minima $h_{\min}$ affinché la macchinina riesca a completare l'intero giro senza staccarsi dalla guida.
+
+\paragraph{Svolgimento.}
+Le forze agenti sulla macchinina sono la forza peso $m\vec g$ (conservativa) e la reazione vincolare normale $\vec{N}$. Poiché la pista è fissa, $\vec{N}$ è in ogni istante ortogonale allo spostamento elementare $d\vec{l}$ e compie pertanto lavoro nullo ($\mathcal{L}_{\vec{N}} = 0$). L'energia meccanica si conserva: $\Delta E_M = 0$.
+
+Il vincolo della pista è unilaterale: la guida può solo spingere la macchinina verso il centro dell'anello, ma non trattenerla. Orientando il versore radiale $\hat{\rho}$ verso il centro della circonferenza nel punto più alto della guida (a quota $2R$), la condizione di contatto impone $N_\rho \ge 0$. Il punto più alto è la posizione più critica del giro; al limite del distacco si ha $N = 0$.
+
+Scriviamo la conservazione dell'energia meccanica tra il punto di partenza (a quota $h$, con $v_0 = 0$) e la sommità del giro (a quota $2R$, con velocità $v$):
+\begin{equation}
+mgh = \frac{1}{2}mv^2 + mg(2R) \qquad \Longrightarrow \qquad v^2 = 2gh - 4gR.
+\end{equation}
+Nel punto più alto, proiettando la seconda legge della dinamica $\sum \vec{F} = m\vec{a}$ lungo il versore radiale $\hat{\rho}$ diretto verso il centro (dove l'accelerazione è puramente centripeta, $a_c = v^2/R$), si ha:
+\begin{equation}
+N + mg = m\frac{v^2}{R}.
+\end{equation}
+Imponendo la condizione limite di distacco $N = 0$, si ricava:
+\begin{equation}
+v^2 = gR.
+\end{equation}
+Sostituendo tale valore nell'equazione dell'energia si ottiene:
+\begin{equation}
+gR = 2gh_{\min} - 4gR \qquad \Longrightarrow \qquad 2gh_{\min} = 5gR \qquad \Longrightarrow \qquad \boxed{h_{\min} = \frac{5}{2}R.}
+\end{equation}
+
+
+Per controllare che la sommità sia davvero il punto più critico, misuriamo
+l'angolo $\varphi$ dal punto più basso dell'anello. La quota è
+$R(1-\cos\varphi)$; energia e dinamica radiale forniscono
+\[
+ v^2=2g[h-R(1-\cos\varphi)],\qquad
+ N-mg\cos\varphi=m\frac{v^2}{R}.
+\]
+Quindi $N=mg(2h/R-2+3\cos\varphi)$ è minima alla sommità,
+$\cos\varphi=-1$. Per $h=5R/2$ è non negativa su tutto l'anello.
+Il risultato vale per un punto materiale che scivola su una pista liscia:
+non comprende l'energia di rotazione di ruote o corpi che rotolano.
+\bookfigure{\input{figures/ch17_fig04}}{La normale punta verso il centro anche nel punto laterale; il peso resta verticale. Alla sommità il versore radiale entrante permette di verificare il contatto e il limite di distacco.}
+
+\subsection{Scivolamento su una calotta emisferica}\label{reg:c17-dome}
+
+\paragraph{Testo.} Un punto materiale (un eschimese su un igloo di ghiaccio) si trova in cima a una calotta emisferica liscia di raggio $R$. Perturbato con velocità iniziale trascurabile, inizia a scivolare lungo la superficie senza attrito ($F_A = 0$). Determinare l'angolo $\theta$ rispetto alla verticale in corrispondenza del quale si verifica il distacco dalla calotta.
+
+\paragraph{Svolgimento.}
+Anche in questo caso la forza peso è conservativa e la reazione vincolare normale $\vec{N}$ compie lavoro nullo ($\mathcal{L}_{\vec{N}} = 0$), per cui $\Delta E_M = 0$. Scegliendo lo zero dell'energia potenziale gravitazionale alla base della semisfera ($h = 0$), la quota iniziale è $R$, mentre a un generico angolo $\theta$ la quota vale $R\cos\theta$. La conservazione dell'energia meccanica fornisce:
+\begin{equation}
+mgR = mgR\cos\theta + \frac{1}{2}mv^2.
+\end{equation}
+Prendendo il versore radiale $\hat{\rho}$ uscente dalla superficie sferica e proiettando $\sum \vec{F} = m\vec{a}$ lungo $\hat{\rho}$ (tenendo conto che l'accelerazione radiale è diretta verso il centro e vale $-v^2/R$), si ottiene:
+\begin{equation}
+-mg\cos\theta + N = -m\frac{v^2}{R}.
+\end{equation}
+Al distacco la reazione vincolare si annulla ($N = 0$), da cui segue:
+\begin{equation}
+v^2 = gR\cos\theta.
+\end{equation}
+Sostituendo nell'equazione della conservazione dell'energia e semplificando $mgR$:
+\begin{equation}
+gR = gR\cos\theta + \frac{1}{2}gR\cos\theta \qquad \Longrightarrow \qquad \frac{3}{2}\cos\theta = 1 \qquad \Longrightarrow \qquad \cos\theta = \frac{2}{3}.
+\end{equation}
+L'angolo di distacco risulta dunque:
+\begin{equation}
+\boxed{\theta_{\text{distacco}} = \arccos\left(\frac{2}{3}\right)\simeq48{,}2^\circ.}
+\end{equation}
+
+
+
+La partenza va intesa come limite di una piccola perturbazione: esattamente
+in cima e da fermo il punto sarebbe in equilibrio instabile e resterebbe
+fermo nel modello ideale. Prima del distacco la reazione vale
+$N=mg(3\cos\theta-2)$, positiva fino al valore trovato.
+\bookfigure{\input{figures/ch17_fig05}}{Posizione precedente al distacco: la normale è positiva e diretta come il versore radiale uscente. Al distacco si annulla, mentre il peso resta verticale.}
+
+\section{Lavoro positivo dell\textquotesingle attrito statico}\label{reg:c17-sledge}
+
+\paragraph{Testo.} Un corpo di massa $m = 1\,\mathrm{kg}$ è appoggiato su una slitta orizzontale ed è collegato a un punto fisso $O$ del soffitto tramite una molla di lunghezza a riposo $\ell_0 = 40\,\mathrm{cm}$, inizialmente verticale e non tesa. Il coefficiente di attrito statico tra il corpo e la slitta è $\mu_s = 0{,}2$. La slitta viene tirata molto lentamente verso destra (moto quasi-statico) finché il corpo inizia a scivolare su di essa, evento che si verifica quando la molla forma un angolo $\tilde{\theta} = 30^\circ$ con la verticale. Calcolare il lavoro compiuto fino a quel momento dalla forza di attrito che agisce sul corpo di massa $m$.
+
+\paragraph{Svolgimento.}
+Analizziamo il solo blocchetto di massa $m$ come sistema fisico: su di esso agiscono la forza peso $m\vec g$, la forza elastica $\vec{F}_{\mathrm{el}}$, la reazione normale $\vec{N}$ della slitta e la forza di attrito statico $\vec{F}_A$ (diretta verso destra per opporsi al richiamo orizzontale della molla). La forza esterna $\vec{F}_{\mathrm{est}}$ applicata per muovere la slitta non agisce direttamente sul blocchetto.
+
+Poiché il moto è quasi-statico, l'energia cinetica del blocchetto è trascurabile sia all'inizio sia al momento dello scivolamento ($K \approx 0$). L'unica forza non conservativa che compie lavoro sul blocchetto è la forza di attrito statico $\vec{F}_A$ (poiché $\vec{N}$ è ortogonale allo spostamento orizzontale del blocchetto). Applicando il teorema dell'energia meccanica al blocchetto tra lo stato iniziale ($U_{\mathrm{el}}^i = 0$) e l'istante di incipiente scivolamento ($U_{\mathrm{el}}^f = \frac{1}{2}k\,\Delta \ell_f^2$), si ottiene:
+\begin{equation}
+\mathcal{L}_{F_A} = \Delta E_M = U_{\mathrm{el}}^f - 0 = \frac{1}{2}k\,\Delta \ell_f^2 > 0.
+\end{equation}
+La forza di attrito compie infatti un lavoro positivo, poiché è concorde allo spostamento del blocchetto verso destra.
+
+La costante elastica $k$ non è assegnata, ma può essere ricavata dalle condizioni di equilibrio limite all'angolo $\tilde{\theta} = 30^\circ$, in cui la forza di attrito raggiunge il suo valore massimo $F_A = F_{A,\max} = \mu_s N$. Proiettando la condizione di equilibrio lungo gli assi $\hat{y}$ (verticale verso l'alto) e $\hat{x}$ (orizzontale verso destra):
+\begin{equation}
+\begin{cases}
+\hat{y}: & N - mg + F_{\mathrm{el}}\cos\tilde{\theta} = 0, \\[4pt]
+\hat{x}: & \mu_s N - F_{\mathrm{el}}\sin\tilde{\theta} = 0.
+\end{cases}
+\end{equation}
+Ricordando che per $\tilde{\theta} = 30^\circ$ si ha $\cos\tilde{\theta} = \frac{\sqrt{3}}{2}$ e $\sin\tilde{\theta} = \frac{1}{2}$, dalla prima equazione si ottiene
+\begin{equation}
+N = mg - F_{\mathrm{el}}\frac{\sqrt{3}}{2}.
+\end{equation}
+Sostituendo nella seconda equazione:
+\begin{equation}
+\mu_s mg - F_{\mathrm{el}}\left(\mu_s\frac{\sqrt{3}}{2} + \frac{1}{2}\right) = 0 \qquad \Longrightarrow \qquad F_{\mathrm{el}} = \frac{2\mu_s mg}{\mu_s\sqrt{3} + 1}.
+\end{equation}
+
+Dalla geometria del sistema, la lunghezza finale della molla vale $\ell_f = \frac{\ell_0}{\cos\tilde{\theta}} = \frac{2\ell_0}{\sqrt{3}}$, per cui l'allungamento finale è:
+\begin{equation}
+\Delta \ell_f = \ell_f - \ell_0 = \ell_0\left(\frac{2}{\sqrt{3}} - 1\right).
+\end{equation}
+Poiché $F_{\mathrm{el}} = k\,\Delta \ell_f$, si ricava la costante elastica:
+\begin{equation}
+k = \frac{F_{\mathrm{el}}}{\Delta \ell_f} = \frac{2\mu_s mg}{\ell_0\left(\mu_s\sqrt{3} + 1\right)\left(\frac{2}{\sqrt{3}} - 1\right)}.
+\end{equation}
+Infine, sostituendo $k$ e $\Delta \ell_f$ nell'espressione del lavoro della forza di attrito si ottiene:
+\begin{equation}
+\mathcal{L}_{F_A} = \frac{1}{2}k\,\Delta \ell_f^2 = \frac{1}{2}F_{\mathrm{el}}\,\Delta \ell_f = \frac{\mu_s m g \ell_0}{\mu_s\sqrt{3} + 1}\left(\frac{2}{\sqrt{3}} - 1\right).
+\end{equation}
+
+
+
+Con $g=9{,}81\,\mathrm{m/s^2}$ si trovano
+$\Delta\ell_f\simeq0{,}0619\,\mathrm m$, $F_{\mathrm{el}}\simeq2{,}91\,\mathrm N$
+e $k\simeq47{,}1\,\mathrm{N/m}$. La sostituzione numerica completa il bilancio:
+\[
+ \boxed{\mathcal L_{F_A}\simeq0{,}0902\,\mathrm J.}
+\]
+Il valore è positivo: l'attrito trasferisce energia dalla slitta al blocco e
+alla molla, pur senza scorrimento relativo fino alla soglia. Il lavoro
+opposto dell'attrito sulla slitta non va aggiunto al bilancio del solo blocco.
+\bookfigure{\input{figures/ch17_fig06}}{La forza esterna agisce sulla slitta. In verde le forze sul blocco; in terracotta quelle sulla slitta, con le reazioni opposte di contatto. $\vec P_s$ è il peso della slitta e $\vec N_p$ la normale del piano.}
+
+\Needspace{12\baselineskip}
+\section{Un pendolo con accelerazioni di uguale modulo}\label{reg:c17-pendulum}
+
+\paragraph{Testo.} Un pendolo semplice costituito da un filo inestensibile di lunghezza $\ell$ e da una massa $m$ oscilla senza attrito, mantenendo il filo teso, tra gli estremi simmetrici $A$ e $B$ passando per il punto più basso $C$. Determinare l'ampiezza angolare $\theta$ sapendo che il modulo dell'accelerazione negli estremi $A$ e $B$ è uguale al modulo dell'accelerazione nel punto inferiore $C$:
+\begin{equation}
+|\vec{a}_A| = |\vec{a}_B| = |\vec{a}_C|.
+\end{equation}
+
+\paragraph{Svolgimento.}
+Analizziamo l'accelerazione nei due punti significativi:
+\begin{itemize}
+    \item \textbf{Nel punto estremo $A$} (di ampiezza $\theta$): la velocità è nulla ($v_A = 0$), quindi si annulla l'accelerazione centripeta ($a_c = v_A^2/\ell = 0$). L'accelerazione è puramente tangenziale; proiettando $\vec{T} + m\vec g = m\vec{a}$ lungo il versore tangenziale diretto verso $C$ si ha
+    \begin{equation}
+    mg\sin\theta = m a_T \qquad \Longrightarrow \qquad |\vec{a}_A| = a_T = g\sin\theta.
+    \end{equation}
+    \item \textbf{Nel punto più basso $C$} ($\theta = 0$): la forza peso e la tensione sono entrambe puramente radiali, sicché $a_T = 0$ e l'accelerazione coincide con la sola componente centripeta:
+    \begin{equation}
+    |\vec{a}_C| = a_c = \frac{v^2}{\ell}.
+    \end{equation}
+\end{itemize}
+
+Uguagliando i moduli $|\vec{a}_A| = |\vec{a}_C|$ si ottiene la condizione:
+\begin{equation}
+g\sin\theta = \frac{v^2}{\ell}.
+\end{equation}
+Per determinare $v^2$ applichiamo la conservazione dell'energia meccanica tra $A$ e $C$ (poiché la tensione $\vec{T}$ è sempre ortogonale allo spostamento e non compie lavoro). Fissato $h = 0$ nel punto $C$, la quota di $A$ è $h_0 = \ell(1 - \cos\theta)$, quindi:
+\begin{equation}
+mg\ell(1 - \cos\theta) = \frac{1}{2}mv^2 \qquad \Longrightarrow \qquad v^2 = 2g\ell(1 - \cos\theta).
+\end{equation}
+Sostituendo nella condizione sulle accelerazioni si ricava l'equazione trigonometrica:
+\begin{equation}
+g\sin\theta = 2g(1 - \cos\theta) \qquad \Longrightarrow \qquad \sin\theta = 2(1 - \cos\theta).
+\end{equation}
+
+Ponendo $c = \cos\theta$ (con $\sin\theta = \sqrt{1 - c^2} \ge 0$ per $\theta \in [0, \pi/2]$) ed elevando entrambi i membri al quadrato (il che è equivalente poiché entrambi i membri sono non negativi):
+\begin{equation}
+1 - c^2 = 4(1 - c)^2 \qquad \Longrightarrow \qquad (1 - c)(1 + c) = 4(1 - c)^2.
+\end{equation}
+Oltre alla soluzione banale $c = 1$ ($\theta = 0$, corpo fermo nella posizione di equilibrio), per $c \neq 1$ possiamo dividere entrambi i membri per $(1 - c)$:
+\begin{equation}
+1 + c = 4 - 4c \qquad \Longrightarrow \qquad 5c = 3 \qquad \Longrightarrow \qquad \cos\theta = \frac{3}{5}.
+\end{equation}
+L'ampiezza angolare cercata è quindi:
+\begin{equation}
+\boxed{\theta = \arccos\left(\frac{3}{5}\right)\simeq53{,}1^\circ.}
+\end{equation}
+
+
+
+
+\bookfigure{\input{figures/ch17_fig07}}{Accelerazioni in terracotta e forze in verde: agli estremi l’accelerazione è tangenziale, al fondo è centripeta. I diagrammi separati mostrano tensione e peso; $\hat\rho$ è uscente e $\hat t$ è diretto verso $C$. La quota $h_0$ fissa il bilancio energetico.}
+
+La soluzione è compatibile con un filo: agli estremi
+$T_A=mg\cos\theta=3mg/5>0$, e durante la discesa la tensione cresce.
+Più in generale, agli estremi di un'oscillazione da fermo occorre
+$T=mg\cos\theta\ge0$, perciò non si può assumere un'ampiezza superiore a
+$90^\circ$ mantenendo il filo teso. La soluzione $\theta=0$ corrisponde
+al pendolo sempre fermo e non all'oscillazione richiesta.

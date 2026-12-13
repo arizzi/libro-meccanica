@@ -1,0 +1,28 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (Ti) at (1.55,0);
+\coordinate (Tf) at (3.85,0);
+\coordinate (Picco) at (2.67,2.14);
+\fill[bookterra!21] (Ti)
+  .. controls (1.93,0) and (1.94,2.14) .. (Picco)
+  .. controls (3.40,2.14) and (3.47,0) .. (Tf) -- cycle;
+\draw[->,booknavy] (-.15,0)--(5.70,0) node[right] {$t$};
+\draw[->,booknavy] (0,-.55)--(0,2.54) node[above] {$F_x$};
+\draw[very thick,bookterra] (Ti)
+  .. controls (1.93,0) and (1.94,2.14) .. (Picco)
+  .. controls (3.40,2.14) and (3.47,0) .. (Tf);
+\node[bookterra,above right] at (3.20,1.60) {$F_{\mathrm{urto},x}$};
+\draw[thick,bookteal] (.22,.30)
+  .. controls (1.30,.26) and (1.73,.27) .. (2.73,.34)
+  .. controls (3.26,.38) and (4.11,.32) .. (4.52,.35)
+  node[right] {$T_x$};
+\draw[thick,booknavy!75,densely dashed] (.22,-.23)--(4.52,-.23)
+  node[right] {$(m\vec g)_x$};
+\foreach \p/\lab in {Ti/t_i,Tf/t_f} {
+  \draw[booknavy] ($(\p)+(0,.09)$)--($(\p)+(0,-.08)$);
+  \node[booknavy,below] at ($(\p)+(0,-.31)$) {$\lab$};
+}
+\end{tikzpicture}%
+\end{document}

@@ -1,0 +1,13 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.86]
+\fill[blue!5] (-.7,0) rectangle (7,3);\draw[thick] (-.7,0)--(7,0);\draw[thick] (-.7,3)--(7,3);
+\coordinate(A) at (1,0);\draw[->,very thick,blue!70!black] (A)--(2.5,3) node[above] {$B_t$};
+\draw[->,very thick,orange!85!black] (A)--(1,3) node[above] {$B_\ell$};
+\draw[->,thick] (4,1.5)--(5.8,1.5) node[midway,above] {$\vec v_c$};
+\draw[<->] (-.3,0)--(-.3,3) node[midway,left] {$L$};\node[below] at (A) {$A$};
+\draw[<->] (1,3.65)--(2.5,3.65) node[midway,above] {$L/k$};
+\node[align=left] at (5.2,.6) {blu: tempo minimo\\arancio: percorso minimo};
+\end{tikzpicture}%
+\end{document}

@@ -1,0 +1,800 @@
+\chapter{Lavoro, potenza ed energia cinetica}\label{c15}\label{reg:lecture15}
+\section{Energia cinetica: perché introdurre una nuova grandezza}\label{reg:c15-energy}
+
+Introduciamo due concetti: l'energia, per ora nella forma di energia cinetica,
+e il lavoro. Nel seguito del corso incontreremo diverse forme di energia e
+leggi di conservazione. Dire che una quantità si conserva significa che rimane
+costante nel tempo. Tenendo conto delle forme di energia coinvolte, queste
+leggi permetteranno di rispondere a domande sul moto senza dover ogni volta
+integrare le equazioni che derivano da $\vec F=m\vec a$.
+
+Anche quando usiamo una legge oraria già nota, come quella del moto
+uniformemente accelerato, stiamo usando il risultato di un'integrazione fatta
+in precedenza. L'obiettivo è trovare un'altra strada per alcune domande sulla
+velocità o sulla posizione. Cominciamo dalla definizione di una grandezza
+cinematica, l'\textbf{energia cinetica di un punto materiale} di massa $m$,
+indicata con $K$:
+\begin{equation}
+ K=\frac12mv^2.
+ \label{c15:eq:energia}
+\end{equation}
+La massa si misura in chilogrammi e la velocità in metri al secondo, quindi
+\[
+ [K]=\mathrm{kg}\,\frac{\mathrm{m}^2}{\mathrm{s}^2}=\mathrm{J}.
+\]
+A questa unità si dà il nome di \emph{joule}, simbolo $\mathrm{J}$.
+
+L'energia cinetica dipende dal sistema di riferimento attraverso il modulo
+della velocità misurata. Il simbolo $v^2$ indica infatti il \emph{modulo
+quadro} del vettore velocità,
+\[
+ v^2=|\vec v|^2=\vec v\cdot\vec v.
+\]
+Questa osservazione servirà quando torneremo alla forma vettoriale del problema.
+Per ora la definizione, da sola, non dice come varia l'energia cinetica sotto
+l'azione di una forza.
+
+\newpage
+\section{Una forza costante in una dimensione}\label{reg:c15-constant-force}
+
+\begin{esempioteoria}{Eliminare il tempo}
+
+Consideriamo un punto materiale che si muove lungo un asse, soggetto a una
+sola forza costante $F$. Le componenti $F$, $a$ e $v$ possono avere entrambi i
+segni. Vogliamo capire quanto vale
+\[
+ \Delta K=\frac12mv^2-\frac12mv_0^2.
+\]
+Poiché $a=F/m$ è costante, conosciamo già le equazioni del moto:
+\[
+ v(t)=v_0+at,\qquad x(t)=x_0+v_0t+\frac12at^2.
+\]
+Ricaviamo il tempo dalla prima e sostituiamolo nella seconda. Scrivendo
+$\Delta x=x-x_0$, per $a\ne0$ abbiamo
+\[
+ t=\frac{v-v_0}{a},\qquad
+ \Delta x=v_0\frac{v-v_0}{a}
+       +\frac12a\frac{(v-v_0)^2}{a^2}.
+\]
+Moltiplicando per $a$ e sviluppando il quadrato,
+\begin{align*}
+ a\Delta x
+ &=v_0v-v_0^2+\frac12v^2+\frac12v_0^2-vv_0\\
+ &=\frac12v^2-\frac12v_0^2.
+\end{align*}
+I termini $v_0v$ si cancellano; i due termini in $v_0^2$ danno
+$-v_0^2+v_0^2/2=-v_0^2/2$. Sostituendo $a=F/m$ e moltiplicando per $m$,
+\begin{equation}
+ \boxed{F\Delta x=\frac12mv^2-\frac12mv_0^2=\Delta K.}
+ \label{c15:eq:lavoro1d}
+\end{equation}
+Il tempo è scomparso: abbiamo una relazione fra forza, spostamento e variazione
+del quadrato della velocità. Se $a=0$, il risultato resta vero direttamente,
+perché la forza e la variazione di energia cinetica sono entrambe nulle.
+
+Alla quantità $F\Delta x$ daremo il nome di lavoro, ma \emph{non} assumeremo
+«forza per spostamento» come definizione generale. Questo risultato è stato
+ricavato soltanto per una forza costante in una dimensione. L'esempio serve a
+farci un'idea del legame; ora ripartiamo dalla dinamica nel caso generale.
+\end{esempioteoria}
+
+\newpage
+\section{Dalla dinamica al lavoro}\label{reg:c15-work-theorem}
+
+Indichiamo con $\vec F$ la \emph{risultante} di tutte le forze sul punto:
+\[
+ \vec F=\sum_i\vec F_i=m\vec a.
+\]
+Lavoriamo in un riferimento inerziale e con massa costante. Facciamo il
+prodotto scalare di entrambi i membri per la velocità:
+\[
+ \vec F\cdot\vec v=m\vec a\cdot\vec v
+ =m\frac{\mathrm d\vec v}{\mathrm d t}\cdot\vec v.
+\]
+Per riconoscere l'espressione a destra, deriviamo l'energia cinetica:
+\begin{align*}
+ \frac{\mathrm d K}{\mathrm d t}
+ &=\frac12m\frac{\mathrm d}{\mathrm d t}(\vec v\cdot\vec v)\\
+ &=\frac12m\left(
+ \frac{\mathrm d\vec v}{\mathrm d t}\cdot\vec v
+ +\vec v\cdot\frac{\mathrm d\vec v}{\mathrm d t}\right)\\
+ &=m\frac{\mathrm d\vec v}{\mathrm d t}\cdot\vec v.
+\end{align*}
+I due prodotti sono uguali perché il prodotto scalare è commutativo:
+scambiando i vettori l'angolo cambia segno, ma il coseno è una funzione pari.
+Lo si vede anche dalle componenti: $\vec a\cdot\vec b=a_xb_x+a_yb_y+a_zb_z$.
+Dunque ciò che abbiamo ottenuto dalla seconda legge è
+\[
+ \vec F\cdot\vec v=\frac{\mathrm d K}{\mathrm d t}.
+\]
+Conosciamo la derivata dell'energia cinetica e vogliamo la sua variazione:
+integriamo fra due istanti $t_A$ e $t_B$,
+\begin{equation}
+ \int_{t_A}^{t_B}\vec F\cdot\vec v\,\mathrm d t
+ =\int_{t_A}^{t_B}\frac{\mathrm d K}{\mathrm d t}\,\mathrm d t
+ =K(B)-K(A)=\Delta K.
+ \label{c15:eq:integrale_tempo}
+\end{equation}
+La velocità è la derivata dello spostamento vettoriale. Usando la notazione
+$\mathrm d\vec s$ per lo spostamento infinitesimo,
+\[
+ \vec v=\frac{\mathrm d\vec s}{\mathrm d t},\qquad
+ \int_{t_A}^{t_B}\vec F\cdot\frac{\mathrm d\vec s}{\mathrm d t}\,\mathrm d t
+ =\int_\gamma\vec F\cdot\mathrm d\vec s.
+\]
+Qui $\gamma$ è la traiettoria percorsa da $A$ a $B$. Abbiamo così trovato
+\begin{equation}
+ \Delta K=\int_\gamma\vec F\cdot\mathrm d\vec s.
+ \label{c15:eq:integrale_linea}
+\end{equation}
+
+\subsection{Che cosa significa l'integrale lungo la traiettoria}
+
+Possiamo immaginare la traiettoria come una successione di piccoli spostamenti
+vettoriali, tangenti alla curva. In ciascun punto prendiamo la forza locale,
+facciamo il prodotto scalare con il piccolo spostamento e sommiamo tutti i
+contributi. Il limite, quando i tratti diventano sempre più piccoli, è
+l'integrale di linea. Non basta dare gli estremi $A$ e $B$: in generale occorre
+anche specificare la traiettoria $\gamma$.
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\input{figures/ch15_fig01}\par\captionof{figure}{Il lavoro somma le componenti locali della forza lungo gli spostamenti tangenti alla traiettoria.}\end{minipage}\par\medskip
+
+A questo integrale diamo il nome di \textbf{lavoro della forza}:
+\begin{equation}
+ \boxed{\mathcal L=\int_\gamma\vec F\cdot\mathrm d\vec s.}
+ \label{c15:eq:lavoro}
+\end{equation}
+Questa sarà la definizione operativa di lavoro. Per calcolarlo concretamente
+cercheremo di esprimere il prodotto scalare in modo da ricondurci a integrali
+che sappiamo svolgere.
+
+\subsection{Un'altra strada: definire la potenza}
+
+C'è anche un modo di esprimere lo stesso lavoro che usa direttamente un
+integrale nel tempo. Definiamo la \textbf{potenza di una forza} come
+\begin{equation}
+ P=\vec F\cdot\vec v.
+ \label{c15:eq:potenza}
+\end{equation}
+L'integrale già ottenuto in \eqref{c15:eq:integrale_tempo} diventa
+\[
+ \Delta K=\int_{t_A}^{t_B}P\,\mathrm d t.
+\]
+Possiamo perciò scrivere il lavoro anche nella forma
+\begin{equation}
+ \mathcal L=\int_{t_A}^{t_B}P\,\mathrm d t,
+ \qquad P=\frac{\mathrm d\mathcal L}{\mathrm d t}.
+\end{equation}
+Abbiamo parametrizzato la traiettoria con il tempo: invece di un integrale
+lungo la curva, usiamo un integrale ordinario in $t$. La potenza è uno scalare
+e si misura in joule al secondo, unità chiamata \emph{watt}:
+\[
+ [P]=\frac{\mathrm{J}}{\mathrm{s}}=\mathrm{W}.
+\]
+
+\subsection{Definizioni e contenuto fisico}
+
+Raccogliamo i passaggi. Abbiamo definito l'energia cinetica, il lavoro e la
+potenza:
+\[
+ K=\frac12mv^2,\qquad
+ \mathcal L=\int_\gamma\vec F\cdot\mathrm d\vec s
+        =\int_{t_A}^{t_B}P\,\mathrm d t,
+ \qquad P=\vec F\cdot\vec v.
+\]
+Ma l'uguaglianza
+\begin{equation}
+ \boxed{\Delta K=\mathcal L_{\mathrm{tot}}}
+ \label{c15:eq:teorema}
+\end{equation}
+non è un'ulteriore definizione: è il risultato fisico che abbiamo ricavato da
+$\vec F=m\vec a$. Si chiama \textbf{teorema delle forze vive}, o
+\textbf{teorema dell'energia cinetica}. Fin qui $\vec F$ è la risultante,
+quindi il lavoro che compare nel teorema è quello totale.
+
+\section{Dal lavoro infinitesimo ai primi casi particolari}\label{reg:c15-elementary-work}
+
+Torniamo al significato geometrico dell'integrale. Per ciascun piccolo tratto
+il contributo al lavoro è
+\[
+ \mathrm d\mathcal L=\vec F\cdot\mathrm d\vec s.
+\]
+Il prodotto scalare di due vettori vale
+\[
+ \vec a\cdot\vec b=|\vec a|\,|\vec b|\cos\theta.
+\]
+A moduli fissati è massimo quando i vettori sono paralleli e concordi, mentre
+è nullo quando sono ortogonali. Quindi soltanto la componente della forza
+lungo lo spostamento contribuisce al lavoro.
+
+\subsection{Ritrovare il caso unidimensionale}
+
+Consideriamo di nuovo il moto lungo $x$, con forza costante nella stessa
+direzione dell'asse. Le componenti sono
+\[
+ \vec F=(F,0,0),\qquad \mathrm d\vec s=(\mathrm d x,0,0).
+\]
+Prima eseguiamo il prodotto scalare, poi usiamo la costanza di $F$:
+\[
+ \mathcal L=\int_A^B\vec F\cdot\mathrm d\vec s
+ =\int_{x_A}^{x_B}F\,\mathrm d x
+ =F\int_{x_A}^{x_B}\mathrm d x=F\Delta x.
+\]
+Ritroviamo il risultato iniziale senza dover usare ancora le leggi del moto
+uniformemente accelerato: adesso segue dal caso generale. Se la forza varia,
+non possiamo portarla fuori dall'integrale; se non è parallela allo
+spostamento, dobbiamo tenere conto del prodotto scalare.
+
+\subsection{Lavoro della risultante e lavoro di una singola forza}
+
+Se una forza è ortogonale allo spostamento, il suo lavoro è nullo. Qui però
+stiamo parlando di \emph{una} forza, mentre il teorema è stato dimostrato per la
+risultante. Possiamo definire il lavoro di ogni singola forza $\vec F_i$ con
+lo stesso integrale e sfruttare la linearità:
+\begin{align*}
+ \mathcal L_{\mathrm{tot}}
+ &=\int_\gamma\left(\sum_i\vec F_i\right)\cdot\mathrm d\vec s\\
+ &=\int_\gamma\sum_i(\vec F_i\cdot\mathrm d\vec s)
+ =\sum_i\int_\gamma\vec F_i\cdot\mathrm d\vec s
+ =\sum_i\mathcal L_i.
+\end{align*}
+Possiamo prima sommare le forze e calcolare il lavoro della risultante, oppure
+calcolare separatamente i lavori e poi sommarli. Nel teorema resta comunque
+\[
+ \Delta K=\mathcal L_{\mathrm{tot}}=\sum_i\mathcal L_i.
+\]
+È la stessa attenzione richiesta da $\vec F=m\vec a$: l'accelerazione del
+corpo è una sola e dipende dalla risultante, non da una forza presa
+arbitrariamente fra quelle presenti.
+
+Consideriamo ora un corpo che continua a muoversi lungo una retta, anche per
+l'effetto di altre forze, e confrontiamo tre possibili forze applicate:
+\begin{itemize}
+ \item una forza concorde allo spostamento compie lavoro positivo;
+ \item una forza ortogonale compie lavoro nullo e ha anche
+       $P=\vec F\cdot\vec v=0$;
+ \item una forza opposta allo spostamento compie lavoro negativo,
+       perché il coseno dell'angolo di $180^\circ$ è $-1$.
+\end{itemize}
+Se il lavoro considerato è quello totale, nei tre casi l'energia cinetica
+rispettivamente aumenta, resta costante o diminuisce. In particolare,
+l'energia cinetica si conserva quando la somma dei lavori è nulla.
+
+\section{Il proiettile: prima il segno, poi il lavoro del peso}\label{reg:c15-weight-work}
+
+\begin{esercizioteoria}{Il peso durante il volo}
+
+Riprendiamo il proiettile lanciato con velocità iniziale $\vec v_0$,
+trascurando la resistenza dell'aria. Indichiamo con $A$ il punto di lancio,
+con $B$ quello di massima altezza e con $C$ il ritorno alla quota iniziale.
+L'unica forza dopo il lancio è il peso. \textbf{Prova tu.} Prima di fare conti, determina il segno del lavoro nei due tratti e della potenza al vertice.
+
+\textbf{Svolgimento.}
+
+Durante la salita la velocità è tangente alla traiettoria e forma con il
+peso un angolo maggiore di $90^\circ$: il prodotto scalare è negativo e
+$\mathcal L_{A\to B}<0$. Al vertice la velocità è orizzontale e il peso verticale,
+perciò la potenza del peso è istantaneamente nulla. Durante la discesa
+l'angolo è minore di $90^\circ$ e $\mathcal L_{B\to C}>0$.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\input{figures/ch15_fig02}\par\captionof{figure}{Il peso ostacola la salita e favorisce la discesa; al vertice la sua potenza è nulla.}\end{minipage}\par\medskip
+
+
+La forza peso è costante, quindi possiamo anche calcolarne il lavoro.
+Scegliamo $y$ verso l'alto:
+\[
+ \vec F_p=m\vec g,\qquad
+ \vec g=(0,-g,0),\qquad \mathrm d\vec s=(\mathrm d x,\mathrm d y,\mathrm d z).
+\]
+Eseguendo il prodotto scalare,
+\[
+ \vec g\cdot\mathrm d\vec s
+ =0\,\mathrm d x-g\,\mathrm d y+0\,\mathrm d z=-g\,\mathrm d y.
+\]
+Quindi
+\begin{equation}
+ \mathcal L_p=\int_\gamma m\vec g\cdot\mathrm d\vec s
+ =-mg\int_{y_i}^{y_f}\mathrm d y=-mg\Delta y.
+ \label{c15:eq:peso}
+\end{equation}
+Conta soltanto la differenza di quota. In salita $\Delta y>0$ e il lavoro è
+negativo; in discesa è positivo. Da $A$ a $C$ la quota non cambia, dunque
+\[
+ \mathcal L_{A\to C}=0=K(C)-K(A).
+\]
+Ne segue $K(C)=K(A)$ e quindi
+\[
+ |\vec v_C|=|\vec v_0|.
+\]
+Sono uguali i moduli delle velocità, non i vettori.
+
+Si potrebbe svolgere il ragionamento anche per componenti. Il vantaggio del
+formalismo usato è che il prodotto scalare conduce a un unico bilancio:
+lavoro ed energia cinetica sono scalari, anche quando il moto è
+tridimensionale. Non occorre introdurre tre energie cinetiche distinte.
+\end{esercizioteoria}
+
+\newpage
+\section{Il blocco sul piano: trascinamento e arresto}\label{reg:c15-friction-stop}
+
+\begin{esempioteoria}{Frenare con il solo attrito}
+
+Consideriamo un blocco di massa $m$ che si muove su un piano orizzontale. Ci
+sono il peso, la reazione normale $\vec N$, l'attrito dinamico $\vec F_a$
+e, eventualmente, una forza esterna orizzontale che lo tira.
+Quali forze fanno lavoro? Peso e normale sono ortogonali allo spostamento:
+compiono lavoro soltanto la forza esterna e l'attrito.
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\input{figures/ch15_fig03}\par\captionof{figure}{Sul piano fermo l'attrito frena il blocco; peso e normale non compiono lavoro.}\end{minipage}\par\medskip
+
+
+Se vogliamo mantenere la velocità costante, l'energia cinetica non deve
+variare. Occorre quindi che i lavori delle due forze orizzontali si
+compensino:
+\[
+ \Delta K=0,\qquad \mathcal L_{\mathrm{est}}+\mathcal L_a=0.
+\]
+Per forze costanti sullo stesso spostamento ciò richiede
+$F_{\mathrm{est}}=|F_a|$.
+
+Togliamo ora la forza esterna e lasciamo al blocco una velocità iniziale
+$v_0>0$, con coefficiente di attrito dinamico $\mu_d>0$. Vogliamo trovare lo spazio d'arresto, questa volta senza ricavare
+prima l'accelerazione, poi il tempo di arresto e infine la posizione.
+Quando il blocco si ferma, l'energia cinetica finale è nulla:
+\[
+ \Delta K=0-\frac12mv_0^2=\mathcal L_{\mathrm{tot}}
+ =\mathcal L_a+\mathcal L_p+\mathcal L_N.
+\]
+Gli ultimi due lavori sono nulli, quindi resta da calcolare quello
+dell'attrito. Il suo modulo è $|\vec F_a|=\mu_dN$. Poiché il blocco non
+accelera verticalmente,
+\[
+ N-mg=0,\qquad N=mg,\qquad |\vec F_a|=\mu_dmg.
+\]
+Se $x$ è orientato nel verso dello spostamento, il prodotto scalare introduce
+il segno meno:
+\[
+ \mathcal L_a=\int\vec F_a\cdot\mathrm d\vec s
+ =\int-\mu_dmg\,\mathrm d x=-\mu_dmg\Delta x.
+\]
+Sostituendo nel bilancio,
+\[
+ -\frac12mv_0^2=-\mu_dmg\Delta x.
+\]
+Si cancellano la massa e i due segni meno, e otteniamo
+\begin{equation}
+ \boxed{\Delta x=\frac{v_0^2}{2\mu_dg}.}
+ \label{c15:eq:arresto}
+\end{equation}
+Non è stato necessario trovare il tempo. Quando un problema chiede una
+velocità o una posizione, ma non quando vengono raggiunte, vale la pena
+chiedersi se lavoro ed energia permettano di risolverlo senza la legge oraria.
+\end{esempioteoria}
+
+\section{L'attrito fa sempre lavoro negativo?}\label{reg:c15-friction-work}
+
+Nell'esercizio precedente sì. Ma possiamo far accelerare un portafogli
+trascinandolo con la mano, oppure tirando un foglio su cui è appoggiato:
+l'attrito può essere la forza che lo mette in moto e ne aumenta l'energia
+cinetica. Quindi il lavoro dell'attrito su un corpo non è sempre negativo.
+
+Il punto da ricordare è che l'attrito dinamico non si oppone alla velocità
+del corpo in qualunque riferimento: si oppone al \emph{moto relativo fra le
+superfici a contatto}. Quando muoviamo la mano o il foglio, l'attrito si oppone
+allo scorrimento del portafogli rispetto alla superficie, non necessariamente
+al moto del portafogli rispetto al laboratorio.
+
+Invertire il verso degli assi non cambia il segno del lavoro: cambiano insieme
+le componenti della forza e dello spostamento, e il loro prodotto scalare
+resta lo stesso. Il segno dipende dall'orientamento reciproco dei vettori,
+non dalla scelta del verso positivo di un asse.
+
+Il camminare non è invece equivalente al portafogli trascinato: nel caso
+ideale senza slittamento il lavoro dell'attrito con il suolo è nullo.
+
+Se il piano è fermo, torna vera la conclusione dell'esercizio di arresto:
+l'attrito dinamico compie lavoro negativo. Scriviamo infatti
+\[
+ \vec v_{\mathrm{rel}}=\vec v-\vec v_{\mathrm{piano}},\qquad
+ \vec F_a=-\mu_dN\,\widehat{\vec v}_{\mathrm{rel}}.
+\]
+La formula vale durante lo scorrimento, quando la velocità relativa
+tangenziale è diversa da zero. La potenza sul corpo è
+\[
+ P_a=\vec F_a\cdot\vec v
+ =-\mu_dN\,(\widehat{\vec v}_{\mathrm{rel}}\cdot\vec v).
+\]
+Il segno dipende dal prodotto scalare finale. Nel portafogli trascinato dal
+foglio, la velocità relativa può avere verso opposto alla velocità del
+portafogli e l'attrito può compiere lavoro positivo. Sul piano fermo, invece,
+$\vec v_{\mathrm{rel}}=\vec v$ e la potenza è negativa.
+
+L'ipotesi che il vincolo sia fermo conta anche per il lavoro della normale.
+Un piano che sale o scende può esercitare una normale che compie lavoro sul
+corpo. Per un vincolo fisso e liscio, invece, la normale è ortogonale allo
+spostamento e il suo lavoro è nullo.
+
+\subsection{Un esempio: il filo e il moto circolare}
+
+Pensiamo a un punto materiale legato con un filo a un perno fisso su un piano,
+senza altre forze nel piano del moto. Il punto percorre una circonferenza:
+la tensione è radiale e la velocità tangenziale. La potenza della tensione è
+nulla e così il suo lavoro. Il moto può quindi essere circolare uniforme
+pur in presenza di una forza non nulla: serve una forza per cambiare la
+direzione della velocità, ma non serve lavoro per mantenerne costante il modulo.
+
+\section{Quanto lavoro compie una molla?}\label{reg:c15-spring-work}
+
+\begin{esempioteoria}{Dalla deformazione alla velocità}
+
+Fissiamo un estremo della molla e colleghiamo all'altro un corpo di massa $m$.
+Scegliamo l'origine $x=0$ nella posizione corrispondente alla lunghezza a
+riposo $\ell_0$: così la deformazione $\Delta\ell$ coincide con $x$.
+La legge di Hooke si scrive
+\[
+ F_x=-kx,\qquad \vec F_{\mathrm{el}}=-kx\,\widehat{\vec x}.
+\]
+Il segno esprime il richiamo verso la posizione non deformata, sia che la
+molla venga allungata sia che venga compressa.
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\input{figures/ch15_fig04}\par\captionof{figure}{La forza richiama il blocco verso la posizione non deformata $O$ e varia durante lo spostamento.}\end{minipage}\par\medskip
+
+Il lavoro fra due posizioni generiche è
+\[
+ \mathcal L_{A\to B}=\int_A^B\vec F_{\mathrm{el}}\cdot\mathrm d\vec s
+ =\int_{x_A}^{x_B}-kx\,\mathrm d x
+ =\left[-\frac12kx^2\right]_{x_A}^{x_B}.
+\]
+In particolare, per passare da $x_A>0$ a $O$, dove $x=0$,
+\begin{equation}
+ \mathcal L_{A\to O}=0-\left(-\frac12kx_A^2\right)=\frac12kx_A^2.
+ \label{c15:eq:molla}
+\end{equation}
+Il lavoro è positivo anche se lo spostamento è verso sinistra: sono negativi
+sia la componente della forza sia quella dello spostamento. Inoltre
+l'integrale è necessario: moltiplicando il modulo della forza iniziale
+$kx_A$ per la distanza $x_A$ otterremmo $kx_A^2$, perdendo il fattore $1/2$.
+La forza, infatti, varia durante lo spostamento.
+
+Lasciamo il corpo da fermo in $A$ su un piano orizzontale liscio. Con quale
+velocità passa per la posizione di riposo? Il lavoro della molla è uguale
+alla variazione di energia cinetica:
+\[
+ \frac12kx_A^2=\frac12mv_f^2-\frac12mv_0^2,
+ \qquad v_0=0.
+\]
+Quindi
+\begin{equation}
+ |v_f|=x_A\sqrt{\frac{k}{m}}.
+ \label{c15:eq:mollavel}
+\end{equation}
+È il modulo della velocità; al primo passaggio il corpo si muove verso
+sinistra e la componente lungo $x$ è negativa.
+\end{esempioteoria}
+
+\section{Il significato del moto a potenza costante}\label{reg:c15-constant-power}
+
+\begin{esempioteoria}{Una nuova lettura di un moto già noto}
+
+Nel capitolo sul moto rettilineo abbiamo già studiato un'accelerazione della forma
+$a=k/v$, con $k$ costante. Avevamo separato le variabili:
+\[
+ \frac{\mathrm d v}{\mathrm d t}=\frac{k}{v},\qquad v\,\mathrm d v=k\,\mathrm d t.
+\]
+Ora possiamo capire da quale situazione fisica nasce questa legge.
+Supponiamo che su un punto materiale agisca una sola forza con potenza
+costante $P_0$. In una dimensione,
+\[
+ P_0=Fv,\qquad F=\frac{P_0}{v},\qquad
+ a=\frac{F}{m}=\frac{P_0}{mv}.
+\]
+La costante incontrata in cinematica è quindi $k=P_0/m$; qui $k$ non indica la costante elastica della molla.
+
+Ma adesso non serve integrare di nuovo l'equazione del moto: se la potenza
+è costante, possiamo scrivere immediatamente
+\[
+ \Delta K=\mathcal L=\int_{t_0}^{t}P_0\,\mathrm d\tau=P_0(t-t_0).
+\]
+Dunque
+\[
+ \frac12mv^2-\frac12mv_0^2=P_0(t-t_0).
+\]
+Prendendo $t_0=0$ e ricavando il modulo della velocità,
+\begin{equation}
+ \boxed{v(t)=\sqrt{v_0^2+\frac{2P_0}{m}t}.}
+ \label{c15:eq:potenzacostante}
+\end{equation}
+È lo stesso risultato trovato con le variabili separabili, ora ottenuto
+direttamente da lavoro ed energia. La relazione $F=P_0/v$ presuppone $v\ne0$;
+per potenza positiva il modello è singolare esattamente all'arresto.
+
+\end{esempioteoria}
+
+Il kilowatt è un'unità di potenza; il kilowattora è invece un'unità di energia, perché è il prodotto di una potenza per un tempo. La conversione in joule sarà usata nell'\hyperref[reg:c16-auto]{esercizio dell'automobile elettrica}, insieme alla capacità della batteria.
+
+\section{Il piano inclinato e poi lo scivolo}\label{reg:c15-slide}
+
+\begin{esempioteoria}{Stessa altezza, stessa velocità finale}
+
+Riprendiamo un piano inclinato liscio, con angolo $\beta$ e dislivello $h$.
+Il corpo parte da fermo. Con quale velocità arriva in fondo?
+Prima rifacciamo il conto con il metodo già noto. L'accelerazione lungo il
+piano è $a=g\sin\beta$ e la lunghezza da percorrere è $\ell=h/\sin\beta$.
+Per $0<\beta\le\pi/2$,
+\[
+ \frac{h}{\sin\beta}=\frac12g\sin\beta\,t^2,
+ \qquad t^2=\frac{2h}{g\sin^2\beta},
+ \qquad t=\frac1{\sin\beta}\sqrt{\frac{2h}{g}}.
+\]
+Sostituendo in $v_f=at$,
+\[
+ v_f=g\sin\beta\,\frac1{\sin\beta}\sqrt{\frac{2h}{g}}
+ =\sqrt{2gh}.
+\]
+Il tempo dipende dall'inclinazione; la velocità finale no. Siccome ci interessa
+la velocità e non il tempo, proviamo ora a usare il lavoro.
+
+Abbiamo già trovato $\mathcal L_p=-mg\Delta y$. Ponendo $y_0=h$ e $y_f=0$,
+\[
+ \mathcal L_p=-mg(0-h)=mgh.
+\]
+Se il lavoro totale coincide con quello del peso, il teorema delle forze vive
+dà
+\[
+ mgh=\frac12mv_f^2-\frac12mv_0^2=\frac12mv_f^2,
+ \qquad v_f=\sqrt{2gh}.
+\]
+Ma sul piano agisce anche la reazione normale: perché non compare nel conto?
+Perché è perpendicolare allo spostamento e il suo lavoro è nullo. È dunque
+corretto usare $\mathcal L_{\mathrm{tot}}=\mathcal L_p+\mathcal L_N=\mathcal L_p$.
+La cancellazione del seno nel primo calcolo non era fortuita: il lavoro del
+peso dipende soltanto dal dislivello. Questa proprietà permetterà di
+introdurre l'energia potenziale, che qui non sviluppiamo ancora.
+
+Sostituiamo il piano con uno scivolo curvo senza attrito. Un bambino parte
+da fermo dalla stessa altezza $h$ e rimane sempre a contatto con lo scivolo.
+La reazione normale cambia direzione, ma resta ortogonale alla tangente
+locale e quindi alla velocità:
+\[
+ P_N=\vec N\cdot\vec v=0,\qquad
+ \mathcal L_N=\int P_N\,\mathrm d t=0.
+\]
+Il lavoro del peso è ancora $mgh$, perciò anche in questo caso
+\begin{equation}
+ \boxed{v_f=\sqrt{2gh}.}
+ \label{c15:eq:discesa}
+\end{equation}
+Non occorre conoscere la forma dello scivolo per rispondere a questa domanda,
+purché il vincolo sia fermo, liscio e il contatto sia mantenuto.
+\end{esempioteoria}
+
+\section{L'esempio di Tarzan: velocità e tensione della corda}\label{reg:c15-tarzan}
+
+\begin{esercizioteoria}{Tarzan e la corda}
+
+Una persona si lascia andare da ferma appesa a una corda tesa e
+inestensibile di lunghezza $\ell$, inizialmente orizzontale. La persona
+ha massa $70\,\mathrm{kg}$ e la corda regge staticamente una massa di
+$150\,\mathrm{kg}$. \textbf{Prova tu.} Calcola la velocità e la tensione nel
+punto più basso e confronta la tensione con quella della prova statica.
+
+\textbf{Svolgimento.}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\input{figures/ch15_fig05}\par\captionof{figure}{Una discesa di quota $\ell$ determina la velocità; nel punto basso la tensione deve anche fornire l'accelerazione centripeta.}\end{minipage}\par\medskip
+
+
+La tensione è lungo il filo, mentre la velocità è tangente alla traiettoria:
+il loro prodotto scalare è nullo, quindi la tensione non compie lavoro.
+L'unico lavoro non nullo è quello del peso. Il dislivello fra la posizione
+iniziale e quella inferiore è $\ell$, dunque
+\[
+ \mathcal L_{\mathrm{tot}}=-mg(0-\ell)=mg\ell.
+\]
+Con velocità iniziale nulla,
+\begin{equation}
+ mg\ell=\frac12mv_f^2,
+ \qquad \boxed{v_f=\sqrt{2g\ell}.}
+ \label{c15:eq:pendolov}
+\end{equation}
+Non abbiamo integrato l'equazione di questo moto, la cui accelerazione cambia
+lungo il percorso. Per trovare la tensione, però, l'energia non basta:
+torniamo a $\vec F=m\vec a$,
+\[
+ \vec T+m\vec g=m\vec a.
+\]
+Nel punto più basso le forze sono entrambe radiali. La componente tangenziale
+dell'accelerazione è nulla e rimane soltanto quella centripeta.
+Scegliamo il versore radiale $\widehat{\vec\rho}$ \emph{uscente} dal centro:
+la tensione è negativa, il peso positivo e l'accelerazione centripeta negativa.
+Otteniamo
+\[
+ -T+mg=-m\frac{v_f^2}{\ell}
+      =-m\frac{2g\ell}{\ell}=-2mg.
+\]
+Da qui
+\begin{equation}
+ \boxed{T=3mg.}
+ \label{c15:eq:pendolot}
+\end{equation}
+Nel modello, per $m=70\,\mathrm{kg}$ la tensione al punto più basso è dunque
+il peso statico equivalente di $210\,\mathrm{kg}$, maggiore di quello di
+$150\,\mathrm{kg}$. La tensione è una forza: il confronto è fra
+$(210\,\mathrm{kg})g$ e $(150\,\mathrm{kg})g$, non fra tensioni misurate in
+chilogrammi. Aver scelto una corda che regge circa il doppio del peso non
+sarebbe sufficiente in questo esempio.
+\end{esercizioteoria}
+
+\section{Dall'energia di un punto all'energia di un sistema}\label{reg:c15-koenig}
+
+Finora abbiamo definito l'energia cinetica di un punto materiale. Per un
+sistema di punti la definiamo come la somma delle energie dei singoli punti:
+\[
+ K^{\mathrm{tot}}=\sum_iK^i=\sum_i\frac12m_i v_i^2.
+\]
+Possiamo esprimere questa quantità usando il centro di massa? Ricordiamo
+la composizione delle velocità:
+\[
+ \vec v_i=\vec v_{\mathrm{CM}}+\vec v_i'.
+\]
+Il simbolo primo indica qui la velocità rispetto al riferimento che trasla con il
+centro di massa, con assi non rotanti. Ricordiamo inoltre che il quadrato di
+un vettore significa il prodotto scalare con se stesso. Perciò
+\begin{align*}
+ K^{\mathrm{tot}}
+ &=\sum_i\frac12m_i
+   (\vec v_{\mathrm{CM}}+\vec v_i')\cdot
+   (\vec v_{\mathrm{CM}}+\vec v_i')\\
+ &=\frac12\sum_i m_i v_{\mathrm{CM}}^2
+  +\sum_i\frac12m_i {v_i'}^2
+  +\frac12\sum_i2m_i\vec v_{\mathrm{CM}}\cdot\vec v_i'.
+\end{align*}
+Abbiamo tre pezzi. La velocità del centro di massa è la stessa per tutti i
+termini della somma, quindi si può raccogliere, senza supporla costante nel
+tempo:
+\begin{equation}
+ K^{\mathrm{tot}}
+ =\frac12v_{\mathrm{CM}}^2\sum_i m_i
+ +\sum_i\frac12m_i {v_i'}^2
+ +\vec v_{\mathrm{CM}}\cdot\sum_i m_i\vec v_i'.
+ \label{c15:eq:trepezzi}
+\end{equation}
+Il primo pezzo è $\tfrac12m_{\mathrm{tot}} v_{\mathrm{CM}}^2$, con $m_{\mathrm{tot}}=\sum_i m_i$:
+è l'energia che avremmo considerando tutta la massa come un unico punto che
+si muove con il centro di massa. Il secondo è l'energia cinetica del sistema
+misurata nel riferimento del centro di massa; la chiamiamo $K'$.
+
+Per capire il terzo, ricordiamo la definizione
+\[
+ \vec v_{\mathrm{CM}}=\frac{\sum_i m_i\vec v_i}{m_{\mathrm{tot}}},
+ \qquad \sum_i m_i\vec v_i=m_{\mathrm{tot}}\vec v_{\mathrm{CM}}.
+\]
+Ma in \eqref{c15:eq:trepezzi} compaiono le velocità con il primo. Applicando la
+stessa relazione nel riferimento del centro di massa,
+\[
+ \sum_i m_i\vec v_i'=m_{\mathrm{tot}}\vec v_{\mathrm{CM}}'=\vec0,
+\]
+perché il centro di massa è fermo rispetto al proprio riferimento. Il termine
+misto si annulla e otteniamo il \textbf{secondo teorema di K\"onig}:
+\begin{equation}
+ \boxed{K^{\mathrm{tot}}=\frac12m_{\mathrm{tot}} v_{\mathrm{CM}}^2+K',
+ \qquad K'=\sum_i\frac12m_i{v_i'}^2.}
+ \label{c15:eq:koenig}
+\end{equation}
+Per chiarire il significato del simbolo primo: per un punto qualsiasi
+$\vec v_A'=\vec v_A-\vec v_{\mathrm{CM}}$. Per il centro di massa stesso,
+\[
+ \vec v_{\mathrm{CM}}'
+ =\vec v_{\mathrm{CM}}-\vec v_{\mathrm{CM}}=\vec0.
+\]
+La distinzione fra energia del moto complessivo ed energia rispetto al centro
+di massa tornerà nello studio degli urti e dei corpi rigidi. Negli urti
+massimamente anelastici vedremo in quali condizioni si può annullare la parte
+relativa, senza annullare necessariamente quella del moto del centro di massa.
+
+Pensiamo a una coppia di pattinatori. In generale, anche nel riferimento del
+loro centro di massa entrambi possono muoversi e avere energia cinetica.
+Se invece traslano insieme con la stessa velocità, senza moto relativo,
+sono entrambi fermi in quel riferimento e $K'=0$: resta soltanto il primo
+termine. La condizione è l'uguaglianza delle velocità; essere solidali non
+basta se la coppia ruota.
+
+\section{Le forze interne si cancellano, ma i loro lavori?}\label{reg:c15-internal-work}
+
+Nel bilancio della risultante di un sistema le forze interne si cancellano a
+coppie per il terzo principio, e possiamo scrivere
+\[
+ \sum\vec F_{\mathrm{est}}=m_{\mathrm{tot}}\vec a_{\mathrm{CM}}.
+\]
+Non possiamo però concludere che si cancellino anche i lavori interni.
+Consideriamo due punti $A$ e $B$, con forze esterne e una coppia di forze
+interne, per esempio dovute a una molla che li attrae.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\input{figures/ch15_fig06}\par\captionof{figure}{Forze interne opposte agiscono su punti che possono avere spostamenti diversi: i due lavori non si cancellano in generale.}\end{minipage}\par\medskip
+
+
+Indichiamo con $\vec F_{AB}$ la forza applicata ad $A$ e con
+$\vec F_{BA}$ quella applicata a $B$. Per azione e reazione,
+\[
+ \vec F_{AB}=-\vec F_{BA}.
+\]
+I due lavori sono però
+\[
+ \mathcal L_{AB}=\int\vec F_{AB}\cdot\mathrm d\vec s_A,
+ \qquad
+ \mathcal L_{BA}=\int\vec F_{BA}\cdot\mathrm d\vec s_B
+             =\int-\vec F_{AB}\cdot\mathrm d\vec s_B.
+\]
+Le forze sono opposte, ma gli spostamenti dei due punti sono in generale
+diversi: il lavoro va calcolato con lo spostamento del punto a cui è
+applicata ciascuna forza. Perciò i lavori interni non hanno in generale
+somma nulla. Occorreranno condizioni ulteriori, che studieremo in seguito,
+per poterli annullare.
+
+\section{Il lavoro di una forza assegnata nel tempo}\label{reg:c15-time-force}
+
+\begin{esercizioteoria}{Trovare il lavoro senza la traiettoria}
+
+Un punto materiale di massa $m$, inizialmente fermo a $t=0$, è soggetto a
+un'unica forza nel piano, con componenti
+\[
+ \vec F(t)=\bigl(At,\,B\sin(\omega t)\bigr).
+\]
+$A$, $B$ e $\omega\ne0$ sono costanti. Vogliamo trovare il lavoro della forza
+fra l'istante iniziale e un tempo $t$ assegnato. \textbf{Prova tu.} Scegli quali grandezze calcolare prima di impostare gli integrali.
+
+\textbf{Svolgimento.} Si potrebbe partire dall'integrale del lavoro o della potenza. Ma la strada
+più diretta è usare il teorema delle forze vive: siccome il punto parte da
+fermo e quella assegnata è l'unica forza,
+\[
+ \mathcal L=\Delta K=\frac12mv_f^2.
+\]
+Dobbiamo quindi trovare la velocità. Il suo modulo quadro è
+\[
+ v_f^2=v_x^2+v_y^2,
+ \qquad \mathcal L=\frac12m(v_x^2+v_y^2).
+\]
+Conosciamo la forza, quindi conosciamo l'accelerazione: basta integrare una
+volta, non occorre trovare anche la posizione.
+\[
+ a_x(t)=\frac{At}{m},\qquad a_y(t)=\frac{B\sin(\omega t)}{m}.
+\]
+Le componenti iniziali della velocità sono entrambe nulle. Usando $\tau$
+come variabile di integrazione,
+\begin{align*}
+ v_x(t)&=\int_0^t a_x(\tau)\,\mathrm d\tau
+       =\frac{A}{m}\int_0^t\tau\,\mathrm d\tau
+       =\frac{A}{m}\left[\frac12\tau^2\right]_0^t
+       =\frac{At^2}{2m},\\
+ v_y(t)&=\frac{B}{m}\int_0^t\sin(\omega\tau)\,\mathrm d\tau.
+\end{align*}
+Per il secondo integrale dobbiamo integrare $\sin(\omega\tau)$.
+Moltiplichiamo e dividiamo per $\omega$, in modo da raccogliere
+$\omega\,\mathrm d\tau=\mathrm d(\omega\tau)$:
+\[
+ v_y(t)=\frac{B}{m\omega}
+       \int_0^t\sin(\omega\tau)\,\omega\,\mathrm d\tau.
+\]
+È un cambio di variabile. Scrivendolo esplicitamente,
+\[
+ z=\omega\tau,\qquad \frac{\mathrm d z}{\mathrm d\tau}=\omega,
+ \qquad \mathrm d\tau=\frac{\mathrm d z}{\omega}.
+\]
+La primitiva di $\sin z$ è $-\cos z$, dunque
+\[
+ v_y(t)=\frac{B}{m\omega}\int_0^{\omega t}\sin z\,\mathrm d z
+ =-\frac{B}{m\omega}\bigl[\cos(\omega t)-\cos0\bigr]
+ =\frac{B}{m\omega}\bigl[1-\cos(\omega t)\bigr].
+\]
+Il termine $1$ viene dal coseno valutato nell'estremo iniziale; il segno meno
+viene dalla primitiva. Ora sostituiamo le due componenti nell'energia cinetica:
+\begin{equation}
+ \boxed{\mathcal L_{0\to t}=\frac12m\left[
+ \left(\frac{At^2}{2m}\right)^2+
+ \left(\frac{B}{m\omega}[1-\cos(\omega t)]\right)^2
+ \right].}
+ \label{c15:eq:risultatofinale}
+\end{equation}
+\end{esercizioteoria}

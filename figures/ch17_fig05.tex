@@ -1,0 +1,25 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm]
+\fill[booklight] (-3,0) arc[start angle=180,end angle=0,radius=3]--cycle;
+\draw[very thick,booknavy] (-3,0) arc[start angle=180,end angle=0,radius=3];
+\draw[booknavy!55] (-3.4,0)--(4.25,0);
+\coordinate (O) at (0,0);
+\coordinate (P) at ({3*sin(35)},{3*cos(35)});
+\draw[densely dashed,booknavy!45] (O)--(0,3.2);
+\draw[booknavy] (O)--(P) node[midway,below right] {$R$};
+\draw[booknavy] (0,.85) arc[start angle=90,end angle=55,radius=.85];
+\node[booknavy] at (72.5:1.15) {$\theta$};
+\draw[->,thick,bookgold!85!black] (O)--({1.12*sin(35)},{1.12*cos(35)}) node[midway,left] {$\hat\rho$};
+\draw[densely dashed,booknavy!45] (P)--(0,{3*cos(35)}) node[left] {$R\cos\theta$};
+\fill[bookteal] (P) circle (.09);
+\draw[->,very thick,bookteal] (P)--++({.55*sin(35)},{.55*cos(35)}) node[above right] {$\vec N$};
+\draw[->,very thick,bookterra] (P)--++(0,-1.2) node[right] {$m\vec g$};
+\fill[booknavy] (O) circle (1.5pt) node[below] {$O$};
+\fill[bookteal] (0,3) circle (.075) node[above left,booknavy] {$v_0\simeq0$};
+\node[booknavy,below] at (-2.6,0) {$h=0$};
+\node[booknavy,align=center] at (-1.55,1.0) {contatto:\\$N>0$};
+\node[booknavy,align=center] at (1.1,-.6) {distacco: $N=0$,\quad $\cos\theta_d=2/3$};
+\end{tikzpicture}%
+\end{document}

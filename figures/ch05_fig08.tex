@@ -1,0 +1,15 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.85]
+\draw[thick,domain=-.5:4.5,samples=80] plot(\x,{3-.4*(\x-2)^2});
+\coordinate(A) at (.8,2.424);\coordinate(B) at (3.2,2.424);
+\draw[->,very thick,blue!70!black] (A)--++(1,.96) node[above] {$\vec v_1$};
+\draw[->,very thick,blue!70!black] (B)--++(1,-.96) node[right] {$\vec v_2$};
+\begin{scope}[shift={(6,2.424)}]
+\draw[->,thick,blue!70!black] (0,0)--(1,.96) node[above] {$\vec v_1$};
+\draw[->,thick,blue!70!black] (0,0)--(1,-.96) node[below] {$\vec v_2$};
+\draw[->,very thick,orange!85!black] (1,.96)--(1,-.96) node[midway,right] {$\Delta\vec v$};
+\end{scope}
+\end{tikzpicture}%
+\end{document}

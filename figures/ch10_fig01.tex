@@ -1,0 +1,12 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,line width=.8pt,font=\small]
+
+\draw[fill=blue!6] (0,0) circle (.42) node{$A$};
+\draw[fill=blue!6] (4,0) circle (.42) node{$B$};
+\draw[->,very thick,blue!65!black] (.45,0)--(1.8,0) node[midway,above]{$\vec F_{B\to A}$};
+\draw[->,very thick,blue!65!black] (3.55,0)--(2.2,0) node[midway,below]{$\vec F_{A\to B}$};
+
+\end{tikzpicture}%
+\end{document}

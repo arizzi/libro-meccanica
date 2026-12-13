@@ -1,0 +1,224 @@
+\chapter{I principi di Newton e le forze}\label{c09}
+\section{Dalla cinematica alla dinamica}
+
+La cinematica descrive il moto senza occuparsi delle sue cause. Per esempio, attraverso le grandezze cinematiche è possibile rappresentare il moto rettilineo uniforme, il moto uniformemente accelerato, il moto circolare e il moto parabolico.
+
+La dinamica affronta una domanda ulteriore: quali cause producono o modificano il moto? Nella meccanica classica tali cause sono descritte mediante le forze. I principi di Newton forniscono le leggi fondamentali che collegano le forze al moto dei corpi.
+
+Una teoria fisica è utile se permette di formulare previsioni confrontabili con misure sperimentali. È inoltre vantaggioso che un numero limitato di principi fondamentali consenta di descrivere molti fenomeni: la meccanica newtoniana è un esempio particolarmente efficace di questa costruzione teorica. Essa è ancora ampiamente utilizzata nelle situazioni ordinarie, pur essendo approssimata e sostituita da teorie più generali quando le condizioni fisiche lo richiedono.
+
+\section{Il punto materiale e le forze}
+
+\subsection{Il modello di punto materiale}
+
+Un punto materiale è un modello ideale di un corpo dotato di massa, le cui dimensioni possono essere trascurate rispetto alle lunghezze rilevanti nel problema. Non si tratta di un oggetto realmente privo di estensione o di massa: si assume che la sua massa sia finita, mentre la geometria del corpo non è necessaria per descriverne il moto.
+
+Il modello è appropriato, per esempio, quando le dimensioni di un oggetto sono molto piccole rispetto alla scala del moto considerato. In altri problemi, come quelli che coinvolgono rotazioni o deformazioni, occorre invece tener conto dell'estensione del corpo.
+
+\subsection{Le forze come vettori}
+
+La forza è una grandezza vettoriale: per specificarla occorrono modulo, direzione e verso.
+
+Se su un punto materiale agiscono più forze, la forza risultante è la somma vettoriale di tutte le forze applicate:
+\begin{equation}
+  \vec{F}_{\mathrm{r}}=\sum_{i=1}^{n}\vec{F}_i
+  =\vec{F}_1+\vec{F}_2+\cdots+\vec{F}_n.
+  \label{c09:eq:risultante}
+\end{equation}
+È la risultante, non una singola forza presa isolatamente, a determinare l'accelerazione secondo il secondo principio di Newton.
+
+\section{I principi di Newton}
+\label{reg:newton}
+
+\subsection{Primo principio: principio d'inerzia}
+
+Il primo principio di Newton afferma che, in un sistema di riferimento inerziale, un corpo sul quale la forza risultante è nulla permane nel proprio stato di moto: se è fermo resta fermo; se si muove, continua di moto rettilineo uniforme.
+
+In termini vettoriali:
+\begin{equation}
+  \vec{F}_{\mathrm{r}}=\vec{0}
+  \quad\Longrightarrow\quad
+  \vec{a}=\vec{0}
+  \quad\Longrightarrow\quad
+  \vec{v}=\text{costante}.
+  \label{c09:eq:inerzia}
+\end{equation}
+La quiete è quindi un caso particolare di moto rettilineo uniforme, corrispondente a velocità nulla.
+
+\subsection{Sistemi di riferimento inerziali}
+
+Il primo principio non è una semplice ripetizione del secondo. Esso identifica i sistemi di riferimento nei quali valgono le leggi della dinamica newtoniana: tali sistemi sono detti inerziali. In un sistema inerziale, un corpo isolato, ovvero privo di interazioni rilevanti, non presenta accelerazione.
+
+Un sistema di riferimento accelerato rispetto a un sistema inerziale è invece non inerziale. In esso, un corpo può apparire accelerato anche quando le interazioni reali non spiegano tale accelerazione. Per formulare le equazioni del moto in un sistema non inerziale occorre introdurre, secondo il caso, forze apparenti.
+
+Alcuni esempi aiutano a distinguere i due casi:
+\begin{itemize}
+  \item un'automobile che procede in linea retta a velocità costante può essere approssimata come sistema inerziale;
+  \item un'automobile che curva è un sistema non inerziale: rispetto all'abitacolo i passeggeri sembrano spinti verso l'esterno della curva. In un sistema inerziale, invece, il corpo tende a proseguire lungo la propria direzione e sono le forze di contatto con il sedile a modificarne il moto;
+  \item un aereo che procede regolarmente può essere trattato, in prima approssimazione, come sistema inerziale; accelerazioni e turbolenze rendono invece inadeguata tale approssimazione.
+\end{itemize}
+
+In questo corso le equazioni di Newton saranno applicate direttamente in sistemi di riferimento inerziali. Per i fenomeni ordinari sulla superficie terrestre, un sistema solidale con il suolo è spesso un'approssimazione sufficientemente buona.
+
+
+\bookfigure{
+\input{figures/ch09_fig01}
+}{Nel riferimento inerziale il corpo libero ha velocità costante $v_0$.
+Il secondo riferimento è inizialmente fermo rispetto al primo e accelera
+con componente costante $A$ lungo $x$.\label{c09:fig-inerzia}}
+
+\subsection{Secondo principio: legge fondamentale della dinamica}
+
+In un sistema di riferimento inerziale, la forza risultante agente su un punto materiale è uguale al prodotto della sua massa per la sua accelerazione:
+\begin{equation}
+  \vec{F}_{\mathrm{r}}=m\vec{a}.
+  \label{c09:eq:secondo-principio}
+\end{equation}
+Combinando questa relazione con la definizione di forza risultante si ottiene
+\begin{equation}
+  \sum_{i=1}^{n}\vec{F}_i=m\vec{a}.
+  \label{c09:eq:newton-somma}
+\end{equation}
+
+La massa \(m\) è una grandezza scalare, espressa nel Sistema Internazionale in chilogrammi (\(\mathrm{kg}\)). L'accelerazione è la derivata temporale della velocità, oppure la derivata seconda della posizione:
+\begin{equation}
+  \vec{a}=\frac{d\vec{v}}{dt}
+  =\frac{d^2\vec{r}}{dt^2}.
+\end{equation}
+La forza si misura in newton (\(\mathrm{N}\)); dalla relazione \eqref{c09:eq:secondo-principio} segue che
+\begin{equation}
+  1\,\mathrm{N}=1\,\mathrm{kg}\,\mathrm{m}\,\mathrm{s}^{-2}.
+\end{equation}
+
+Se la risultante è nulla, il secondo principio implica accelerazione nulla. Il primo principio conserva tuttavia un ruolo essenziale: stabilisce quali sistemi di riferimento possono essere considerati inerziali e nei quali si applicano direttamente le equazioni di Newton.
+
+Il terzo principio, che descrive la reciprocità delle interazioni tra corpi diversi, sarà sviluppato nel capitolo seguente.
+
+\section{Forze fondamentali e forze efficaci}
+
+\subsection{Interazioni fondamentali}
+
+Le interazioni fondamentali della natura sono la gravitazionale, l'elettromagnetica, la debole e la forte. La teoria newtoniana della gravitazione è un modello molto efficace per numerose applicazioni classiche, mentre la relatività generale fornisce una descrizione più generale della gravità, necessaria in condizioni estreme o quando si richiede maggiore precisione.
+
+L'interazione elettromagnetica e quella debole sono descritte congiuntamente dalla teoria elettrodebole. Le particelle associate alle interazioni elettromagnetica e debole comprendono il fotone, i bosoni \(W^\pm\) e il bosone \(Z^0\). L'interazione forte, che agisce tra quark e tiene uniti i costituenti dei nucleoni, è descritta dalla cromodinamica quantistica e mediata dai gluoni. Il gravitone è una particella ipotetica, non osservata sperimentalmente, che in alcuni approcci quantistici dovrebbe essere associata alla gravità.
+
+\subsection{Modelli efficaci in meccanica}
+
+Nei problemi di meccanica non è in genere necessario descrivere ogni interazione a livello microscopico. Si usano modelli efficaci, scelti perché rappresentano con semplicità e accuratezza sufficiente il fenomeno studiato.
+
+La reazione di un tavolo che impedisce a un corpo di attraversarlo, per esempio, ha origine microscopica nell'interazione elettromagnetica tra gli atomi dei due corpi. Nella descrizione meccanica ordinaria è tuttavia più utile rappresentarla come forza di contatto. La scelta del modello dipende dunque dalla scala e dagli obiettivi del problema.
+
+\section{Forze ricorrenti nei problemi di meccanica}
+\label{reg:common-forces}
+
+\subsection{Forza peso}
+
+Vicino alla superficie terrestre, la forza di gravità su un corpo di massa \(m\) è approssimata dalla forza peso:
+\begin{equation}
+  \vec{F}_{\mathrm{g}}=m\vec{g},
+  \label{c09:eq:peso-vettoriale}
+\end{equation}
+dove \(\vec{g}\) è l'accelerazione di gravità, diretta verticalmente verso il basso. In modulo:
+\begin{equation}
+  F_{\mathrm{g}}=mg,
+  \qquad
+  g\simeq 9{,}81\,\mathrm{m\,s^{-2}}.
+  \label{c09:eq:peso-modulo}
+\end{equation}
+Il simbolo \(g\) indica qui il modulo dell'accelerazione di gravità; non va confuso con la costante di gravitazione universale.
+
+\subsection{Forze di contatto: normale e attrito}
+
+Quando due corpi sono a contatto, possono esercitare l'uno sull'altro una forza di contatto. Rispetto alla superficie, tale forza si può scomporre in due componenti:
+\begin{itemize}
+  \item la componente perpendicolare alla superficie, detta forza normale e indicata con \(\vec{N}\);
+  \item la componente parallela alla superficie, associata all'attrito e indicata con \(\vec{F}_{\mathrm{A}}\).
+\end{itemize}
+Il termine \emph{normale} significa perpendicolare alla superficie di contatto. La forza di contatto complessiva può essere obliqua e la sua scomposizione nelle direzioni normale e tangenziale è spesso più comoda per impostare il problema.
+
+La normale non ha, in generale, un valore assegnabile prima di conoscere le altre forze e le condizioni del moto. Per esempio, se un corpo è fermo su un piano orizzontale e non agiscono altre forze verticali oltre al peso e alla normale, l'equilibrio verticale dà \(N=mg\). Se si applica un'ulteriore forza, il valore di \(N\) può cambiare. Anche la forza d'attrito dipende dalle condizioni del contatto e dalle altre forze presenti; la sua trattazione quantitativa richiede un modello specifico.
+
+
+\bookfigure{
+\input{figures/ch09_fig02}
+}{La forza di contatto si scompone in normale e componente tangenziale; il verso dell’attrito dipende dalla tendenza allo scorrimento.\label{c09:fig-contatto}}
+
+\subsection{Forza elastica e legge di Hooke}
+
+Una molla non sollecitata ha una lunghezza di riposo \(\ell_0\). Se la sua lunghezza, misurata lungo un asse \(x\), è \(x\), la deformazione rispetto alla lunghezza di riposo è
+\begin{equation}
+  \Delta x=x-\ell_0.
+\end{equation}
+Nel regime di piccole deformazioni, la forza elastica esercitata dalla molla su un corpo è descritta dalla legge di Hooke:
+\begin{equation}
+  F_{\mathrm{E},x}=-k(x-\ell_0)=-k\Delta x,
+  \label{c09:eq:hooke}
+\end{equation}
+dove \(k>0\) è la costante elastica, misurata in \(\mathrm{N\,m^{-1}}\).
+
+Il segno meno indica che la forza elastica è diretta in senso opposto alla deformazione:
+\begin{itemize}
+  \item se \(x>\ell_0\), la molla è allungata e la forza tende a richiamare il corpo verso la posizione di riposo;
+  \item se \(x<\ell_0\), la molla è compressa e la forza tende a spingere il corpo allontanandolo dalla compressione.
+\end{itemize}
+Un valore maggiore di \(k\) corrisponde a una molla più rigida: a parità di deformazione, la forza è maggiore.
+
+La legge di Hooke è un'approssimazione valida entro un intervallo limitato di deformazioni. Per allungamenti o compressioni eccessivi la relazione non è più lineare e la molla può deformarsi in modo permanente o rompersi.
+
+
+\bookfigure{
+\input{figures/ch09_fig03}
+}{Una molla richiama la massa verso la lunghezza naturale; il tratteggio indica l’elastico ideale, che esercita forza solo in trazione.\label{c09:fig-molla}}
+
+Un elastico, idealizzato come elemento che resiste alla trazione ma non alla compressione, può essere descritto in una dimensione dalla legge
+\begin{equation}
+  F_{\mathrm{el},x}=
+  \begin{cases}
+    -k(x-\ell_0), & x>\ell_0,\\[4pt]
+    0, & x\leq \ell_0.
+  \end{cases}
+  \label{c09:eq:elastico}
+\end{equation}
+Il modello vale, come quello della molla, entro il regime di deformazioni per cui la legge lineare è adeguata.
+
+\subsection{Tensione di una fune}
+
+Una fune può trasmettere una forza tra corpi collegati. La forza esercitata dalla fune su un corpo è detta tensione e si indica con \(\vec{T}\). Nei problemi elementari la fune è spesso idealizzata come leggera, inestensibile e flessibile.
+
+La tensione è generalmente un'incognita del problema, determinata applicando le leggi di Newton ai corpi coinvolti. In una fune ideale di massa trascurabile, la tensione ha lo stesso modulo lungo tutta la fune, purché non siano presenti condizioni aggiuntive che introducano forze distribuite o effetti non ideali.
+
+\newpage % Destinazione PDF sulla pagina del titolo.
+\section{Equilibrio e corda ideale}
+
+Se un corpo rimane in quiete in un sistema inerziale, la sua accelerazione
+è nulla. Il secondo principio implica che la risultante delle forze è zero.
+\begin{equation}
+  \vec{a}=\vec{0}
+  \quad\Longrightarrow\quad
+  \sum_i\vec{F}_i=\vec{0}.
+  \label{c09:eq:equilibrio}
+\end{equation}
+L'equilibrio non significa che sul corpo non agiscano forze: significa che la loro somma vettoriale è nulla.
+
+Consideriamo una massa \(m\) appesa verticalmente a una fune e in quiete. Su di essa agiscono il peso, diretto verso il basso, e la tensione, diretta verso l'alto. L'equilibrio impone
+\begin{equation}
+  \vec{T}+\vec{F}_{\mathrm{g}}=\vec{0}.
+\end{equation}
+Di conseguenza, i moduli delle due forze sono uguali:
+\begin{equation}
+  T=mg.
+\end{equation}
+È importante distinguere la relazione vettoriale da quella tra i moduli: i vettori \(\vec{T}\) e \(\vec{F}_{\mathrm{g}}\) sono opposti, mentre i moduli \(T\) e \(mg\) sono quantità positive.
+
+
+\bookfigure{
+\input{figures/ch09_fig04}
+}{Una massa appesa in quiete è soggetta a due forze opposte applicate sullo stesso corpo.\label{c09:fig-fune}}
+
+Una fune di massa trascurabile costituisce un caso utile di idealizzazione. Applicando il secondo principio a un tratto della fune, la massa nulla implica risultante nulla:
+\begin{equation}
+  m_{\mathrm{fune}}=0
+  \quad\Longrightarrow\quad
+  \vec{F}_{\mathrm{r}}=\vec{0}.
+\end{equation}
+Per un tratto rettilineo privo di altre forze ciò comporta l'uguaglianza delle tensioni ai due estremi. La stessa uguaglianza dei moduli si mantiene nei rinvii su carrucole ideali senza attrito e di massa trascurabile. La massa nulla non descrive un oggetto fisico ordinario: è un'approssimazione che semplifica il problema e trasforma il bilancio dinamico del tratto di fune in una condizione algebrica di equilibrio.

@@ -1,0 +1,26 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (A) at (1.25,0);
+\coordinate (B) at (5.45,0);
+\coordinate (S) at (1.25,2.36);
+\draw[->,booknavy] (0,0)--(6,0) node[right] {$x$};
+\draw[->,booknavy] (0,0)--(0,2.9) node[above] {$y$};
+\draw[booknavy!55,densely dashed] (0,2.36)--(S);
+\draw[<->,booknavy] (.35,0)--(.35,2.36) node[midway,left] {$h$};
+\draw[bookterra,thick,densely dashed] (S)--(A);
+\draw[bookteal,thick,domain=0:4.2,samples=35,variable=\s]
+  plot ({1.25+\s},{2.36*(1-(\s/4.2)^2)});
+\draw[->,very thick,bookteal] (S)--++(.95,0) node[midway,above] {$v\hat x$};
+\draw[->,very thick,bookterra] (S)--++(0,-.95)
+  node[midway,right] {$-v\hat y$};
+\foreach \point in {A,B} {
+  \fill[booknavy] (\point) circle (1.8pt) node[below] {$\point$};
+  \draw[booknavy!55,densely dashed] ($(\point)+(0,-.23)$)--($(\point)+(0,-.56)$);
+}
+\fill[booknavy] (S) circle (1.8pt);
+\draw[<->,booknavy] (1.25,-.53)--(5.45,-.53)
+  node[midway,fill=white,inner sep=2pt] {$D$};
+\end{tikzpicture}%
+\end{document}

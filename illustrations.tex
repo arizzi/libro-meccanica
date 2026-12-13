@@ -1,0 +1,291 @@
+% Impostazioni necessarie solo quando si compila una figura da sola.
+\ifstandalone
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{mathpazo}
+\usepackage[scaled=.95]{helvet}
+\usepackage{amsmath,amssymb,pgfplots}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,decorations.pathmorphing,decorations.markings,patterns,positioning,babel}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{17354B}
+\definecolor{accent}{HTML}{007D86}
+\definecolor{soft}{HTML}{E9F2F3}
+\tikzset{>=Stealth,every picture/.style={line width=.7pt},every node/.style={font=\small}}
+\fi
+
+% Native, editable TikZ illustrations. All coordinates in cm; face right.
+\definecolor{booknavy}{HTML}{17354B}
+\definecolor{bookteal}{HTML}{007D86}
+\definecolor{booklight}{HTML}{DDEFF0}
+\definecolor{bookterra}{HTML}{BD6248}
+\definecolor{bookgold}{HTML}{E4B347}
+\definecolor{bookskin}{HTML}{E9BB91}
+\definecolor{bookbrown}{HTML}{83573C}
+\definecolor{bookcream}{HTML}{F5DFC0}
+\tikzset{
+book illustration/.style={draw=booknavy,line width=.45pt,line cap=round,line join=round},
+pics/book ship/.style args={#1}{code={\begin{scope}[book illustration]
+\fill[booklight] (-1.3,-.08) .. controls (-.7,-.17) and (.7,-.17) .. (1.35,-.08)--(1.35,-.16) .. controls (.5,-.27) and (-.7,-.25) .. (-1.3,-.16)--cycle;
+\draw[fill=booknavy] (-1.22,.19)--(1.3,.19)--(1.02,-.31)--(-.88,-.31)--cycle;
+\draw[fill=bookteal] (-.83,.2)--(-.72,.59)--(.48,.59)--(.76,.2)--cycle;
+\draw[fill=booklight] (-.53,.59)--(-.53,.92)--(.17,.92)--(.35,.59)--cycle;
+\foreach \x in {-.42,-.17,.08}{\fill[booknavy] (\x,.71) rectangle ++(.14,.12);}
+\draw[fill=bookterra] (-.8,.59) rectangle (-.63,.98);
+\draw[thick] (-.08,.94)--(-.08,1.45);
+\draw[fill=bookgold] (-.08,1.43)--(.45,1.31)--(-.08,1.18)--cycle;
+\draw[fill=booknavy] (.48,.58) ellipse (.22 and .11);
+\draw[line width=2.4pt,booknavy] (.52,.63)--({.52+.84*cos(#1)},{.63+.84*sin(#1)});
+\foreach \x in {-.65,-.18,.29,.76}{\fill[booklight] (\x,-.01) circle (.045);}
+\end{scope}\coordinate (-origin) at (0,0);\coordinate (-waterline) at (0,0);\coordinate (-launch) at ({.52+.84*cos(#1)},{.63+.84*sin(#1)});\coordinate (-bow) at (1.3,.19);
+}},pics/book ship/.default=0,
+pics/book pot/.style={code={\begin{scope}[book illustration]
+\draw[bookteal,line width=.9pt] (0,.56)--(-.12,1.3) (0,.58)--(.25,1.2) (0,.65)--(-.33,1.11);
+\draw[fill=bookteal,draw=bookteal] (-.08,.86) .. controls (-.48,1.13) and (-.44,.74) .. (-.08,.86);
+\draw[fill=bookteal,draw=bookteal] (.09,.91) .. controls (.46,1.2) and (.48,.81) .. (.09,.91);
+\foreach \x/\y/\col in {-.12/1.32/bookterra,.25/1.22/bookgold,-.33/1.12/bookgold}{\begin{scope}[shift={(\x,\y)}]\foreach \a in {18,90,162,234,306}{\fill[\col] (\a:.075) circle (.07);}\fill[booknavy] (0,0) circle (.035);\end{scope}}
+\draw[fill=bookterra] (-.45,.52)--(.45,.52)--(.31,0)--(-.31,0)--cycle;
+\draw[fill=bookterra!80!bookgold] (-.52,.49) rectangle (.52,.65);
+\draw[draw=bookcream,line width=.7pt] (-.26,.1)--(-.33,.41);
+\end{scope}\coordinate (-base) at (0,0);\coordinate (-center) at (0,.3);\coordinate (-top) at (0,1.465);
+}},
+pics/book branch/.style={code={\begin{scope}[book illustration]
+\draw[bookbrown,line width=3.2pt] (-.9,-.04).. controls (-.3,.02) and (.4,.06) .. (1,.1);
+\draw[bookbrown,line width=1.5pt] (.43,.06)--(.66,.31);
+\draw[fill=bookteal,draw=bookteal] (.64,.27) .. controls (.52,.55) and (.95,.53) .. (.64,.27);
+\draw[fill=bookteal,draw=bookteal] (.8,.09) .. controls (.98,.36) and (1.2,.17) .. (.8,.09);
+\end{scope}\coordinate (-support) at (0,0);
+}},
+pics/book monkey/.style={code={\begin{scope}[book illustration]
+\draw[bookbrown,line width=2.7pt] (-.68,1.04)--(.7,1.12);
+\draw[bookbrown,line width=1.2pt] (.39,1.1)--(.57,1.32);
+\draw[fill=bookteal,draw=bookteal] (.54,1.28) .. controls (.47,1.51) and (.86,1.47) .. (.54,1.28);
+\draw[bookbrown,line width=3.5pt] (-.17,-.22) .. controls (-.72,-.42) and (-1.04,-.04) .. (-.83,.22) .. controls (-.68,.41) and (-.46,.22) .. (-.62,.08);
+\draw[bookbrown,line width=3.8pt] (-.15,.18)--(-.38,.66)--(-.34,1.05) (.15,.18)--(.39,.64)--(.34,1.08);
+\draw[bookbrown,line width=4.5pt] (-.13,-.22)--(-.28,-.55)--(-.07,-.59) (.13,-.22)--(.32,-.51)--(.48,-.4);
+\draw[fill=bookbrown] (0,-.05) ellipse (.23 and .35);\fill[bookcream] (0,-.07) ellipse (.13 and .22);
+\draw[fill=bookbrown] (-.24,.43) circle (.1);\draw[fill=bookbrown] (.24,.43) circle (.1);\draw[fill=bookbrown] (0,.45) circle (.26);
+\fill[bookcream] (-.09,.47) ellipse (.12 and .15);\fill[bookcream] (.09,.47) ellipse (.12 and .15);\fill[bookcream] (0,.32) ellipse (.17 and .115);
+\fill[booknavy] (-.085,.48) circle (.023);\fill[booknavy] (.085,.48) circle (.023);
+\draw[booknavy,line width=.4pt] (-.065,.29).. controls (0,.25) and (.04,.26) .. (.075,.30);\fill[bookbrown] (0,.35) ellipse (.045 and .025);
+\fill[bookcream] (-.34,1.05) circle (.055);\fill[bookcream] (.34,1.08) circle (.055);
+\end{scope}\coordinate (-center) at (0,0);\coordinate (-head) at (0,.45);\coordinate (-branch) at (0,1.08);\coordinate (-feet) at (0,-.62);
+}},
+pics/book bush/.style={code={\begin{scope}[book illustration]
+\draw[fill=bookteal!80!booknavy,draw=bookteal!80!booknavy] (-.85,0)--(-.85,.3) .. controls (-1.02,.51) and (-.7,.77) .. (-.52,.62) .. controls (-.54,1.02) and (.05,1.08) .. (.13,.77) .. controls (.42,1.06) and (.82,.83) .. (.72,.55) .. controls (1,.44) and (.93,.13) .. (.8,0)--cycle;
+\draw[booklight,line width=.5pt] (-.45,.24)--(-.36,.47) (-.02,.4)--(.06,.66) (.42,.25)--(.53,.49);
+\end{scope}\coordinate (-base) at (0,0);\coordinate (-top) at (0,.99);
+}},
+pics/book ranger/.style args={#1}{code={\begin{scope}[book illustration]
+\draw[booknavy,line width=5.5pt] (-.11,.65)--(-.18,.31)--(-.22,.04) (.11,.65)--(.23,.33)--(.3,.04);
+\draw[booknavy,line width=3.8pt] (-.25,.03)--(-.06,.03) (.26,.03)--(.44,.03);
+\draw[fill=bookteal] (-.21,1.19)--(.2,1.19)--(.18,.61)--(-.17,.61)--cycle;\draw[fill=bookgold] (-.17,.65) rectangle (.18,.7);
+\draw[fill=bookskin] (0,1.42) circle (.16);
+\draw[fill=bookgold!65!bookcream] (-.19,1.54)--(-.12,1.76)--(.1,1.76)--(.17,1.54)--cycle;
+\draw[fill=bookgold!65!bookcream] (0,1.54) ellipse (.32 and .045);\draw[booknavy] (-.16,1.57)--(.14,1.57);\fill[booknavy] (.09,1.44) circle (.012);
+\begin{scope}[shift={(.06,1.12)},rotate=#1]
+\draw[bookteal,line width=6pt] (-.16,.03)--(.23,-.14);\draw[bookskin,line width=4pt] (.23,-.14)--(.59,-.05) (.09,.02)--(.51,-.025);
+\draw[booknavy,line width=2.4pt] (.4,0)--(1.04,0);\draw[bookgold,line width=3pt] (.3,-.035)--(.53,-.035);
+\coordinate (-launch) at (1.04,0);\coordinate (-aim) at (1.44,0);\end{scope}
+\end{scope}\coordinate (-base) at (0,0);\coordinate (-head) at (0,1.42);
+}},pics/book ranger/.default=25,
+pics/book ranger prone/.style args={#1}{code={\begin{scope}[shift={({-.15-1.03*cos(#1)},{-.35-1.03*sin(#1)})}]\begin{scope}[book illustration]
+\draw[booknavy,line width=6pt] (-1.03,.25)--(-1.41,.12)--(-1.75,.12) (-1.03,.3)--(-1.43,.28)--(-1.69,.22);
+\draw[booknavy,line width=4pt] (-1.76,.12)--(-1.84,.21) (-1.7,.22)--(-1.77,.3);
+\draw[fill=bookteal] (-1.17,.17)--(-1.07,.47)--(-.26,.57)--(-.17,.3)--(-.56,.17)--cycle;
+\draw[fill=bookgold] (-1.12,.17)--(-1.04,.17)--(-.96,.48)--(-1.05,.48)--cycle;
+\draw[fill=bookskin] (-.02,.59) circle (.155);
+\draw[fill=bookgold!65!bookcream] (-.2,.7)--(-.14,.88)--(.07,.9)--(.13,.7)--cycle;
+\draw[fill=bookgold!65!bookcream] (-.02,.71) ellipse (.3 and .035);\draw[booknavy] (-.17,.74)--(.11,.75);\fill[booknavy] (.07,.6) circle (.012);
+\draw[bookteal,line width=6pt] (-.28,.46)--(-.18,.19);\draw[bookskin,line width=4pt] (-.18,.19)--(.39,.28);
+\begin{scope}[shift={(.15,.35)},rotate=#1]
+\draw[bookskin,line width=4pt] (-.12,.04)--(.49,-.04);\draw[booknavy,line width=2.4pt] (.28,0)--(1.03,0);\draw[bookgold,line width=3pt] (.26,-.035)--(.49,-.035);
+\coordinate (-launch) at (1.03,0);\coordinate (-aim) at (1.43,0);\end{scope}
+\end{scope}\coordinate (-base) at (0,0);\coordinate (-head) at (-.02,.59);\end{scope}
+}},pics/book ranger prone/.default=25
+}
+\tikzset{
+pics/book football/.style={code={\begin{scope}[book illustration]
+\draw[fill=white] (0,0) circle (.25);\begin{scope}\clip (0,0) circle (.247);
+\foreach \a in {18,90,162,234,306}{\begin{scope}[rotate=\a-90]\fill[booknavy] (-.064,.19)--(.064,.19)--(.105,.3)--(-.105,.3)--cycle;\draw[booknavy,line width=.35pt] (0,.1)--(0,.19);\end{scope}}
+\fill[booknavy] (90:.1)--(18:.1)--(-54:.1)--(-126:.1)--(-198:.1)--cycle;\end{scope}\end{scope}
+\coordinate (-center) at (0,0);\coordinate (-base) at (0,-.25);
+}},
+pics/book kicker/.style={code={\begin{scope}[book illustration]
+\draw[bookskin,line width=5pt] (-.05,.69)--(-.19,.35)--(-.12,.07) (.11,.64)--(.49,.31)--(.86,.35);
+\draw[booknavy,line width=5pt] (-.16,.03)--(.06,.03) (.83,.34)--(1.06,.34);
+\draw[fill=booknavy] (-.2,.79)--(.2,.79)--(.24,.57)--(.02,.54)--(-.23,.59)--cycle;
+\draw[fill=bookteal] (-.3,1.22)--(.11,1.25)--(.2,.77)--(-.2,.75)--cycle;
+\draw[bookgold,line width=5.5pt] (-.25,1.16)--(-.53,1.02);\draw[bookskin,line width=3.5pt] (-.53,1.02)--(-.66,.86);
+\draw[bookgold,line width=5.5pt] (.1,1.18)--(.3,1.34);\draw[bookskin,line width=3.5pt] (.3,1.34)--(.42,1.57);
+\draw[fill=bookskin] (-.13,1.48) circle (.155);\fill[booknavy] (-.28,1.49) .. controls (-.3,1.72) and (.05,1.76) .. (.025,1.5)--(-.04,1.58)--(-.14,1.6)--cycle;
+\end{scope}\coordinate (-base) at (-.12,0);\coordinate (-kick) at (1.06,.34);\coordinate (-head) at (-.13,1.48);
+}},
+pics/book wall/.style={code={\begin{scope}[book illustration]
+\foreach \x in {-.69,-.23,.23,.69}{\begin{scope}[xshift=\x cm]
+\draw[bookskin,line width=3.5pt] (-.075,.48)--(-.09,.08) (.075,.48)--(.09,.08);
+\draw[booknavy,line width=3pt] (-.11,.035)--(-.015,.035) (.055,.035)--(.15,.035);
+\draw[fill=booknavy] (-.15,.65)--(.15,.65)--(.15,.44)--(-.15,.44)--cycle;
+\draw[fill=bookteal] (-.17,1.13)--(.17,1.13)--(.14,.62)--(-.14,.62)--cycle;
+\draw[bookskin,line width=3pt] (-.17,1.03)--(-.12,.8)--(.04,.75) (.17,1.03)--(.12,.8)--(-.04,.75);
+\draw[fill=bookskin] (0,1.31) circle (.12);\fill[booknavy] (-.12,1.32) arc (180:0:.12)--(.09,1.32)--(.04,1.37)--(-.09,1.36)--cycle;
+\end{scope}}\end{scope}\coordinate (-base) at (0,0);\coordinate (-top) at (0,1.44);
+}},
+pics/book goal/.style={code={\begin{scope}[shift={(.9,0)}]\begin{scope}[book illustration]
+\fill[booklight] (-.9,0)--(.9,0)--(1.22,.27)--(1.22,1.47)--(-.58,1.47)--(-.9,1.2)--cycle;
+\begin{scope}\clip (-.9,0)--(.9,0)--(1.22,.27)--(1.22,1.47)--(-.58,1.47)--(-.9,1.2)--cycle;
+\foreach \x in {-1,-.8,...,1.4}{\draw[bookteal!45,line width=.22pt] (\x,0)--(\x,1.6);}\foreach \y in {0,.2,...,1.6}{\draw[bookteal!45,line width=.22pt] (-1,\y)--(1.4,\y);}\end{scope}
+\draw[bookteal!60,line width=.6pt] (-.9,0)--(-.58,.27)--(1.22,.27)--(1.22,1.47)--(-.58,1.47)--(-.58,.27);
+\draw[bookteal!60,line width=.6pt] (-.9,1.2)--(-.58,1.47) (.9,1.2)--(1.22,1.47) (.9,0)--(1.22,.27);
+\draw[booknavy,line width=1.7pt] (-.9,0)--(-.9,1.2)--(.9,1.2)--(.9,0);
+\end{scope}\coordinate (-base) at (-.9,0);\coordinate (-crossbar) at (-.9,1.2);\coordinate (-mouthcenter) at (0,0);\coordinate (-leftpost) at (-.9,0);\coordinate (-rightpost) at (.9,0);\end{scope}
+}},
+pics/book volleyball/.style={code={\begin{scope}[book illustration]
+\draw[fill=white] (0,0) circle (.25);\begin{scope}\clip (0,0) circle (.247);
+\fill[bookgold!70] (-.25,.1) .. controls (-.08,.22) and (.15,.15) .. (.2,-.15)--(.33,-.1)--(.3,.3)--(-.3,.3)--cycle;
+\foreach \a in {0,120,240}{\begin{scope}[rotate=\a]\draw[booknavy,line width=.4pt] (0,0) .. controls (.11,.07) and (.17,.19) .. (.15,.25);\draw[booknavy,line width=.4pt] (.03,-.02) .. controls (.22,-.02) and (.28,.08) .. (.29,.15);\end{scope}}\end{scope}\end{scope}\coordinate (-center) at (0,0);\coordinate (-base) at (0,-.25);
+}},
+pics/book volleyball player/.style={code={\begin{scope}[book illustration]
+\draw[bookskin,line width=5pt] (-.11,.62)--(-.19,.31)--(-.29,.07) (.1,.62)--(.26,.31)--(.25,.07);
+\draw[booknavy,line width=4pt] (-.33,.03)--(-.13,.03) (.21,.03)--(.43,.03);
+\draw[fill=booknavy] (-.21,.75)--(.2,.75)--(.2,.51)--(-.21,.51)--cycle;
+\draw[fill=bookteal] (-.21,1.26)--(.15,1.3)--(.2,.73)--(-.21,.73)--cycle;
+\draw[bookgold,line width=5pt] (-.18,1.2)--(-.39,1.51);\draw[bookskin,line width=4pt] (-.39,1.51)--(-.31,1.92);
+\draw[bookgold,line width=5pt] (.14,1.23)--(.44,1.56);\draw[bookskin,line width=4pt] (.44,1.56)--(.43,2.08);
+\draw[fill=bookskin] (-.015,1.54) circle (.155);\fill[booknavy] (-.17,1.56) .. controls (-.19,1.79) and (.16,1.8) .. (.14,1.56)--(.06,1.64)--(-.1,1.64)--cycle;
+\draw[bookskin,line width=2.2pt] (.43,2.08)--(.51,2.15);
+\end{scope}\coordinate (-base) at (0,0);\coordinate (-serve) at (.51,2.15);\coordinate (-head) at (-.015,1.54);
+}},
+pics/book volleyball net/.style={code={\begin{scope}[book illustration]
+\fill[booklight] (-.9,.6) rectangle (.9,1.57);
+\foreach \x in {-.9,-.7,...,.9}{\draw[bookteal!65,line width=.25pt] (\x,.6)--(\x,1.57);}\foreach \y in {.6,.8,1,1.2,1.4,1.57}{\draw[bookteal!65,line width=.25pt] (-.9,\y)--(.9,\y);}
+\draw[booknavy,line width=1.2pt] (-1,0)--(-1,1.72) (1,0)--(1,1.72);\draw[booknavy,line width=1.4pt] (-1,1.6)--(1,1.6);\draw[booknavy,line width=.8pt] (-1,.58)--(1,.58);
+\end{scope}\coordinate (-base) at (0,0);\coordinate (-top) at (0,1.6);
+}},
+pics/book volleyball net side/.style={code={\begin{scope}[book illustration]
+\draw[fill=booklight,draw=bookteal!65] (-.3,.6) rectangle (0,1.6);
+\foreach \y in {.7,.9,1.1,1.3,1.5}{\draw[bookteal!65,line width=.25pt] (-.3,\y)--(0,\y);}
+\foreach \x in {-.3,-.15,0}{\draw[bookteal!65,line width=.25pt] (\x,.6)--(\x,1.6);}
+\draw[booknavy,line width=1.3pt] (0,0)--(0,1.6);\draw[booknavy,line width=1pt] (-.3,1.6)--(0,1.6);
+\end{scope}\coordinate (-base) at (0,0);\coordinate (-top) at (0,1.6);
+}}
+}
+\tikzset{
+pics/book canoe/.style={code={\begin{scope}[book illustration]
+\draw[bookteal,line width=.4pt] (-1.3,-.17) .. controls (-.7,-.25) and (.7,-.25) .. (1.3,-.17);
+\draw[booknavy,line width=4.5pt] (-.31,.31)--(.16,.19)--(.45,.16);
+\draw[fill=bookgold] (-.37,.6)--(-.09,.6)--(.02,.27)--(-.33,.27)--cycle;
+\draw[fill=bookskin] (-.23,.8) circle (.13);\fill[booknavy] (-.36,.82) arc (180:0:.13)--(-.13,.82)--cycle;
+\draw[bookskin,line width=3pt] (-.14,.51)--(.21,.5);
+\draw[bookbrown,line width=1.8pt] (.02,.94)--(.65,-.35);\draw[fill=bookgold] (.53,-.27)--(.67,-.49)--(.83,-.45)--(.67,-.21)--cycle;
+\draw[fill=bookterra] (-1.22,.13) .. controls (-.83,-.42) and (.78,-.42) .. (1.22,.13) .. controls (.64,-.02) and (-.65,-.02) .. (-1.22,.13);
+\end{scope}\coordinate (-waterline) at (0,0);\coordinate (-head) at (-.23,.8);
+}},
+pics/book duck/.style={code={\begin{scope}[book illustration]
+\draw[bookteal,line width=.4pt] (-.65,-.02) .. controls (-.2,-.11) and (.4,-.11) .. (.75,-.02);
+\draw[fill=bookgold] (-.43,.23)--(-.59,.44)--(-.31,.36) .. controls (-.13,.63) and (.42,.43) .. (.43,.22) .. controls (.25,-.03) and (-.28,-.03) .. (-.43,.23);
+\draw[fill=bookgold] (.32,.5) circle (.17);\draw[fill=bookterra] (.47,.55)--(.7,.47)--(.46,.43)--cycle;\fill[booknavy] (.37,.55) circle (.018);
+\draw[bookterra,line width=.6pt] (-.24,.24) .. controls (-.09,.12) and (.16,.14) .. (.22,.28);
+\end{scope}\coordinate (-waterline) at (0,0);\coordinate (-center) at (0,.25);
+}}
+}
+
+% Capitolo 7. Bandiere e traiettorie condividono i colori della scena.
+\colorlet{bookfort}{bookteal}
+\colorlet{bookship}{bookterra}
+\tikzset{
+  % Le unità locali riducono insieme scafo, vele e dettagli del ponte.
+  book galleon size/.style={x={(.75,0)},y={(0,.75)}},
+  pics/book pennant/.default=bookship,
+  pics/book pennant/.style args={#1}{code={
+    \path[fill=#1,draw=#1!72!booknavy,line width=.3pt]
+      (0,0) .. controls (-.19,.10) and (-.36,-.10) .. (-.65,.02)
+      .. controls (-.41,-.25) and (-.24,-.06) .. (0,-.17) -- cycle;
+  }},
+  pics/book sail/.style={code={
+    \draw[bookbrown,line width=.85pt] (-.56,0)--(.56,0);
+    \path[draw=bookbrown,fill=bookcream!48!white,line width=.4pt]
+      (-.46,-.02) .. controls (-.32,-.24) and (-.39,-.55) .. (-.54,-.74)
+      .. controls (-.10,-.62) and (.30,-.69) .. (.59,-.76)
+      .. controls (.44,-.58) and (.63,-.29) .. (.45,-.02) -- cycle;
+    \path[fill=bookgold!33!bookcream] (-.48,-.70)
+      .. controls (-.05,-.51) and (.30,-.60) .. (.52,-.65)
+      --(.55,-.73) .. controls (.25,-.66) and (-.13,-.61) .. cycle;
+    \foreach \s in {-.19,.11,.34}{
+      \draw[bookbrown!52!bookcream,line width=.28pt]
+        (\s,-.04) .. controls ++(.13,-.2) and ++(.11,.19) .. (\s,-.64);
+    }
+  }},
+  pics/book galleon/.style={code={
+    % Origine sul ponte, al centro del fregio circolare di prua.
+    \begin{scope}[shift={(-1.22,-.59)},line join=round,line cap=round]
+      % Cordame, alberi e pennoni.
+      \draw[bookbrown!86!booknavy,line width=.36pt]
+        (-1.47,.84)--(-1.06,2.38)--(-.03,2.88)--(.91,.42)
+        (-.03,2.69)--(-1.14,.54) (-1.06,2.23)--(-.40,.42)
+        (-.03,2.33)--(.58,.42) (-1.06,1.96)--(-1.4,.74);
+      \draw[bookbrown!75!booknavy,line width=1.2pt] (-1.06,.49)--(-1.06,2.42)
+        (-.03,.41)--(-.03,2.90) (1.32,.39)--(1.71,.62);
+      \pic at (-.03,2.89) {book pennant=bookship};
+      \pic[scale=.72] at (-1.06,2.42) {book pennant=bookship};
+      \pic[scale=.70] at (-1.06,2.12) {book sail};
+      \pic[xscale=.77,yscale=.76] at (-1.06,1.50) {book sail};
+      \pic[scale=.85] at (-.03,2.54) {book sail};
+      \pic[xscale=.98,yscale=1.12] at (-.03,1.74) {book sail};
+      \path[fill=bookbrown] (-.2,1.89)--(.14,1.89)--(.09,1.81)--(-.15,1.81)--cycle;
+      % Scafo, cassero e fregi.
+      \path[draw=booknavy,fill=bookbrown,line width=.65pt]
+        (-1.58,.85)--(-.93,.85)--(-.87,.63)--(-.59,.63)--(-.54,.46)
+        .. controls (.03,.38) and (1.13,.37) .. (1.68,.54)
+        .. controls (1.49,.22) and (1.28,-.04) .. (.93,-.06)
+        --(-1.10,-.06) .. controls (-1.40,.07) and (-1.50,.50) .. cycle;
+      \path[fill=booknavy] (-1.46,.35)
+        .. controls (-.5,.14) and (1.10,.17) .. (1.54,.37)
+        .. controls (1.38,.13) and (1.20,-.03) .. (.92,-.06)--(-1.10,-.06)
+        .. controls (-1.27,.05) and (-1.39,.18) .. cycle;
+      \draw[bookgold,line width=.65pt] (-1.51,.49)
+        .. controls (-.52,.25) and (1.11,.26) .. (1.62,.45)
+        (-1.55,.78)--(-.97,.78);
+      \foreach \u in {-1.43,-1.26,-1.09}
+        \fill[bookgold!78!white] (\u,.58) rectangle ++(.095,.12);
+      \foreach \u in {-1,-.70,-.4,-.10,.20,.50,.80,1.10}
+        \fill[bookcream] (\u,.146) circle (.042);
+      \draw[bookteal!85!booknavy,line width=.8pt] (-1.60,-.045)--(1.40,-.045);
+      \draw[bookteal!53,line width=.45pt] (-1.82,-.12)--(-.80,-.12)
+        (-.50,-.12)--(.48,-.12) (.78,-.12)--(1.60,-.12);
+    \end{scope}
+  }},
+  pics/book cannon/.style={code={
+    % L'origine del pittogramma coincide con l'estremo della curva.
+    \begin{scope}[shift={(-.79,0)},line join=round]
+      \coordinate (-base) at (0,0);
+      \path[fill=booknavy,draw=booknavy,line width=.35pt]
+        (-.10,-.12) arc[start angle=-90,end angle=-270,radius=.12]
+        --(.67,.075)--(.72,.10)--(.79,.10)--(.79,-.10)--(.72,-.10)--(.67,-.075)--cycle;
+      \draw[booklight!60!booknavy,line width=.5pt] (.10,.055)--(.64,.032);
+      \draw[bookgold,line width=.72pt] (.69,-.082)--(.69,.082);
+      \path[fill=bookterra,draw=booknavy,line width=.55pt] (0,0) circle (.148);
+      \fill[bookgold] (0,0) circle (.058);
+    \end{scope}
+  }},
+  pics/book citadel/.style={code={
+    \begin{scope}[line width=.47pt,line join=round]
+      \draw[booknavy,line width=.68pt] (-.46,.79)--(-.46,1.42);
+      \pic[scale=.82] at (-.46,1.42) {book pennant=bookfort};
+      \path[draw=booknavy,fill=booknavy!16!white]
+        (-.9,0)--(-.84,.85)--(-.88,.85)--(-.88,1.06)--(-.7,1.06)--(-.7,.94)
+        --(-.55,.94)--(-.55,1.06)--(-.37,1.06)--(-.37,.94)--(-.22,.94)
+        --(-.22,1.06)--(-.04,1.06)--(-.04,.85)--(-.08,.85)--(-.02,0)--cycle;
+      \path[fill=booknavy!38!white] (-.84,.84)--(-.65,.84)--(-.69,.02)--(-.88,.02)--cycle;
+      \draw[booknavy] (-.84,.85)--(-.08,.85);
+      \fill[booknavy] (-.52,.45)--(-.52,.65) arc (180:0:.06)--(-.4,.45)--cycle;
+      \path[fill=booknavy!24!white,draw=booknavy]
+        (-.16,0)--(-.16,.65)--(.02,.65)--(.02,.54)--(.17,.54)--(.17,.65)
+        --(.35,.65)--(.35,.54)--(.50,.54)--(.50,.65)--(.68,.65)--(.68,.54)
+        --(.83,.54)--(.83,.65)--(1.01,.65)--(1.01,0)--cycle;
+      \draw[booknavy!75] (-.16,.44)--(1.01,.44);
+      \fill[booknavy] (.29,0)--(.29,.22) arc (180:0:.12)--(.53,0)--cycle;
+      \draw[booknavy,line width=.85pt] (-.96,0)--(1.08,0);
+    \end{scope}
+  }}
+}

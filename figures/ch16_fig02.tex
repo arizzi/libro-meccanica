@@ -1,0 +1,26 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.86]
+\tikzset{pics/car16/.style={code={
+\begin{scope}[draw=booknavy,line width=.6pt,line join=round]
+\draw[fill=bookteal] (-1.25,.28)--(-1.1,.62)--(-.62,.72)--(-.24,1.15)--(.54,1.15)--(.98,.7)--(1.35,.59)--(1.48,.28)--cycle;
+\draw[fill=booklight] (-.47,.75)--(-.14,1.06)--(.17,1.06)--(.17,.75)--cycle;
+\draw[fill=booklight] (.26,.75)--(.26,1.06)--(.47,1.06)--(.8,.75)--cycle;
+\foreach \x in {-.75,.94}{\draw[fill=booknavy] (\x,.25) circle (.25);\fill[booklight] (\x,.25) circle (.11);}
+\draw[bookgold,line width=1.5pt] (1.25,.57)--(1.37,.53);
+\draw[bookterra,line width=1.5pt] (-1.16,.48)--(-1.08,.48);
+\draw[booklight,line width=1pt] (-.03,.55)--(.14,.55);
+\draw[fill=bookgold,draw=bookgold] (.38,.53)--(.23,.36)--(.37,.36)--(.24,.2)--(.52,.41)--(.38,.41)--cycle;
+\end{scope}}}}
+\fill[bookcream!60] (0,0)--(0,2.2)--(2.5,2.2)--(6.3,0)--cycle;
+\draw[thick,booknavy] (0,2.2)--(2.5,2.2)--(6.3,0)--(11.2,0);
+\draw[dashed,booknavy!40] (0,0)--(6.3,0);
+\draw[<->] (.25,0)--(.25,2.2) node[midway,left] {$h$};
+\pic[scale=.5] at (1.4,2.2) {car16};
+\node[above] at (1.4,2.87) {partenza};
+\pic[scale=.65] at (8.2,0) {car16};
+\draw[->,thick,bookteal] (9.3,.5)--(10.8,.5) node[above] {$v$};
+\node[below] at (8.2,-.2) {livello del mare};
+\end{tikzpicture}%
+\end{document}

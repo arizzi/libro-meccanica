@@ -1,0 +1,36 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+  \draw[booknavy,thick] (-1.47,0)--(2.42,0);
+  \fill[pattern=north east lines,pattern color=booknavy!36]
+    (-1.47,-.15) rectangle (2.42,0);
+  \draw[booknavy,fill=bookteal!8] (0,.87) circle (.87);
+  \fill[booknavy] (0,.87) circle (2pt) node[left] {CM};
+  \fill[booknavy] (0,0) circle (2pt);
+  \draw[->,very thick,bookteal] (0,.87)--(1.45,.87)
+    node[right] {$v_{\mathrm{CM}}$};
+  \draw[->,very thick,bookterra] (146:.59)+(0,.87)
+    arc[start angle=146,end angle=39,radius=.59];
+  \node[bookterra,left] at (-.88,1.36) {$\omega<0$};
+  \node[booknavy,right] at (.29,.15) {$C$};
+  \node[booknavy] at (0,-.70) {Piano fisso, $v_C=0$};
+\end{scope}
+\begin{scope}[xshift=5.8cm]
+  \draw[booknavy,fill=booklight] (-1.47,-.35) rectangle (2.42,0);
+  \draw[booknavy,fill=bookteal!8] (0,.87) circle (.87);
+  \fill[booknavy] (0,.87) circle (2pt) node[left] {CM};
+  \fill[booknavy] (0,0) circle (2pt);
+  \draw[->,very thick,bookteal] (0,.87)--(2.05,.87)
+    node[right] {$v_{\mathrm{CM}}$};
+  \draw[->,thick,booknavy] (.97,-.17)--(1.57,-.17)
+    node[right] {$v_{\mathrm p}$};
+  \draw[->,very thick,bookterra] (146:.59)+(0,.87)
+    arc[start angle=146,end angle=39,radius=.59];
+  \node[bookterra,left] at (-.88,1.36) {$\omega<0$};
+  \node[booknavy,right] at (.29,.15) {$C$};
+  \node[booknavy] at (.3,-.70) {Piano mobile, $v_C=v_{\mathrm p}$};
+\end{scope}
+\end{tikzpicture}%
+\end{document}

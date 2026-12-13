@@ -1,0 +1,13 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.9]
+\coordinate(A) at (0,0);\coordinate(B) at (5,0);
+\draw[decorate,decoration={coil,aspect=.45,segment length=5pt,amplitude=3pt},booknavy!55] (.15,0)--(4.85,0);
+\fill[bookteal] (A) circle (3pt) node[below left] {$A$};\fill[bookteal] (B) circle (3pt) node[below right] {$B$};
+\draw[->,very thick,bookteal] (A)--(1.5,0) node[below] {$\vec F_{AB}$};
+\draw[->,very thick,bookteal] (B)--(3.5,0) node[below] {$\vec F_{BA}$};
+\draw[->,thick,bookterra] (A)--(.7,1.2) node[above] {$\mathrm d\vec s_A$};
+\draw[->,thick,bookterra] (B)--(4.7,.7) node[above] {$\mathrm d\vec s_B$};
+\end{tikzpicture}%
+\end{document}

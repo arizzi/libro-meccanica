@@ -1,0 +1,351 @@
+\chapter{Rotolamento ed esercizi di dinamica rotazionale}\label{c22}
+\label{reg:lecture22}
+\begingroup
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt minus 1pt}
+
+Nel rotolamento il centro di massa trasla mentre il corpo ruota. La velocità
+del punto di contatto dipende da entrambi i moti. Per descriverli servono i
+bilanci di forza e di momento e, quando le superfici aderiscono, una relazione
+cinematica fra le loro velocità. Negli esercizi useremo anche l'energia per
+ricavare un'accelerazione senza determinare prima tutte le forze di vincolo.
+
+\section{Momenti meccanici e carrucole}\label{reg:c22-torque}
+
+\subsection{Segno del momento e braccio di leva}
+Per una forza $\vec F$ applicata in $P$ a distanza $r$ dall'asse, il
+momento assiale è $\tau_z=rF_\theta$, come nel capitolo~\ref{c21}.
+Qui $F_\theta$ è la componente tangenziale con segno. Scelto il verso
+positivo delle rotazioni, lo stesso criterio fissa i segni di
+$\omega$, $\alpha$ e $\tau_z$. Per esempio, un momento orario ha segno
+negativo se il verso positivo è quello antiorario. Invertendo la
+convenzione cambiano tutti e tre i segni e il moto descritto resta lo stesso.
+
+Per una forza nel piano perpendicolare all'asse, sia $\beta$ l'angolo
+fra il vettore radiale e la forza. Il modulo del momento si può calcolare
+in tre modi equivalenti.
+\begin{equation}
+|\tau_z|=r|F_\theta|=rF\sin\beta=Fb,\qquad b=r\sin\beta.
+\label{c22:lever}
+\end{equation}
+Il \textbf{braccio} $b$ è la distanza perpendicolare fra l'asse e la
+retta d'azione della forza. Se questa retta passa per l'asse, il momento
+assiale è nullo. Per una forza obliqua rispetto al piano, si applica
+questa costruzione alla sua proiezione nel piano, poiché la componente
+parallela all'asse non contribuisce a $\tau_z$.
+
+\subsection{La corda che non slitta sulla carrucola}
+Una corda inestensibile aderisce al bordo di una carrucola di raggio $R$
+con asse fisso. Al contatto, i punti della corda e del bordo hanno la
+stessa velocità tangenziale. Si ha $|v|=R|\omega|$, dove $v$ è la
+componente lungo il verso scelto per la corda. Per esempio, con
+rotazioni antiorarie positive e velocità positiva verso l'alto nel ramo
+destro della corda, il vincolo è $v=R\omega$. Invertire una sola delle
+due convenzioni cambia il segno della relazione.
+
+\bookfigure{\input{figures/ch22_fig01}}%
+{A sinistra il braccio $b$ è perpendicolare alla retta d'azione della forza.
+A destra il bordo della carrucola e la corda hanno la stessa velocità al contatto.}
+
+\section{Rotolamento}\label{reg:c22-rolling}
+
+\subsection{Il vincolo di aderenza}\label{reg:c22-no-slip}
+Consideriamo una ruota di raggio $R$ su un supporto orizzontale, vista
+nel piano verticale del moto. Usiamo $x$ verso destra e scegliamo positive le rotazioni
+antiorarie. Sia $v_{\mathrm{CM}}$ la componente orizzontale della velocità
+del centro. Il punto materiale $C$ del corpo che si trova in basso ha
+velocità orizzontale
+\begin{equation}
+v_C=v_{\mathrm{CM}}+R\omega.
+\label{c22:contact-speed}
+\end{equation}
+Il secondo termine è la velocità rispetto al centro. Con questa
+convenzione una rotazione positiva sposta il bordo inferiore verso
+destra rispetto al centro. Se il supporto trasla con velocità $v_{\mathrm p}$,
+l'aderenza impone $v_C=v_{\mathrm p}$.
+\begin{equation}
+\boxed{v_{\mathrm{CM}}-v_{\mathrm p}=-R\omega.}
+\label{c22:rolling-constraint}
+\end{equation}
+Entrambe le velocità lineari sono misurate nel laboratorio. La differenza
+è la velocità del centro rispetto al supporto, ottenuta con la composizione
+galileiana. Su un piano fisso $v_{\mathrm p}=0$ e il contatto è
+istantaneamente fermo. Su un piano mobile, se $v_{\mathrm{CM}}=v_{\mathrm p}$,
+l'aderenza impone $\omega=0$.
+
+\bookfigure{\input{figures/ch22_fig02}}%
+{Sul piano fisso il punto $C$ è istantaneamente fermo. Quando il piano
+trasla, il punto $C$ e il supporto hanno la stessa velocità nel laboratorio.}
+
+\subsection{Due modi di calcolare l'energia sul piano fisso}
+Per un cilindro pieno e omogeneo di massa $m$,
+$I_{\mathrm{CM}}=\frac12mR^2$. Il secondo teorema di König separa
+l'energia cinetica della traslazione del centro da quella della rotazione
+attorno al centro. Poiché $v_{\mathrm{CM}}^2=R^2\omega^2$,
+\begin{equation}
+K=\frac12mv_{\mathrm{CM}}^2+\frac12 I_{\mathrm{CM}}\omega^2
+  =\frac34mv_{\mathrm{CM}}^2.
+\end{equation}
+In alternativa, sul piano fisso e senza strisciamento il campo
+istantaneo delle velocità è quello di una rotazione attorno all'asse
+passante per $C$. Il teorema di Huygens--Steiner dà
+$I_C=I_{\mathrm{CM}}+mR^2=\frac32mR^2$, da cui
+\begin{equation}
+K=\frac12I_C\omega^2=\frac34mR^2\omega^2
+  =\frac34mv_{\mathrm{CM}}^2.
+\end{equation}
+Il termine $\frac12mR^2\omega^2$ è già contenuto in $\frac12I_C\omega^2$.
+Il punto materiale a contatto cambia durante il moto. Il fatto che
+$C$ abbia velocità nulla in un istante consente questo calcolo di $K$,
+mentre l'equazione dinamica richiede di verificare le condizioni sull'asse
+rispetto al quale si calcolano i momenti.
+
+\subsection{Strisciamento}\label{reg:c22-slip}
+La velocità di scorrimento è $v_C-v_{\mathrm p}$, calcolabile con
+la~\eqref{c22:contact-speed} anche quando è diversa da zero. In tal caso
+la~\eqref{c22:rolling-constraint} non si applica. L'attrito dinamico
+è diretto in verso opposto allo scorrimento relativo. Nel moto piano si
+scrivono
+\begin{equation}
+\sum\vec F_{\mathrm{ext}}=m\vec a_{\mathrm{CM}},\qquad
+\sum\tau_{\mathrm{CM},z}=I_{\mathrm{CM}}\alpha.
+\end{equation}
+L'attrito può comparire in entrambi i bilanci. In assenza di aderenza,
+i moti traslazionale e rotazionale sono quindi privi del vincolo
+cinematico, pur restando accoppiati attraverso le forze di contatto.
+
+\section{Esercizi di dinamica rotazionale}\label{reg:c22-exercises}
+
+\subsection{Cilindro rotante fra pavimento e parete}\label{reg:c22-cylinder}
+
+\textbf{Esercizio 9.33.}
+Un cilindro pieno e omogeneo di raggio $R$ è posto a contatto con un
+pavimento orizzontale e con una parete verticale alla sua sinistra.
+Inizialmente il centro è fermo e il cilindro ruota in senso antiorario con
+velocità angolare $\omega_0>0$. Ai due contatti il coefficiente di attrito
+dinamico ha lo stesso valore $\mu_d>0$. Determinare il numero di giri
+prima dell'arresto. Indichiamo con $m$ la massa del cilindro, che si
+semplificherà nel risultato.
+
+Usiamo $x$ verso destra, $y$ verso l'alto e il verso antiorario positivo.
+Finché il cilindro ruota e mantiene entrambi i contatti, il suo centro
+resta fermo. Il bordo inferiore striscia verso destra, quindi il pavimento
+esercita un attrito $f_1$ verso sinistra. Il bordo sinistro striscia verso
+il basso, quindi la parete esercita un attrito $f_2$ verso l'alto. Sia
+$N_1$ la normale esercitata dal pavimento e $N_2$ quella della parete.
+
+\bookfigure{\input{figures/ch22_fig03}}%
+{Il cilindro ruota in senso antiorario. Entrambi gli attriti esercitano
+un momento orario rispetto al centro.}
+
+Le rette d'azione del peso e delle normali passano per il centro.
+Con $I_{\mathrm{CM}}=\frac12mR^2$, le due proiezioni della risultante,
+il bilancio dei momenti e le leggi dell'attrito danno
+\begin{equation}
+\begin{aligned}
+N_2-f_1&=0, & N_1+f_2-mg&=0,\\
+-R(f_1+f_2)&=\frac12mR^2\alpha, &
+f_1&=\mu_dN_1,\qquad f_2=\mu_dN_2 .
+\end{aligned}
+\end{equation}
+Dalla prima equazione $N_2=\mu_dN_1$, così $f_2=\mu_d^2N_1$.
+Il bilancio verticale fornisce
+\begin{equation}
+N_1=\frac{mg}{1+\mu_d^2},
+\qquad N_2=\frac{\mu_dmg}{1+\mu_d^2}.
+\end{equation}
+Le normali sono entrambe positive e $f_2/mg=\mu_d^2/(1+\mu_d^2)<1$.
+La forza verso l'alto esercitata dalla parete è quindi insufficiente
+a sollevare il cilindro. Il modello con i due contatti è coerente
+finché c'è rotazione.
+
+Sostituendo $f_1$ e $f_2$ nel bilancio dei momenti si ricava
+\begin{equation}
+\alpha=-\frac{2g\mu_d(1+\mu_d)}{R(1+\mu_d^2)}.
+\end{equation}
+L'accelerazione angolare è costante e ha segno opposto a $\omega_0$.
+La legge $\omega(t)=\omega_0+\alpha t$ dà il tempo di arresto
+$t_*=-\omega_0/\alpha$. Lo spostamento angolare fino all'arresto è
+$\omega_0t_*+\frac12\alpha t_*^2=-\omega_0^2/(2\alpha)$. Si può
+anche ottenere lo stesso risultato dalla relazione
+$0-\omega_0^2=2\alpha\Delta\theta$, che elimina il tempo.
+Un giro corrisponde a $2\pi$ radianti, perciò
+\begin{equation}
+\boxed{n=\frac{\Delta\theta}{2\pi}
+=\frac{R\omega_0^2(1+\mu_d^2)}
+{8\pi g\mu_d(1+\mu_d)}.}
+\label{c22:turns}
+\end{equation}
+Il rapporto $R\omega_0^2/g$ è adimensionale. Nel limite
+$\mu_d\to0^+$ il numero di giri diverge. Con attrito nullo il
+cilindro continua a ruotare. A rotazione cessata, le equazioni
+dell'attrito dinamico smettono di descrivere il contatto.
+
+\Needspace{8\baselineskip}
+\subsection{Sfera su una slitta trainata}\label{reg:c22-sled}
+
+\textbf{Esercizio 9.27.}
+Una slitta di massa $M$ trasla su un pavimento liscio. Su di essa
+poggia una sfera piena e omogenea di massa $m$ e raggio $R$. Il
+sistema parte da fermo. Una forza orizzontale $\vec F$ tira la
+slitta verso destra. Il contatto tra sfera e slitta garantisce il
+rotolamento senza strisciamento. Determinare le accelerazioni
+orizzontali $a_m$ e $a_M$.
+
+Orientiamo $x$ verso destra e scegliamo positive le rotazioni
+antiorarie. Se la sfera non risentisse dell'attrito, la slitta
+si sposterebbe a destra sotto di essa. L'attrito statico $\vec f$
+esercitato dalla slitta sulla sfera è quindi diretto verso destra
+e produce un momento antiorario. Sulla slitta agisce la forza
+opposta $-\vec f$. Anche le due normali scambiate al contatto
+sono opposte.
+
+\bookfigure{\input{figures/ch22_fig04}}%
+{L'attrito statico accelera la sfera e ne avvia la rotazione. Sulla slitta
+agisce la forza di attrito opposta.}
+
+Per la sfera $I_{\mathrm{CM}}=\frac25mR^2$. Dalla dinamica lungo $x$ e
+dal bilancio dei momenti rispetto al centro della sfera si ottiene
+\begin{equation}
+f=ma_m,\qquad Rf=\frac25mR^2\alpha,\qquad F-f=Ma_M.
+\label{c22:sled-dynamics}
+\end{equation}
+In verticale le risultanti sono nulle, da cui $N=mg$ e $N_2=(M+m)g$.
+Queste due equazioni sono disaccoppiate dalle incognite orizzontali.
+La relazione che chiude il sistema è il vincolo di aderenza,
+$v_m-v_M=-R\omega$. Si controlla il segno immaginando la slitta
+ferma. Con $\omega>0$ il bordo inferiore della sfera scorre verso
+destra rispetto al centro, quindi il centro deve muoversi verso
+sinistra per mantenere l'aderenza. Derivando nel tempo,
+\begin{equation}
+R\alpha=a_M-a_m.
+\end{equation}
+Sostituendo nella seconda equazione di~\eqref{c22:sled-dynamics} si
+trova $a_m=\frac25(a_M-a_m)$, ossia $a_M=\frac72a_m$. Sommando
+le due equazioni traslazionali si elimina l'attrito interno e si
+ottiene $F=ma_m+Ma_M$. Quindi
+\begin{equation}
+\boxed{a_m=\frac{2F}{2m+7M},\qquad a_M=\frac{7F}{2m+7M}.}
+\label{c22:sled-accelerations}
+\end{equation}
+Entrambe le masse accelerano verso destra, la slitta più rapidamente.
+Ne segue $\alpha>0$, coerente con il verso previsto. L'aderenza richiede
+che l'attrito statico disponibile sia sufficiente. Con $N=mg$ e
+$f=ma_m$, ciò equivale a
+$\mu_s\geq a_m/g=2F/[g(2m+7M)]$.
+
+\Needspace{8\baselineskip}
+\subsection{Scala a libretto su un pavimento liscio}\label{reg:c22-ladder}
+
+\textbf{Esercizio 9.50.}
+Una scala a libretto è formata da due aste uguali, ciascuna di lunghezza
+$L$ e massa $m$, incernierate al vertice con uno snodo ideale. I piedi
+poggiano su un pavimento liscio. Una corda orizzontale tiene ferma la
+scala con i piedi a distanza $L$, quindi l'angolo al vertice è di
+$60^\circ$. All'istante $t=0$ la corda viene tagliata. Determinare
+l'accelerazione del centro di massa dell'intera scala in funzione
+dell'angolo $\phi$ fra le due aste.
+
+\paragraph{Simmetria e forze.}
+Indichiamo con $\theta=\phi/2$ l'angolo di ciascuna asta con la verticale.
+Le due aste si muovono in modo speculare e la cerniera scende lungo
+la mezzeria. Le forze che le aste si scambiano alla cerniera sono
+uguali e opposte. Le loro componenti verticali dovrebbero essere anche
+uguali per simmetria, quindi sono nulle. Il centro di massa totale
+rimane sulla mezzeria e ha la stessa quota del centro di massa di
+ciascuna asta. Basta allora studiare la quota del centro dell'asta destra.
+
+\bookfigure{\input{figures/ch22_fig05}}%
+{A sinistra la corda mantiene l'apertura iniziale. A destra, sull'asta
+destra, $R$ indica la componente orizzontale della forza della cerniera,
+disegnata nel verso positivo.}
+
+Con $R$ componente orizzontale della forza sul montante destro, $N$
+normale del pavimento, e con il verso antiorario positivo, i bilanci
+sull'asta destra sono
+\begin{equation}
+R=ma_x,\qquad N-mg=ma_y,\qquad
+\frac L2(N\sin\theta-R\cos\theta)
+=\frac{mL^2}{12}\ddot\theta.
+\end{equation}
+Qui $a_x$ e $a_y$ sono le componenti dell'accelerazione del centro
+dell'asta. Le tre equazioni hanno cinque incognite. La geometria
+fornisce le relazioni mancanti. Il piede scorre sul pavimento, dunque
+in generale accelera. La sua velocità istantanea non lo rende un perno
+fisso per il bilancio dei momenti.
+
+\paragraph{Il vincolo geometrico e l'energia.}
+Prendiamo l'origine all'intersezione della mezzeria con il pavimento.
+Per l'asta destra il piede ha ascissa $L\sin\theta$ e la cerniera
+quota $L\cos\theta$. Il centro dell'asta è il punto medio.
+\begin{equation}
+x_{\mathrm{CM}}=\frac L2\sin\theta,\qquad
+y_{\mathrm{CM}}=\frac L2\cos\theta.
+\end{equation}
+Il centro percorre un arco di circonferenza di raggio $L/2$. L'intera
+configurazione è individuata dal solo angolo $\theta$. Applicando
+la regola della catena si ottiene
+\begin{equation}
+\dot x_{\mathrm{CM}}=\frac L2\cos\theta\,\dot\theta,\qquad
+\dot y_{\mathrm{CM}}=-\frac L2\sin\theta\,\dot\theta.
+\end{equation}
+La normale $N$ è verticale e il suo punto di applicazione si muove
+orizzontalmente. La forza della cerniera è orizzontale e il suo punto
+di applicazione si muove verticalmente. Entrambe compiono lavoro nullo
+anche sulla singola asta. L'energia meccanica di un'asta, con potenziale
+nullo al pavimento, si conserva.
+\begin{align}
+E
+&=mg\,y_{\mathrm{CM}}+\frac12m(\dot x_{\mathrm{CM}}^2+\dot y_{\mathrm{CM}}^2)
+  +\frac12\frac{mL^2}{12}\dot\theta^2\\
+&=\frac{mgL}{2}\cos\theta
+  +\left(\frac18+\frac1{24}\right)mL^2\dot\theta^2
+ =\frac{mgL}{2}\cos\theta+\frac{mL^2}{6}\dot\theta^2.
+\end{align}
+
+\paragraph{L'accelerazione cercata.}
+Nello stato iniziale $\theta_0=30^\circ$ e $\dot\theta=0$. Da
+$E=E_0$ segue
+\begin{equation}
+\dot\theta^2=\frac{3g}{L}(\cos\theta_0-\cos\theta).
+\end{equation}
+Durante l'apertura $\dot\theta>0$. Derivando $E$, fattorizzando
+$\dot\theta$ e semplificando, si ricava
+\begin{equation}
+\ddot\theta=\frac{3g}{2L}\sin\theta.
+\end{equation}
+Al rilascio, quando $\dot\theta=0$, il valore si ottiene per continuità
+dal moto successivo. Derivando ancora la quota del centro,
+$a_y=-\frac L2(\cos\theta\,\dot\theta^2+\sin\theta\,\ddot\theta)$.
+Sostituendo e usando l'angolo al vertice richiesto, otteniamo per
+l'intera scala
+\begin{equation}
+\boxed{
+\begin{aligned}
+a_{\mathrm{CM},x}^{\mathrm{tot}}&=0,\\
+a_{\mathrm{CM},y}^{\mathrm{tot}}(\phi)
+&=-\frac{3g}{2}\left[
+\cos\frac{\phi}{2}
+\left(\frac{\sqrt3}{2}-\cos\frac{\phi}{2}\right)
++\frac12\sin^2\frac{\phi}{2}\right].
+\end{aligned}
+}
+\label{c22:ladder-acceleration}
+\end{equation}
+Il verso è verso il basso. Subito dopo il taglio $a_y=-3g/16$.
+Lo svolgimento vale fino al contatto della cerniera con il pavimento
+($60^\circ\leq\phi<180^\circ$).
+
+\paragraph{Contatto con pavimento e parete.}
+Poniamo $c=\cos\theta$ e $c_0=\cos\theta_0$. Il contatto del piede
+con il pavimento si mantiene, perché
+$N=m(g+a_y)$ e $N/(mg)=\frac1{16}+\frac94(c-c_0/3)^2>0$.
+Dalla derivata seconda di $x_{\mathrm{CM}}$ si ottiene
+$R=ma_x=\frac{3mg}{4}\sin\theta(3c-2c_0)$.
+Una parete sulla mezzeria può esercitare questa forza solo finché
+$R\geq0$, cioè per $\theta\leq\arccos(1/\sqrt3)\simeq54{,}7^\circ$.
+La cerniera mantiene il vincolo anche con $R<0$.
+
+\par\endgroup

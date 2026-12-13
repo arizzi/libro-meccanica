@@ -1,0 +1,11 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,x=1.2cm,y=.6cm]
+\draw[->] (0,0)--(5,0) node[right] {$t$};\draw[->] (0,0)--(0,6.4) node[above] {$x$};
+\draw[thick,blue!70!black,domain=0:4,samples=80] plot(\x,{2.4*\x-.3*\x*\x}) node[right] {$x_1$};
+\draw[thick,orange!85!black,domain=0:4,samples=80] plot(\x,{3.2+.15*\x*\x}) node[above right] {$x_2$};
+\draw[dashed] (2.667,0) node[below] {$t^*$}--(2.667,4.267);\fill (2.667,4.267) circle (2pt);
+\node[left] at (0,3.2) {$d$};\node[left] at (0,4.8) {$D$};\draw[dotted] (0,4.8)--(4.7,4.8);
+\end{tikzpicture}%
+\end{document}

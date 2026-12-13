@@ -1,0 +1,19 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.94]
+\node[above,font=\bfseries] at (0,2.15) {Filo verticale};
+\draw[thick] (0,.8)--(0,2);\fill[bookgold,draw=booknavy] (0,.8) circle (.12);
+\draw[->,thick,bookteal] (.15,.8)--(.15,1.8) node[right] {$\vec T$};
+\draw[->,thick] (0,.65)--(0,-.45) node[right] {$m\vec g$};
+\node[below] at (0,-.7) {$\vec a=\vec0$};
+\begin{scope}[xshift=5.4cm]
+\node[above,font=\bfseries] at (0,2.15) {Se il blocco accelerasse};
+\draw[dashed,booknavy!45] (0,2)--(0,.4);\draw[thick] (0,2)--(-.7,1);\fill[bookgold,draw=booknavy] (-.7,1) circle (.12);
+\draw[->,thick,bookteal] (-.7,1)--(0,2) node[right] {$\vec T$};
+\draw[->,thick] (-.7,1)--(-.7,-.404145) node[right] {$m\vec g$};
+\draw[->,thick,bookterra] (-.7,1)--(-1.4,1.404145) node[left] {$-m\vec a$};
+\draw[->,booknavy!60] (.7,1.9)--(1.4,1.495855) node[right] {$\vec a$};
+\end{scope}
+\end{tikzpicture}%
+\end{document}

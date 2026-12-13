@@ -1,0 +1,12 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.95]
+\coordinate(O) at (0,0);\coordinate(A) at (1.8,.85);\coordinate(B) at (1.8,-.85);
+\draw[->,very thick,blue!70!black] (O)--(A) node[above] {$\vec v_1$};
+\draw[->,very thick,blue!70!black] (O)--(B) node[below] {$\vec v_2$};
+\draw[->,very thick,orange!85!black] (A)--(B) node[midway,right] {$\Delta\vec v$};
+\draw (.7,.33) arc(25:-25:.77);\node[right] at (.8,0) {$|\Delta\theta|$};
+\node[align=left] at (5,0) {$|\vec v_1|=|\vec v_2|=v$\\$|\Delta\vec v|=2v\sin(|\Delta\theta|/2)$};
+\end{tikzpicture}%
+\end{document}

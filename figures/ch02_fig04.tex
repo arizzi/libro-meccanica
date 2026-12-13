@@ -1,0 +1,14 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=1.0]
+\begin{scope}[yshift=1.6cm]
+\draw[thick] (-.6,0)--(.6,0);\fill (0,0) circle(2pt) node[above] {$O$};
+\draw[dashed] (0,0)--(0,-3.3);\draw[thick,blue!65!black] (0,0)--(1.928,-2.298) node[midway,above right] {$L$};
+\fill[blue!65!black] (1.928,-2.298) circle(4pt);\draw (0,-3) circle(4pt);
+\draw (0,-.7) arc(-90:-50:.7) node[midway,below] {$\theta$};
+\draw[dashed] (0,-2.298)--(2.5,-2.298);\draw[dashed] (0,-3)--(2.5,-3);
+\draw[<->] (2.5,-3)--(2.5,-2.298) node[midway,right] {$h$};
+\node[left] at (0,-1.5) {$L\cos\theta$};
+\end{scope}\end{tikzpicture}%
+\end{document}

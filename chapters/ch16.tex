@@ -1,0 +1,532 @@
+\chapter{Esercizi su lavoro ed energia}\label{c16}\label{reg:lecture16}
+Il bilancio dei lavori può rispondere a domande molto diverse: dove lasciare un blocco perché si arresti nella posizione voluta, oppure a quale velocità affrontare un lungo viaggio. Nel primo problema bisogna distinguere l'attrito che dissipa energia durante il moto da quello che trattiene il corpo fermo; nel secondo si devono contare anche le soste per ricaricare.
+
+\section{La molla e il blocco che deve fermarsi}\label{reg:spring-friction-stop}
+\subsection{Il problema e il modello}
+Un blocco di massa \(m\), appoggiato su un piano orizzontale scabro,
+è collegato a una molla ideale di costante elastica \(k\) e lunghezza
+a riposo \(\ell_0\), fissata a un muro. I coefficienti di attrito statico
+e dinamico sono rispettivamente \(\mu_s\) e \(\mu_d\), con
+\(0<\mu_d\leq\mu_s\).
+Allunghiamo la molla e lasciamo il blocco da fermo a distanza \(D\) dal muro. Determinare \(D\) affinché, dopo essersi mosso
+verso il muro, il blocco raggiunga la minima distanza \(d\)
+alla quale può \textbf{rimanere fermo}.
+
+La distanza dal muro coincide con la lunghezza della molla (blocco puntiforme).
+Si assume
+\(\ell_0>\mu_s mg/k\), così che la posizione finale sia esterna al muro.
+
+\bookfigure{\input{figures/ch16_fig01}}{Tre istantanee dello stesso sistema: il blocco parte con la molla allungata, attraversa la lunghezza a riposo e si ferma con la molla compressa.}
+
+\newpage
+\subsection{La minima distanza finale}
+In verticale \(N=mg\). Quando il blocco è fermo con la molla compressa,
+la forza elastica è diretta lontano dal muro e deve essere equilibrata
+dall'attrito statico:
+\begin{equation}
+k(\ell_0-d)\leq \mu_s mg.
+\end{equation}
+La minima distanza compatibile con la quiete si ottiene al limite:
+\begin{equation}
+\boxed{d=\ell_0-\frac{\mu_s mg}{k}}.
+\end{equation}
+
+
+\subsection{Il bilancio dei lavori}
+Il blocco parte e arriva con velocità nulla, quindi
+\(\Delta K=\mathcal L_{\mathrm{tot}}=0\). Peso e reazione normale non compiono
+lavoro. Durante lo spostamento verso il muro, l'attrito dinamico è
+diretto verso destra e compie lavoro negativo:
+\begin{equation}
+\mathcal L_{\mathrm{attr}}=-\mu_d mg(D-d).
+\end{equation}
+Il lavoro della molla vale
+\begin{equation}
+\mathcal L_{\mathrm{molla}}=\int_D^d -k(x-\ell_0)\,\mathrm d x
+=\frac{k}{2}(D-\ell_0)^2-\frac{k}{2}(d-\ell_0)^2.
+\end{equation}
+Pertanto l'equazione da risolvere è
+\begin{equation}
+\boxed{\mu_d mg(D-d)=\frac{k}{2}(D-\ell_0)^2
+-\frac{k}{2}(d-\ell_0)^2.}\label{c16:eq:molla}
+\end{equation}
+
+
+\subsection{Primo metodo: risolvere il secondo grado}
+Sviluppiamo i quadrati nell'equazione~\eqref{c16:eq:molla} e portiamo tutto
+al secondo membro:
+\begin{equation}
+\frac{k}{2}D^2-(k\ell_0+\mu_d mg)D
++\mu_d mgd+\frac{k}{2}\ell_0^2-\frac{k}{2}(d-\ell_0)^2=0.
+\end{equation}
+Sostituendo \(d=\ell_0-\mu_s mg/k\), otteniamo
+\begin{equation}
+\frac{k}{2}D^2-(k\ell_0+\mu_d mg)D
++\mu_d mg\ell_0-\frac{\mu_d\mu_s m^2g^2}{k}
++\frac{k}{2}\ell_0^2-\frac{\mu_s^2m^2g^2}{2k}=0.
+\end{equation}
+Per la formula risolutiva, con \(a=k/2\), \(b=-(k\ell_0+\mu_d mg)\)
+e \(c\) uguale al termine costante scritto sopra,
+\begin{equation}
+D_\pm=\frac{k\ell_0+\mu_d mg\pm\sqrt{\Delta}}{k},
+\qquad \Delta=b^2-4ac.
+\end{equation}
+Il discriminante si semplifica raccogliendo i termini in $k\ell_0$:
+\begin{align}
+\Delta
+&=(k\ell_0+\mu_d mg)^2-2kc\\
+&=m^2g^2(\mu_d^2+2\mu_d\mu_s+\mu_s^2)\\
+&=m^2g^2(\mu_d+\mu_s)^2.
+\end{align}
+Essendo i coefficienti di attrito non negativi,
+\(\sqrt{\Delta}=mg(\mu_d+\mu_s)\). Le due radici sono quindi
+\begin{equation}
+D_\pm=\ell_0+\frac{mg}{k}\bigl[\mu_d\pm(\mu_d+\mu_s)\bigr],
+\end{equation}
+ossia
+\begin{equation}
+D_-=\ell_0-\frac{\mu_s mg}{k}=d,
+\qquad
+\boxed{D_+=\ell_0+\frac{mg}{k}(2\mu_d+\mu_s)}.
+\end{equation}
+La radice \(D=d\) descrive lo spostamento nullo e non risponde alla
+richiesta di partire con la molla allungata. La distanza cercata è \(D_+\).
+
+\subsection{Secondo metodo: usare la radice nota}
+Nell'equazione~\eqref{c16:eq:molla} si vede subito che \(D=d\) è una soluzione:
+entrambi i membri si annullano. Possiamo quindi raccogliere il fattore
+\(D-d\), usando la differenza di quadrati:
+\begin{align}
+\mu_d mg(D-d)
+&=\frac{k}{2}\bigl[(D-\ell_0)^2-(d-\ell_0)^2\bigr]\\
+&=\frac{k}{2}(D-d)(D+d-2\ell_0).
+\end{align}
+Avendo già individuato la radice \(D=d\), per cercare l'altra possiamo
+dividere per \(D-d\):
+\begin{equation}
+\mu_d mg=\frac{k}{2}(D+d-2\ell_0),
+\qquad D=2\ell_0-d+\frac{2\mu_d mg}{k}.
+\end{equation}
+Sostituendo \(d\), ritroviamo con molti meno conti
+\begin{equation}
+\boxed{D=\ell_0+\frac{mg}{k}(\mu_s+2\mu_d)}.
+\end{equation}
+\textbf{Controllo fisico.} All'inizio
+\(k(D-\ell_0)=(\mu_s+2\mu_d)mg>\mu_s mg\) se \(\mu_d>0\):
+il blocco parte spontaneamente verso il muro. In \(d\), invece,
+la forza elastica può essere equilibrata dall'attrito statico e il blocco
+rimane fermo. Nel caso limite \(\mu_d=0\) con \(\mu_s>0\), la partenza è alla soglia
+statica e occorre un innesco infinitesimo. Si considera qui il caso ordinario
+\(\mu_d>0\).
+
+
+
+\section{Un viaggio con l’automobile elettrica}\label{reg:electric-car}\label{reg:c16-auto}\subsection{Il problema}
+
+Vogliamo affrontare un lungo viaggio con un'automobile elettrica: conviene
+viaggiare più lentamente per consumare meno, oppure correre e ricaricare più
+spesso? Il modello seguente permette di confrontare tempo e spesa.
+L'automobile ha massa \(m=2000\,\mathrm{kg}\) e
+dispone di una batteria con energia utilizzabile
+\(E=50\,\mathrm{kWh}\). La forza resistente al moto esercitata principalmente dagli attriti dell'aria ha modulo
+\begin{equation}
+F_{\mathrm r}=kv^2,
+\end{equation}
+dove \(k\) è una costante e \(v\) è la velocità dell'auto.
+Su una strada pianeggiante, viaggiando a velocità costante
+di \(80\,\mathrm{km/h}\), l'automobile ha un'autonomia
+di \(400\,\mathrm{km}\).
+
+Una ricarica completa richiede sempre \(\tau=30\) minuti.
+Si assumano rendimento unitario, assenza di consumi ausiliari
+ed energia spesa nelle accelerazioni trascurabile.
+Le stazioni di ricarica siano disponibili dove necessario,
+senza ulteriori tempi di sosta.
+
+\begin{enumerate}
+
+    \item L'automobile parte con la batteria piena da una
+    località sciistica a quota \(h=1600\,\mathrm m\),
+    raggiunge il livello del mare e prosegue eventualmente
+    in piano. Si assuma che il lavoro della forza peso venga interamente utilizzato
+    per il moto o convertito in energia elettrica recuperata nella batteria,
+    senza perdite e senza limiti di capacità durante il recupero.
+
+    Di quanto aumenta, in percentuale, l'autonomia rispetto
+    a un percorso interamente pianeggiante, a parità di
+    velocità? Calcolare inoltre l'aumento in chilometri
+    e l'autonomia totale viaggiando a \(80\,\mathrm{km/h}\).
+    Si utilizzi \(g=9{,}81\,\mathrm{m/s^2}\).
+
+\end{enumerate}
+
+Per tutti i punti seguenti si consideri un percorso
+interamente pianeggiante.
+
+\begin{enumerate}
+    \setcounter{enumi}{1}
+
+    \item Determinare l'espressione dell'autonomia \(R(v)\)
+    in funzione della velocità e calcolare di quanto
+    diminuisce passando da \(100\,\mathrm{km/h}\)
+    a \(130\,\mathrm{km/h}\).
+
+    \item Determinare l'espressione della velocità media
+    complessiva \(v_{\mathrm{med}}(v_0)\), incluse le soste
+    per ricaricare, per un viaggio arbitrariamente lungo
+    percorso a velocità di crociera costante \(v_0\).
+
+    \item Determinare la velocità di crociera ottimale
+    \(v_{\mathrm{crociera}}\), che minimizza il tempo totale
+    necessario a percorrere una distanza fissata molto lunga,
+    in assenza di limiti di velocità.
+
+    \item Calcolare la velocità media effettiva
+    \(v_{\mathrm{eff}}\), incluse le soste per ricaricare,
+    in un viaggio arbitrariamente lungo:
+    \begin{enumerate}
+        \item viaggiando alla velocità di crociera ottimale;
+        \item viaggiando a \(100\,\mathrm{km/h}\).
+    \end{enumerate}
+
+    \item Assumendo un prezzo dell'energia in autostrada pari
+a \(0{,}80\,\mathrm{euro/kWh}\), confrontare il costo
+per chilometro viaggiando a \(100\,\mathrm{km/h}\)
+e alla velocità di crociera ottimale.
+Determinare il costo aggiuntivo per chilometro e
+la spesa aggiuntiva su una distanza generica \(L\).
+\end{enumerate}
+
+\bookfigure{\input{figures/ch16_fig02}}{Scendendo verso il mare il peso compie lavoro positivo, che nel modello ideale aumenta l'energia disponibile per il viaggio.}
+
+\subsection{Autonomia in discesa}\label{c16:kwh-conversion}
+Prima del bilancio convertiamo l'energia della batteria in joule. Il kilowattora è un'energia, prodotto di potenza e tempo:
+\begin{equation}
+1\,\mathrm{kWh}=(1000\,\mathrm{J/s})(3600\,\mathrm s)
+=3{,}6\times10^6\,\mathrm J.
+\end{equation}
+La batteria dispone dunque di $E=50\,\mathrm{kWh}=1{,}8\times10^8\,\mathrm J$.
+
+
+Applichiamo il teorema dell'energia cinetica. A velocità costante,
+\(\Delta K=0\), perciò la somma dei lavori è nulla:
+\begin{equation}
+\mathcal L_{\mathrm{mot}}+\mathcal L_{\mathrm{peso}}+\mathcal L_{\mathrm{attr}}=0.
+\end{equation}
+La reazione normale alla strada non compie lavoro. Su una distanza
+\(R\), gli attriti compiono il lavoro \(\mathcal L_{\mathrm{attr}}=-kv^2R\).
+In piano il peso non compie lavoro e, consumando una batteria completa,
+il motore compie lavoro \(\mathcal L_{\mathrm{mot}}=E\). Quindi
+\begin{equation}
+E-kv^2R_{\mathrm{piano}}=0,
+\qquad kv^2R_{\mathrm{piano}}=E.
+\end{equation}
+Se l'auto scende di un dislivello \(h\), il lavoro del peso è positivo:
+\begin{equation}
+\mathcal L_{\mathrm{peso}}=-mg(y_f-y_i)=mgh.
+\end{equation}
+Con recupero ideale, il lavoro netto del motore sull'intero percorso
+è ancora \(E\): il lavoro negativo durante il recupero restituisce
+energia alla batteria, che potrà poi essere utilizzata dal motore.
+Dalla partenza con batteria piena al suo esaurimento, risulta dunque
+\begin{equation}
+E+mgh-kv^2R_{\mathrm{dislivello}}=0,
+\qquad kv^2R_{\mathrm{dislivello}}=E+mgh.
+\end{equation}
+Dividendo le due espressioni:
+\begin{equation}
+R_{\mathrm{dislivello}}
+=R_{\mathrm{piano}}\left(1+\frac{mgh}{E}\right).
+\end{equation}
+L'aumento di autonomia è quindi
+\begin{equation}
+\boxed{
+\Delta R=R_{\mathrm{piano}}\frac{mgh}{E}
+}.
+\end{equation}
+
+Il lavoro della forza peso vale
+\begin{equation}
+mgh
+=(2000\,\mathrm{kg})(9{,}81\,\mathrm{m/s^2})
+(1600\,\mathrm m)
+=3{,}1392\times10^7\,\mathrm J.
+\end{equation}
+Poiché \(1\,\mathrm{kWh}=3{,}6\times10^6\,\mathrm J\),
+\begin{equation}
+mgh=8{,}72\,\mathrm{kWh}.
+\end{equation}
+Pertanto l'aumento percentuale, indipendente dalla velocità,
+è
+\begin{equation}
+\boxed{
+\frac{\Delta R}{R_{\mathrm{piano}}}
+=\frac{8{,}72}{50}
+=0{,}1744=17{,}44\%
+}.
+\end{equation}
+
+A \(80\,\mathrm{km/h}\), l'autonomia in piano è
+\(400\,\mathrm{km}\), dunque
+\begin{equation}
+\boxed{
+\Delta R=400\,\mathrm{km}\times0{,}1744
+=69{,}76\,\mathrm{km}
+},
+\end{equation}
+\begin{equation}
+\boxed{
+R_{\mathrm{dislivello}}=469{,}76\,\mathrm{km}
+}.
+\end{equation}
+Questa distanza comprende il tratto in discesa
+e l'eventuale prosecuzione in piano.
+
+\subsection{Autonomia e velocità}
+
+In piano, dal bilancio dei lavori \(E-kv^2R(v)=0\) segue
+\begin{equation}
+E=kv^2R(v),
+\qquad
+R(v)=\frac{E}{kv^2}.
+\end{equation}
+Introduciamo i valori di riferimento
+\begin{equation}
+v_{\mathrm{ref}}=80\,\mathrm{km/h},
+\qquad
+R_{\mathrm{ref}}=400\,\mathrm{km}.
+\end{equation}
+Poiché \(E=k v_{\mathrm{ref}}^2R_{\mathrm{ref}}\),
+\begin{equation}
+\boxed{
+R(v)=R_{\mathrm{ref}}
+\left(\frac{v_{\mathrm{ref}}}{v}\right)^2
+=400\,\mathrm{km}
+\left(\frac{80\,\mathrm{km/h}}{v}\right)^2
+}.
+\end{equation}
+
+Alle due velocità richieste:
+\begin{equation}
+R(100\,\mathrm{km/h})
+=400\,\mathrm{km}\left(\frac{80}{100}\right)^2
+=256\,\mathrm{km},
+\end{equation}
+\begin{equation}
+R(130\,\mathrm{km/h})
+=400\,\mathrm{km}\left(\frac{80}{130}\right)^2
+\simeq151{,}5\,\mathrm{km}.
+\end{equation}
+La diminuzione di autonomia è quindi
+\begin{equation}
+\boxed{
+R(100\,\mathrm{km/h})-R(130\,\mathrm{km/h})
+\simeq104{,}5\,\mathrm{km}
+}.
+\end{equation}
+
+\bookfigure{\input{figures/ch16_fig03}}{A velocità costante la forza motrice equilibra la resistenza; la potenza necessaria cresce come il cubo della velocità.}
+
+Per i calcoli successivi definiamo
+\begin{equation}
+A=R_{\mathrm{ref}}v_{\mathrm{ref}}^2,
+\qquad
+R(v)=\frac{A}{v^2}.
+\end{equation}
+
+\subsection{Velocità media con le ricariche}
+
+Viaggiando alla velocità di crociera \(v_0\), ogni ciclo
+di guida e ricarica permette di percorrere \(R(v_0)\)
+nel tempo
+\begin{equation}
+t_{\mathrm{ciclo}}=\frac{R(v_0)}{v_0}+\tau.
+\end{equation}
+Nel limite di un viaggio arbitrariamente lungo,
+gli effetti della carica iniziale e dell'ultima ricarica
+diventano trascurabili. La velocità media complessiva è
+\begin{equation}
+v_{\mathrm{med}}(v_0)
+=\frac{R(v_0)}{R(v_0)/v_0+\tau}.
+\end{equation}
+Sostituendo \(R(v_0)=A/v_0^2\):
+\begin{equation}
+\boxed{
+v_{\mathrm{med}}(v_0)
+=\frac{Av_0}{A+\tau v_0^3}
+=\frac{v_0}{1+\tau v_0^3/A}
+}.
+\end{equation}
+
+\subsection{La velocità di crociera ottimale}
+
+Consideriamo una distanza fissata \(L\), molto maggiore
+dell'autonomia dell'auto. Nel limite considerato,
+il tempo totale di viaggio è
+\begin{equation}
+t_{\mathrm{viaggio}}(v_0)
+=\frac{L}{v_{\mathrm{med}}(v_0)}
+=L\left(\frac{1}{v_0}+\frac{\tau v_0^2}{A}\right).
+\end{equation}
+Il primo termine, \(L/v_0\), è il tempo di guida.
+Il secondo, \(\tau L/R(v_0)\), è il tempo complessivo
+delle ricariche.
+
+Poiché \(L\) è una costante positiva, minimizzare
+\(t_{\mathrm{viaggio}}\) equivale a minimizzare
+\(1/v_{\mathrm{med}}\). Derivando rispetto a \(v_0\):
+\begin{equation}
+\frac{dt_{\mathrm{viaggio}}}{dv_0}
+=L\left(-\frac{1}{v_0^2}+\frac{2\tau v_0}{A}\right).
+\end{equation}
+La condizione di stazionarietà è
+\begin{equation}
+-\frac{1}{v_0^2}+\frac{2\tau v_0}{A}=0,
+\end{equation}
+da cui
+\begin{equation}
+\boxed{
+v_{\mathrm{crociera}}
+=\left(\frac{A}{2\tau}\right)^{1/3}
+=\left(
+\frac{R_{\mathrm{ref}}v_{\mathrm{ref}}^2}{2\tau}
+\right)^{1/3}
+}.
+\end{equation}
+Inoltre,
+\begin{equation}
+\frac{d^2t_{\mathrm{viaggio}}}{dv_0^2}
+=L\left(\frac{2}{v_0^3}+\frac{2\tau}{A}\right)>0
+\qquad (v_0>0),
+\end{equation}
+quindi il punto trovato è un minimo globale.
+
+Con \(\tau=0{,}5\,\mathrm h\):
+\begin{equation}
+v_{\mathrm{crociera}}
+=\left[
+\frac{(400\,\mathrm{km})(80\,\mathrm{km/h})^2}
+{1\,\mathrm h}
+\right]^{1/3}
+\simeq\boxed{136{,}8\,\mathrm{km/h}}.
+\end{equation}
+
+\subsection{Quanto si guadagna davvero in velocità}
+
+\subsubsection{Alla velocità di crociera ottimale}
+
+La condizione di ottimo implica
+\begin{equation}
+A=2\tau v_{\mathrm{crociera}}^3.
+\end{equation}
+Pertanto
+\begin{equation}
+v_{\mathrm{eff}}
+=v_{\mathrm{med}}(v_{\mathrm{crociera}})
+=\frac{Av_{\mathrm{crociera}}}
+{A+\tau v_{\mathrm{crociera}}^3}
+=\frac{2}{3}v_{\mathrm{crociera}},
+\end{equation}
+ossia
+\begin{equation}
+\boxed{v_{\mathrm{eff}}\simeq91{,}2\,\mathrm{km/h}}.
+\end{equation}
+
+Il tempo di guida fra due ricariche è
+\begin{equation}
+\frac{R(v_{\mathrm{crociera}})}{v_{\mathrm{crociera}}}
+=\frac{A}{v_{\mathrm{crociera}}^3}
+=2\tau=1\,\mathrm h.
+\end{equation}
+All'ottimo, quindi, l'auto percorre circa
+\(136{,}8\,\mathrm{km}\) in un'ora, seguita da mezz'ora
+di ricarica.
+
+\subsubsection{Alla velocità di crociera di \(100\,\mathrm{km/h}\)}
+
+A \(100\,\mathrm{km/h}\), l'autonomia è \(256\,\mathrm{km}\).
+Il tempo di guida fra due ricariche è
+\begin{equation}
+t_{\mathrm{guida}}
+=\frac{256\,\mathrm{km}}{100\,\mathrm{km/h}}
+=2{,}56\,\mathrm h.
+\end{equation}
+Includendo la ricarica:
+\begin{equation}
+\boxed{
+v_{\mathrm{eff},100}
+=\frac{256\,\mathrm{km}}
+{2{,}56\,\mathrm h+0{,}5\,\mathrm h}
+\simeq83{,}7\,\mathrm{km/h}
+}.
+\end{equation}
+\subsection{Il prezzo del tempo risparmiato}
+
+Indichiamo con \(p=0{,}80\,\mathrm{euro/kWh}\) il prezzo
+dell'energia. Una ricarica completa costa
+\begin{equation}
+C_{\mathrm{ricarica}}=pE
+=(0{,}80\,\mathrm{euro/kWh})(50\,\mathrm{kWh})
+=40\,\mathrm{euro}.
+\end{equation}
+
+Su un viaggio arbitrariamente lungo, il costo per unità
+di distanza è
+\begin{equation}
+c(v_0)=\frac{pE}{R(v_0)}
+=\frac{pE}{R_{\mathrm{ref}}}
+\left(\frac{v_0}{v_{\mathrm{ref}}}\right)^2.
+\end{equation}
+Pertanto
+\begin{equation}
+\boxed{
+c(v_0)=0{,}10\,\mathrm{euro/km}
+\left(\frac{v_0}{80\,\mathrm{km/h}}\right)^2
+}.
+\end{equation}
+
+A \(100\,\mathrm{km/h}\):
+\begin{equation}
+\boxed{
+c_{100}=\frac{40\,\mathrm{euro}}{256\,\mathrm{km}}
+=0{,}15625\,\mathrm{euro/km}
+}.
+\end{equation}
+
+Alla velocità ottimale
+\(v_{\mathrm{crociera}}\simeq136{,}8\,\mathrm{km/h}\),
+l'autonomia è circa \(136{,}8\,\mathrm{km}\), quindi
+\begin{equation}
+\boxed{
+c_{\mathrm{ott}}
+\simeq\frac{40\,\mathrm{euro}}{136{,}8\,\mathrm{km}}
+\simeq0{,}2924\,\mathrm{euro/km}
+}.
+\end{equation}
+
+Il costo aggiuntivo per chilometro è
+\begin{equation}
+\boxed{
+\Delta c=c_{\mathrm{ott}}-c_{100}
+\simeq0{,}1362\,\mathrm{euro/km}
+},
+\end{equation}
+ossia circa \(13{,}6\) centesimi per chilometro,
+con un aumento di circa l'\(87{,}1\%\).
+
+Su una distanza \(L\), la spesa aggiuntiva è
+\begin{equation}
+\boxed{
+\Delta C(L)=\Delta c\,L
+\simeq
+(0{,}1362\,\mathrm{euro/km})\,L
+}.
+\end{equation}
+Per esempio, su \(1000\,\mathrm{km}\) il costo dell'energia
+è circa \(156{,}25\,\mathrm{euro}\) a \(100\,\mathrm{km/h}\)
+e \(292{,}40\,\mathrm{euro}\) alla velocità ottimale,
+con una differenza di circa \(136{,}15\,\mathrm{euro}\).
+
+La velocità di crociera trovata minimizza dunque
+il tempo di viaggio; il costo energetico per chilometro,
+invece, cresce con il quadrato della velocità.

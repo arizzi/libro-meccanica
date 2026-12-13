@@ -1,0 +1,18 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,line width=.8pt,font=\small]
+
+\draw[->] (0,0)--(2.8,0) node[right]{$t$};
+\draw[->] (0,0)--(0,1.7) node[above]{$v_x$};
+\draw[very thick,blue!65!black] (0,1)--(2.6,1) node[right]{$v_x=v_0$};
+\node[align=center] at (1.4,-.65) {Riferimento inerziale\\$\sum\vec F_i=0$};
+\begin{scope}[xshift=6cm]
+\draw[->] (0,0)--(2.8,0) node[right]{$t$};
+\draw[->] (0,0)--(0,1.7) node[above]{$v'_x$};
+\draw[very thick,blue!65!black] (0,1)--(2.5,.2);
+\node[align=center] at (1.4,-.65) {Riferimento in traslazione accelerata\\$v'_x=v_0-A t$};
+\end{scope}
+
+\end{tikzpicture}%
+\end{document}

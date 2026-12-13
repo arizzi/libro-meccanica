@@ -1,0 +1,32 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \offset in {0,4.35} {
+  \begin{scope}[xshift=\offset cm]
+    \draw[booknavy,fill=bookteal!8] (-.85,-.06) rectangle (.85,.49);
+    \draw[booknavy,thick] (-1.09,.49)--(1.09,.49);
+    \draw[booknavy] (-.23,.16) arc[start angle=180,end angle=0,radius=.23];
+    \draw[bookteal,thick] (0,.16)--(.12,.29);
+  \end{scope}
+}
+\draw[booknavy!45,densely dashed] (0,3.04)--(5.43,3.04);
+\draw[booknavy,thick] (-.4,3.04)--(.4,3.04);
+\draw[bookteal,very thick] (0,3.04)--(0,.52);
+\draw[<->,booknavy] (-.52,.53)--(-.52,3.0) node[midway,left] {$L$};
+\node[bookteal,right=3pt] at (0,1.67) {$m$};
+\node[booknavy] at (0,-.36) {$t=0$};
+
+\draw[bookteal,very thick] (4.35,2.36)--(4.35,.67);
+\draw[bookteal,very thick] (4.35,.67)
+  .. controls (4.56,.74) and (4.75,.57) .. (4.43,.57)
+  .. controls (4.15,.57) and (4.01,.71) .. (4.22,.71)
+  .. controls (4.49,.72) and (4.37,.52) .. (4.0,.53);
+\draw[booknavy!45,densely dashed] (4.35,2.36)--(5.43,2.36);
+\draw[<->,booknavy] (5.37,2.39)--(5.37,3.01) node[midway,right] {$x$};
+\draw[->,very thick,bookterra] (3.84,1.83)--(3.84,.85)
+  node[midway,left] {$u=gt$};
+\draw[booknavy] (4.58,.65)--(5,.98) node[right] {$m_1$};
+\node[booknavy] at (4.35,-.36) {Durante la caduta};
+\end{tikzpicture}%
+\end{document}

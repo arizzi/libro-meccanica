@@ -1,0 +1,10 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=1.05]
+\coordinate(O) at (0,0);\coordinate(A) at (3,.6);\coordinate(B) at (1.2,2);
+\draw[thick,->] (O)--(A) node[midway,below] {$\vec a$};\draw[thick,->] (O)--(B) node[midway,left] {$\vec b$};
+\draw[very thick,blue!65!black,->] (B)--(A) node[midway,above right] {$\vec a-\vec b$};
+\node[below left] at (O) {$O$};\fill (A) circle(1.5pt);\fill (B) circle(1.5pt);
+\end{tikzpicture}%
+\end{document}

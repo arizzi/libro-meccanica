@@ -1,0 +1,15 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.9]
+\draw[line width=2pt,booknavy] (0,3.2)--(5.54256,0);
+\draw[dashed,booknavy!45] (3.4,0)--(5.54256,0);
+\draw[booknavy] (4.64256,0) arc (180:150:.9);\node at (4.47,.22) {$\alpha$};
+\begin{scope}[shift={(2.1,1.98756)},rotate=-30]
+\draw[draw=booknavy,fill=booklight,thick] (-.4,0) rectangle (.4,.58);\node at (0,.29) {$M$};
+\end{scope}
+\draw[thick] (2.1,1.98756)--(2.1,.6);\draw[fill=bookgold,booknavy,thick] (2.1,.45) circle (.16);\node[left] at (1.8,.45) {$m$};
+\draw[->,very thick,bookteal] (3,2.3)--(4,1.72265) node[right] {$\vec v$};
+\node[left] at (1.85,1.18) {filo verticale};
+\end{tikzpicture}%
+\end{document}

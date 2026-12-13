@@ -1,0 +1,28 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm]
+\draw[booknavy!45] (-.3,0)--(9.4,0);
+\draw[very thick,booknavy] (0,4.2) .. controls (.75,3.8) and (1.3,.15) .. (3.7,0)--(6.5,0);
+\draw[very thick,booknavy] (6.5,1.6) circle (1.6);
+\fill[bookteal] (0,4.2) circle (.09) node[above right,booknavy] {$v_0=0$};
+\fill[bookteal] (6.5,3.2) circle (.10);
+\draw[densely dashed,booknavy!40] (0,4.2)--(-.6,4.2);
+\draw[<->,booknavy] (-.45,0)--(-.45,4.2) node[midway,left] {$h$};
+\draw[<->,booknavy] (8.65,0)--(8.65,3.2) node[midway,right] {$2R$};
+\draw[densely dashed,booknavy!40] (6.5,3.2)--(8.8,3.2);
+\fill[booknavy] (6.5,1.6) circle (1.3pt);
+\draw[->,booknavy] (6.5,1.6)--({6.5+1.6*cos(25)},{1.6+1.6*sin(25)}) node[midway,below] {$R$};
+\draw[->,very thick,bookterra] (6.38,3.18)--(6.38,2.22) node[below left] {$m\vec g$};
+\draw[->,very thick,bookteal] (6.64,3.18)--(6.64,2.5) node[right] {$\vec N$};
+\draw[->,booknavy] (6.2,3.5)--(5.35,3.5) node[midway,above] {$\vec v$};
+\node[booknavy,align=center] at (3.4,3.4) {sommità:\\$N+mg=mv^2/R$};
+\node[booknavy,below] at (6.5,-.1) {quota zero};
+\draw[->,dashed,thick,bookgold!85!black] (6.05,3.08)--(6.05,1.95) node[midway,left] {$\hat\rho$};
+\coordinate (P) at ({6.5+1.6*cos(-40)},{1.6+1.6*sin(-40)});
+\fill[booknavy] (P) circle (.075);
+\draw[->,very thick,bookteal] (P)--++({-.75*cos(-40)},{-.75*sin(-40)}) node[above left] {$\vec N$};
+\draw[->,very thick,bookterra] (P)--++(0,-.82) node[right] {$m\vec g$};
+\node[booknavy,align=center] at (3.25,2.15) {$N\ge0$ lungo il giro\\al limite: $N_{\rm cima}=0$};
+\end{tikzpicture}%
+\end{document}

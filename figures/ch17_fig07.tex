@@ -1,0 +1,42 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,x=1cm,y=1cm]
+\coordinate (O) at (0,0);
+\coordinate (A) at (-2.4,-1.8);
+\coordinate (B) at (2.4,-1.8);
+\coordinate (C) at (0,-3);
+\draw[booknavy,thick] (-.6,0)--(.6,0);
+\fill[booknavy] (O) circle (2pt) node[above] {$O$};
+\draw[booknavy,thick] (O)--(A) node[midway,above left] {$\ell$};
+\draw[booknavy,thick] (O)--(B);
+\draw[densely dashed,booknavy!40] (O)--(C);
+\draw[densely dashed,booknavy!40] (A)--(3.15,-1.8) (C)--(3.15,-3);
+\draw[<->,booknavy] (3.05,-3)--(3.05,-1.8) node[midway,right] {$h_0$};
+\draw[very thick,booknavy] (A) arc[start angle=216.8699,end angle=323.1301,radius=3];
+\draw[booknavy] (0,-.85) arc[start angle=270,end angle=216.8699,radius=.85];
+\node[booknavy] at (-.58,-.94) {$\theta_0$};
+\foreach \P/\pos in {A/left,B/right,C/below}{\fill[booknavy] (\P) circle (.08) node[\pos,booknavy] {$\P$};}
+\draw[->,very thick,bookterra] (A)--++(.6,-.8) node[below left] {$\vec a_A$};
+\draw[->,very thick,bookterra] (B)--++(-.6,-.8) node[below right] {$\vec a_B$};
+\draw[->,very thick,bookterra] (C)--++(0,1) node[right] {$\vec a_C$};
+\node[booknavy,above left] at (-2.5,-1.45) {$v_A=0$};
+\node[booknavy,above right] at (2.5,-1.45) {$v_B=0$};
+\node[booknavy] at (0,-3.85) {$h_0=\ell(1-\cos\theta_0)$};
+% Diagrammi di corpo libero, distinti dalle accelerazioni.
+\node[bookteal] at (6.0,.1) {forze e direzioni locali};
+\coordinate (Q) at (4.8,-1.65);
+\coordinate (S) at (7.65,-1.65);
+\node[booknavy] at (4.8,-.35) {estremo $A$};
+\node[booknavy] at (7.65,-.35) {fondo $C$};
+\fill[booknavy] (Q) circle (2pt);
+\fill[booknavy] (S) circle (2pt);
+\draw[->,very thick,bookteal] (Q)--++(.576,.432) node[above right] {$\vec T_A$};
+\draw[->,very thick,bookteal] (Q)--++(0,-1.2) node[below] {$m\vec g$};
+\draw[->,dashed,bookgold!85!black] (4.25,-1.3)--++(-.55,-.4125) node[below left] {$\hat\rho$};
+\draw[->,dashed,bookgold!85!black] (5.65,-2.15)--++(.45,-.6) node[right] {$\hat t$};
+\draw[->,very thick,bookteal] (S)--++(0,1.0) node[midway,right] {$\vec T_C$};
+\draw[->,very thick,bookteal] (S)--++(0,-.56) node[right] {$m\vec g$};
+\node[booknavy,align=center] at (6.2,-3.65) {$a_A=g\sin\theta_0$\\$a_C=v_C^2/\ell$};
+\end{tikzpicture}%
+\end{document}

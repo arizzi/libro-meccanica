@@ -1,0 +1,17 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.95]
+\foreach \shift/\title/\sign/\place in {0/Salita/-1/below,5.8/Discesa/1/above}{
+\begin{scope}[xshift=\shift cm]
+\draw[thick,booknavy] (-1.5,-.401924)--(2,.535898);
+\fill[booknavy] (0,0) circle (.065);
+\draw[->,very thick,bookteal] (0,0)--(-.41411,1.54548) node[above] {$\vec N$};
+\draw[->,very thick] (0,0)--(0,-1.6) node[right] {$m\vec g$};
+\draw[->,very thick,bookterra] (0,0)--({\sign*1.25},{\sign*.334936}) node[\place] {$\vec F_A$};
+\node[above,font=\bfseries] at (.1,2.2) {\title};
+\end{scope}}
+\draw[->,booknavy!65] (1.15,.8)--(2.2,1.081346) node[right] {$\vec v,\ u$};
+\draw[->,booknavy!65] (4.7,.305255)--(3.65,.023909) node[left] {$\vec v,\ v$};
+\end{tikzpicture}%
+\end{document}

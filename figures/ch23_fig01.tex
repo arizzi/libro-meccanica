@@ -1,0 +1,38 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round]
+\coordinate (O) at (0,0);
+\filldraw[fill=booklight!60,draw=booknavy] (O) circle (1.04);
+\draw[booknavy!55,densely dashed] (O)--(0,1.04) (O)--(-1.04,0);
+\draw[->,booknavy!70] (90:.63) arc (90:175:.63);
+\node[booknavy,above right,inner sep=2pt] at (125:.50) {$\Theta$};
+\draw[very thick,bookteal] (2.18,1.04) node[right,booknavy] {$T_0$}
+ -- (0,1.04) arc (90:180:1.04) -- (-1.04,-1.34);
+\filldraw[fill=booklight,draw=booknavy] (-1.42,-1.88) rectangle (-.66,-1.34);
+\node[booknavy] at (-1.04,-1.61) {$M$};
+\draw[->,bookterra,thick] (-1.65,-.61)--(-1.65,-1.25)
+ node[left] {$v$};
+\node[booknavy,left,inner sep=3pt] at (-1.04,-.22) {$T_1$};
+\node[booknavy] at (.03,-.31) {Fissa};
+\begin{scope}[shift={(6.9,-.60)}]
+ \coordinate (P) at (0,1.65);
+ \coordinate (A) at (113:1.65);
+ \coordinate (B) at (67:1.65);
+ \draw[booknavy!45] (145:1.65) arc (145:35:1.65);
+ \draw[very thick,bookteal] (A) arc (113:67:1.65);
+ \draw[booknavy!65,densely dashed] (A)--(0,0)--(B) (0,0)--(P);
+ \draw[booknavy] (67:.83) arc (67:113:.83);
+ \node[booknavy,below left,inner sep=1pt] at (101.5:.83) {$\delta$};
+ \node[booknavy,below right,inner sep=1pt] at (78.5:.83) {$\delta$};
+ \draw[->,booknavy,thick] (A)--++(203:1.35)
+  node[left,inner sep=2pt] {$T+\Delta T$};
+ \draw[->,booknavy,thick] (B)--++(-23:1.20)
+  node[right,inner sep=2pt] {$T$};
+ \draw[->,thick,bookteal] (P)--++(0,1.01) node[above] {$\vec N$};
+ \draw[->,thick,bookterra] (P)--++(1.05,0) node[right] {$\vec F_A$};
+ \draw[->,booknavy!70] (1.32,-.54)--++(-.67,0) node[left] {$x$};
+ \draw[->,booknavy!70] (1.32,-.54)--++(0,.61) node[above] {$y$};
+\end{scope}
+\end{tikzpicture}%
+\end{document}

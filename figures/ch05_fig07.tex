@@ -1,0 +1,13 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.86]
+\coordinate(O) at (0,0);\coordinate(A) at (2,2.7);\coordinate(B) at (5,2);
+\draw[->] (O)--(6.8,0) node[right] {$x$};\draw[->] (O)--(0,4) node[above] {$z$};\draw[->] (O)--(-1.2,-.8) node[left] {$y$};
+\draw[thick] (1,1.9)..controls (1.4,2.6) and (1.7,2.75)..(A)..controls (3,2.55) and (4,2.2)..(B)..controls (6,1.8) and (6.5,2.2)..(7,2.5);
+\draw[->,very thick,blue!70!black] (O)--(A) node[midway,left] {$\vec r(t_0)$};
+\draw[->,very thick,blue!70!black] (O)--(B) node[midway,below] {$\vec r(t)$};
+\draw[->,very thick,orange!85!black] (A)--(B) node[midway,above] {$\Delta\vec r$};
+\fill (A) circle (2pt);\fill (B) circle (2pt);\node[below left] at (O) {$O$};
+\end{tikzpicture}%
+\end{document}

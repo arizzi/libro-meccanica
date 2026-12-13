@@ -1,0 +1,26 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round]
+\coordinate (O) at (0,0);
+\coordinate (B) at (2.15,-3);
+\coordinate (G) at ($(O)!.5!(B)$);
+\coordinate (C) at ($(O)!2/3!(B)$);
+\def\frecciaPeso{1.23}
+% Per l'inclinazione disegnata, F_c/(mg)=(3/4)tan(beta).
+\pgfmathsetmacro{\frecciaCentrifuga}{.75*(2.15/3)*\frecciaPeso}
+\draw[booknavy!55,densely dashed] (0,.25)--(0,-3.16);
+\draw[very thick,booknavy] (O)--(B);
+\draw[->,bookteal,thick] (O)--++(-\frecciaCentrifuga,\frecciaPeso)
+ node[above] {$\vec R$};
+\fill[booknavy] (O) circle (1.6pt) node[right] {$O$};
+\fill[booknavy] (G) circle (1.6pt) node[left=3pt] {CM};
+\fill[bookterra] (C) circle (1.9pt);
+\node[bookterra,anchor=south west,inner sep=2pt] at ($(C)+(.12,.13)$)
+ {$x_c=2L/3$};
+\draw[->,bookteal,very thick] (G)--++(0,-\frecciaPeso)
+ node[below=1pt] {$m\vec g$};
+\draw[->,bookterra,very thick] (C)--++(\frecciaCentrifuga,0)
+ node[right] {$\vec F_c$};
+\end{tikzpicture}%
+\end{document}

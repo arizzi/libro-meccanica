@@ -1,0 +1,11 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,xscale=1.05,yscale=.9]
+\draw[->] (-.3,0)--(6,0) node[right] {$x$};\draw[->] (0,-.2)--(0,3.4) node[above] {$f(x)$};
+\foreach \a in {.8,1.4,2,2.6,3.2,3.8,4.4}{\pgfmathsetmacro{\h}{1.2+.06*\a*\a}\draw[fill=blue!12,draw=blue!35] (\a,0) rectangle({\a+.6},\h);}
+\draw[thick,blue!65!black,domain=.5:5.4,samples=60] plot(\x,{1.2+.06*\x*\x});
+\node[below] at (.8,0) {$x_A$};\node[below] at (5,0) {$x_B$};
+\draw[<->] (2,-.6)--(2.6,-.6) node[midway,below] {$\Delta x_i$};
+\end{tikzpicture}%
+\end{document}

@@ -1,0 +1,65 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,x=.89cm,y=.89cm,line join=round,
+  guida/.style={booknavy!60,densely dashed,thin},
+  verso/.style={very thick,postaction={decorate},
+    decoration={markings,mark=at position #1 with {\arrow{Latex[length=2.9mm,width=2mm]}}}}]
+% Schema qualitativo. Ogni parabola ha un proprio punto di controllo.
+% Le frecce seguono i tracciati, che hanno estremi in ordine opposto.
+\coordinate (A) at (0,2.40);
+\coordinate (B) at (7,0);
+\coordinate (CF) at (3.5,3.975);
+\coordinate (CN) at (3.5,6.80);
+\pgfmathanglebetweenpoints{\pgfpointanchor{A}{center}}{\pgfpointanchor{CF}{center}}
+\let\angA\pgfmathresult
+\pgfmathanglebetweenpoints{\pgfpointanchor{B}{center}}{\pgfpointanchor{CN}{center}}
+\let\angB\pgfmathresult
+% Il bordo del mare segue la linea di galleggiamento del veliero.
+\begin{scope}[shift={(B)},book galleon size]
+  \pic[rotate=\angB] (nave) at (0,0) {book cannon};
+  \coordinate (acqua) at ($(nave-base)+(0,-.59)$);
+\end{scope}
+\coordinate (piede) at (A |- acqua);
+\begin{scope}[shift={(piede)}]
+  \fill[booklight] (0,0) rectangle (10.60,-.50);
+  \draw[bookteal!70] (0,0)--(10.60,0);
+  \draw[bookteal!40,thin,line cap=round]
+    (.26,-.17)--(1.34,-.17) (.85,-.32)--(1.92,-.32)
+    (2.31,-.23)--(2.82,-.23) (4.22,-.19)--(5.43,-.19)
+    (5.17,-.34)--(6.26,-.34) (6.67,-.23)--(7.51,-.23)
+    (7.94,-.32)--(8.94,-.32) (9.42,-.24)--(10.26,-.24);
+  \node[booknavy] at (3.5,-.25) {mare};
+\end{scope}
+\begin{scope}[book galleon size]
+  \pic[xscale=-1] at (nave-base) {book galleon};
+\end{scope}
+% La rupe si estende fino all'acqua. La quota di arrivo definisce y=0.
+\pic[rotate=\angA] (forte) at (A) {book cannon};
+\coordinate (rupe) at ($(forte-base)+(0,-.15)$);
+\fill[bookcream] (-3.17,0 |- piede) rectangle (A |- rupe);
+\fill[bookbrown!23!bookcream] (piede)--(-.54,0 |- piede)--(-.36,-.45)--(-.52,.08)
+  --(-.32,.82)--(-.48,1.21)--(-.39,1.52)--(-.52,0 |- rupe)--(A |- rupe)--cycle;
+\draw[bookbrown!50!bookcream,thin] (-2.70,1.51)--(-2.51,.85)--(-2.58,.44)
+  (-1.35,.17)--(-1.25,.78) (-1.48,1.76)--(-1.54,1.29)
+  (-2.29,-.23)--(-2.14,-.46)--(-2.22,-.71) (-.86,-.29)--(-.99,-.75);
+\draw[bookbrown,thick] (-3.17,0 |- rupe)--(A |- rupe);
+\draw[bookbrown] (piede)--(0,0);
+\draw[guida] (-3.48,0)--(0,0) (-3.48,0 |- A)--(-.89,0 |- A);
+\pic at (-2.10,0 |- rupe) {book citadel};
+\draw[<->,booknavy] (-3.42,0)--(-3.42,0 |- A) node[midway,left] {$h$};
+\draw[->,booknavy] (0,0)--(0,3.891) node[above] {$y$};
+\draw[->,booknavy] (0,0)--(5.75,0) node[above] {$x$};
+\draw[guida] (5.75,0)--(B)--(B |- 0,-.42);
+\draw[<->,booknavy] (0,-.36)--(B |- 0,-.36) node[midway,fill=white,inner sep=2pt] {$x_F$};
+\draw[guida] (A)--++(3.15,0);
+\draw[booknavy,thin] ($(A)+(1.01,0)$) arc[start angle=0,end angle=\angA,radius=1.01];
+\node[booknavy] at ($(A)+(1.46,.19)$) {$\alpha$};
+\draw[bookfort,verso=.62]
+  (A) .. controls ($(A)!2/3!(CF)$) and ($(B)!2/3!(CF)$) .. (B);
+\draw[bookship,overlay,dash pattern=on 4.2pt off 2.4pt,verso=.54]
+  (B) .. controls ($(B)!2/3!(CN)$) and ($(A)!2/3!(CN)$) .. (A);
+\draw[->,bookfort!65!black,very thick]
+  (A)--($(A)!.68!(CF)$) node[right=1pt] {$\vec V_0$};
+\end{tikzpicture}%
+\end{document}

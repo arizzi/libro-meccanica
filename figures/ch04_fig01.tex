@@ -1,0 +1,10 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.95]
+\draw[->] (-.5,0)--(5.2,0) node[right] {direzione $\hat n$};\draw[very thick,blue!65!black,->] (0,0)--(3.6,2.5) node[midway,above left] {$\vec a$};
+\draw[dashed] (3.6,2.5)--(3.6,0);\draw[thick,->] (0,0)--(3.6,0) node[midway,below] {$a_n\hat n$};
+\draw (.8,0) arc(0:34.8:.8) node[midway,right] {$\theta$};\draw[thick,->] (0,-.8)--(1,-.8) node[right] {$\hat n$};
+\node at (7,1.4) {$a_n=|\vec a|\cos\theta$};
+\end{tikzpicture}%
+\end{document}

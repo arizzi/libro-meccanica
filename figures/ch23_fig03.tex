@@ -1,0 +1,42 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round]
+\coordinate (O) at (0,0);
+\coordinate (B) at (1.45,-2.73);
+\draw[booknavy!65,densely dashed] (-1.45,-2.73)--(O) (0,.32)--(0,-3.15);
+\draw[booknavy!50,densely dashed] (1.45,-2.73)
+ arc[start angle=0,end angle=180,x radius=1.45,y radius=.34];
+\draw[booknavy!65] (-1.45,-2.73)
+ arc[start angle=180,end angle=360,x radius=1.45,y radius=.34];
+\draw[booknavy,very thick] (O)--(B) node[midway,above right] {$L$};
+\draw[->,bookteal,thick] (.55,-2.98)
+ arc[start angle=306,end angle=365,x radius=.93,y radius=.31];
+\node[bookteal,above,inner sep=1pt] at (.60,-2.72) {$\omega$};
+\draw[booknavy] (270:.64) arc (270:298:.64)
+ node[midway,below=2pt,inner sep=1pt] {$\beta$};
+\fill[booknavy] (O) circle (1.6pt) node[above right] {$O$};
+\node[booknavy,below] at (0,-3.45) {Moto del pendolo};
+\begin{scope}[shift={(5.5,0)}]
+ \coordinate (O) at (0,0);
+ \coordinate (B) at (1.65,-3.12);
+ \coordinate (A) at ($(O)!.59!(B)$);
+ \coordinate (P) at (0,-1.841);
+ \draw[->,booknavy!65] (0,-3.22)--(0,.52) node[above] {$y$};
+ \draw[->,booknavy!65] (O)--(2.30,0) node[right] {$r$};
+ \draw[booknavy,very thick] (O)--(B);
+ \draw[booknavy] (270:.65) arc (270:298:.65)
+  node[midway,below=2pt,inner sep=1pt] {$\beta$};
+ \draw[booknavy!55,densely dashed] (P)--(A);
+ \draw[<->,booknavy] (-.40,0)--(-.40,-1.841) node[midway,left] {$b$};
+ \node[booknavy,right=1pt] at (.41,-.89) {$x$};
+ \node[booknavy,below] at ($(P)!.50!(A)$) {$r$};
+ \fill[booknavy] (O) circle (1.6pt) node[above left] {$O$};
+ \draw[bookteal,line width=2.9pt] ($(O)!.55!(B)$)--($(O)!.63!(B)$);
+ \node[bookteal,above right,inner sep=1pt] at (A) {$dm$};
+ \draw[->,bookterra,very thick] (A)--++(1.23,0)
+  node[right,inner sep=2pt] {$d\vec F_c$};
+ \node[booknavy,below] at (.55,-3.45) {Elemento nel piano rotante};
+\end{scope}
+\end{tikzpicture}%
+\end{document}

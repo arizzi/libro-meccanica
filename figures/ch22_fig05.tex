@@ -1,0 +1,47 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+  \coordinate (H) at (0,2.38);
+  \coordinate (B) at (1.374,0);
+  \coordinate (A) at (-1.374,0);
+  \draw[booknavy,thick] (-1.79,0)--(1.79,0);
+  \draw[booknavy!42,densely dashed] (H)--(0,0);
+  \draw[bookteal,line width=2.1pt] (A)--(H)--(B);
+  \fill[booknavy] (H) circle (2.1pt);
+  \draw[bookterra,thick,densely dashed] (-.98,.68)--(.98,.68)
+    node[midway,below=2pt] {corda};
+  \draw[booknavy] (-.35,1.774) arc[start angle=-120,end angle=-60,radius=.7];
+  \node[booknavy] at (0,1.43) {$60^\circ$};
+  \draw[<->,booknavy] (-1.374,-.27)--(1.374,-.27)
+    node[midway,fill=white,inner sep=2pt] {$L$};
+  \node[booknavy] at (0,-.67) {Configurazione iniziale};
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+  \coordinate (O) at (0,0);
+  \coordinate (H) at (0,{2.75*cos(35)});
+  \coordinate (B) at ({2.75*sin(35)},0);
+  \coordinate (C) at ($(H)!.5!(B)$);
+  \draw[->,booknavy] (-.13,0)--(2.98,0) node[right] {$x$};
+  \draw[->,booknavy] (0,-.10)--(0,2.97) node[above] {$y$};
+  \draw[booknavy!55,densely dashed] (O)--(C);
+  \draw[booknavy!55,densely dashed] (C)--(C |- O) (C)--(C -| O);
+  \draw[bookteal,line width=2.1pt] (H)--(B);
+  \fill[booknavy] (H) circle (2.1pt);
+  \fill[booknavy] (C) circle (2.1pt) node[above right=4pt] {CM};
+  \node[booknavy,below] at (C |- O) {$x_{\mathrm{CM}}$};
+  \node[booknavy,left] at (C -| O) {$y_{\mathrm{CM}}$};
+  \draw[booknavy] (0,{2.75*cos(35)-.79})
+    arc[start angle=-90,end angle=-55,radius=.79];
+  \node[booknavy] at (.20,1.26) {$\theta$};
+  \draw[->,very thick,bookterra] (H)--++(1.17,0)
+    node[right] {$R$};
+  \draw[->,very thick,bookteal] (B)--++(0,.82)
+    node[right] {$N$};
+  \draw[->,very thick,booknavy] (C)--++(0,-.61)
+    node[left] {$mg$};
+  \node[booknavy] at (1.27,-.67) {Asta destra durante la discesa};
+\end{scope}
+\end{tikzpicture}%
+\end{document}

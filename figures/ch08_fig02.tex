@@ -1,0 +1,12 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.65]
+\coordinate(O) at (0,0);\coordinate(A) at (3,0);\coordinate(B) at (0,4);
+\draw[->,very thick,blue!70!black] (O)--(A) node[midway,below] {$\vec v_G$};
+\draw[->,very thick,orange!85!black] (A)--(B) node[midway,right] {$\vec v'_P$};
+\draw[->,very thick] (O)--(B) node[midway,left] {$\vec v_P$};
+\draw[dashed] (A)--(5,0);\draw[->] (4,0) arc(0:126.87:1);\node[above right] at (3.4,1) {$\theta_{\mathrm{lim}}$};
+\node[below left] at (O) {$O$};
+\end{tikzpicture}%
+\end{document}

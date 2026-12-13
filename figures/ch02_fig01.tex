@@ -1,0 +1,17 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.72]
+\foreach \shift/\c/\lab in {0/-1/{\Delta>0},4/0/{\Delta=0},8/1/{\Delta<0}} {
+\begin{scope}[xshift=\shift cm]
+\draw[->] (-1.6,0)--(1.7,0) node[right] {$x$};\draw[->] (0,-1.4)--(0,3.2) node[above] {$y$};
+\draw[thick,blue!65!black,domain=-1.35:1.35,samples=40] plot(\x,{\x*\x+\c});
+\node at (0,-2) {$\lab$};
+\end{scope}}
+\begin{scope}[xshift=12cm]
+\draw[->] (-1.6,0)--(1.7,0) node[right] {$x$};\draw[->] (0,-1.4)--(0,3.2) node[above] {$y$};
+\draw[thick,blue!65!black,domain=-1.35:1.35,samples=40] plot(\x,{1-\x*\x});
+\node at (0,-2) {$a<0$};
+\end{scope}
+\end{tikzpicture}%
+\end{document}

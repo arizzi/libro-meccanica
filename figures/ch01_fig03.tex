@@ -1,0 +1,14 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.9]
+\draw[->] (-.5,0)--(4.5,0) node[right] {$x$};\draw[->] (0,-.5)--(0,3.4) node[above] {$y$};
+\draw[thick,blue!65!black,->] (0,0)--(3.2,2.3) node[midway,above left] {$R$};
+\fill (3.2,2.3) circle(2pt) node[above] {$P$};\draw[dashed] (3.2,0) node[below] {$R\cos\theta$}--(3.2,2.3)--(0,2.3) node[left] {$R\sin\theta$};
+\draw[->] (1,0) arc(0:35.7:1) node[midway,right] {$\theta$};
+\begin{scope}[xshift=7cm,xscale=.7,yscale=.8]
+\draw[->] (-2.8,0)--(2.8,0) node[right] {$u$};\draw[->] (0,-2)--(0,2) node[above] {$\arctan u$};
+\draw[dashed] (-2.6,1.57)--(2.6,1.57) node[right] {$\pi/2$};\draw[dashed] (-2.6,-1.57)--(2.6,-1.57) node[right] {$-\pi/2$};
+\draw[thick,blue!65!black,domain=-2.6:2.6,samples=80] plot(\x,{atan(\x)*pi/180});
+\end{scope}\end{tikzpicture}%
+\end{document}

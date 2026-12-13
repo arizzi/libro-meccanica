@@ -1,0 +1,13 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.92]
+\coordinate(O) at (0,0);\coordinate(A) at (2.4,0);\coordinate(B) at (0,2.4);
+\draw[dashed] (A)--(O)--(B);\draw[->,very thick,blue!70!black] (A) arc(0:90:2.4);
+\fill(A) circle (2pt) node[left] {ingresso};\fill(B) circle (2pt) node[above] {uscita};
+\draw[->,very thick,blue!70!black] (B)--++(-1.8,0) node[left] {$\vec v_f$};
+\draw[->,very thick,orange!85!black] (B)--++(0,-1.7) node[left] {$\vec a_c$};
+\draw[->,very thick] (B)--++(-1,0) node[above] {$\vec a_T$};
+\draw[->] (.7,0) arc(0:90:.7);\node at (1.15,1.1) {$\Delta\theta$};\node[right] at (0,1.1) {$R$};\node[below right] at(O) {$O$};
+\end{tikzpicture}%
+\end{document}

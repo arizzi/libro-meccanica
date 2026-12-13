@@ -1,0 +1,10 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.8]
+\draw[->,thick] (0,0).. controls (1,2) and (2.5,2)..(4,1).. controls (5.5,0) and (6.8,.5)..(8,1.5) node[right] {$\gamma$};
+\draw[line width=2pt,blue!70!black] (0,0)..controls (1,2) and (2.5,2)..(4,1);
+\fill (0,0) circle (2pt) node[below left] {$O$};\fill (4,1) circle (2pt) node[below] {$P(t)$};
+\node[above,blue!70!black] at (2.5,1.9) {$s(t)$};\node at (6.7,1.8) {verso positivo};
+\end{tikzpicture}%
+\end{document}

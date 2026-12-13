@@ -1,0 +1,14 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,line width=.8pt,font=\small]
+
+\draw[dashed,rounded corners=18pt] (-.8,-1.2) rectangle (4.8,1.5);\node[above] at (2,1.5) {sistema};
+\fill (0,0) circle (.09) node[below]{$i$};\fill (3,0) circle (.09) node[below]{$j$};
+\draw[->,thick,blue!65!black] (.1,0)--(1.3,0) node[midway,above]{$\vec F_{j\to i}$};
+\draw[->,thick,blue!65!black] (2.9,0)--(1.7,0) node[midway,below]{$\vec F_{i\to j}$};
+\fill (3.8,.7) circle (.08);\draw[->,thick] (3.8,.7)--(5.5,1.1) node[right]{$\vec F_{\mathrm{ext}}$};
+\node[align=left] at (7,-.3) {$\sum\vec F_{\mathrm{int}}=0$\\[5pt]$M\vec a_{\mathrm{CM}}$\\$=\sum\vec F_{\mathrm{ext}}$};
+
+\end{tikzpicture}%
+\end{document}

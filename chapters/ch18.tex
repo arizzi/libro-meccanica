@@ -1,0 +1,626 @@
+\chapter{Esercizi su lavoro, energia potenziale, cinetica e meccanica}\label{c18}
+\section{Energia e centro di massa}\label{reg:c18-system-energy}\label{reg:lecture18}
+\subsection{L'energia cinetica e il teorema di K\"onig}
+Per $n$ punti materiali di masse costanti $m_i$, in un riferimento inerziale,
+poniamo $M=\sum_i m_i$ e indichiamo con $\vec v_{CM}$ la velocità del centro
+di massa. L'energia cinetica totale è
+\begin{equation}
+ K=\sum_i\frac12m_i v_i^2
+  =\frac12M v_{CM}^2+K',\qquad
+ K'=\sum_i\frac12m_i|\vec v_i-\vec v_{CM}|^2.
+ \label{c18:eq:konig}
+\end{equation}
+Il primo termine descrive la traslazione del centro di massa; $K'$ descrive
+il moto dei punti rispetto al centro di massa. Per ottenere questa
+scomposizione si scrive $\vec v_i=\vec v_{CM}+\vec v_i'$ e si osserva che
+il termine misto è nullo, perché $\sum_i m_i\vec v_i'=0$.
+
+\subsection{L'energia potenziale della forza peso}
+In un campo gravitazionale uniforme, misurando tutte le quote $h_i$ dallo
+stesso piano orizzontale di riferimento,
+\begin{equation}
+ U_{\mathrm p}=\sum_i m_i gh_i
+ =g\sum_i m_i h_i=\boxed{Mg h_{CM}}.
+ \label{c18:eq:weight-cm}
+\end{equation}
+La linearità rispetto alla quota permette di sostituire, \emph{nel calcolo
+dell'energia potenziale del peso}, il sistema con la massa totale nel suo
+centro di massa. Questo non rende il sistema equivalente a un solo punto
+per ogni altro aspetto del moto. La formula vale anche per una distribuzione
+continua di massa, sostituendo la somma con un integrale.
+
+Per due corpi si può scegliere la forma più comoda: sommare $m_1gh_1+m_2gh_2$
+oppure calcolare $h_{CM}$. Se uno resta a quota costante, il suo contributo
+alla variazione di potenziale è nullo e la somma diretta è spesso più rapida.
+
+\subsection{Lavoro reale e moto del centro di massa}\label{reg:c18-cm-work}
+Per il sistema completo, il teorema dell'energia cinetica contiene tutti i
+lavori, interni ed esterni:
+\begin{equation}
+ \Delta K=\mathcal L_{\mathrm{int}}+\mathcal L_{\mathrm{ext}}.
+\end{equation}
+Le forze interne si cancellano nella risultante, ma in generale non nel
+lavoro: due forze opposte possono agire su punti che compiono spostamenti
+diversi.
+
+Un risultato diverso si ricava dalla prima equazione cardinale
+$\vec F_{\mathrm{ext}}=M\vec a_{CM}$. Moltiplicandola scalarmente per
+$\vec v_{CM}$ e integrando nel tempo,
+\begin{equation}
+ \int\vec F_{\mathrm{ext}}\cdot\mathrm d\vec r_{CM}
+ =\Delta\!\left(\frac12Mv_{CM}^2\right).
+ \label{c18:eq:cm-work}
+\end{equation}
+Qui tutte le forze esterne sono moltiplicate per lo \emph{stesso} spostamento
+del centro di massa. Questo integrale, detto anche \emph{pseudolavoro}, va
+distinto dal lavoro reale delle forze esterne:
+\begin{equation}
+ \mathcal L_{\mathrm{ext}}
+ =\sum_i\int\vec F_i^{\mathrm{ext}}\cdot\mathrm d\vec r_i,
+\end{equation}
+in cui $\mathrm d\vec r_i$ è lo spostamento dell'effettivo punto di
+applicazione. Le due quantità coincidono solo in condizioni particolari;
+non possono essere scambiate in un bilancio energetico.
+
+Nel caso di una sola forza esterna costante $\vec F$,
+\[
+ \vec F\cdot\Delta\vec r_{CM}
+ =\Delta\!\left(\frac12Mv_{CM}^2\right).
+\]
+Se il centro di massa parte da fermo, il secondo membro è semplicemente
+$Mv_{CM}^2/2$. Si tratta sempre del primo termine di K\"onig, non dell'intera
+energia cinetica.
+
+\section{Una molla, due estremi mobili}\label{reg:c18-spring-interaction}
+L'energia elastica è una proprietà dell'interazione fra i due estremi.
+Non va raddoppiata quando entrambi si muovono.
+Consideriamo una molla ideale di costante $k$, lunghezza a riposo $\ell_0$ e
+massa trascurabile, che collega due punti lungo un asse, con $x_2>x_1$.
+La lunghezza è $\ell=x_2-x_1$, per cui
+$\mathrm d\ell=\mathrm dx_2-\mathrm dx_1$.
+Le componenti delle forze elastiche sui due corpi sono
+\[
+ F_{1x}=k(\ell-\ell_0),\qquad F_{2x}=-k(\ell-\ell_0).
+\]
+Queste espressioni valgono anche in compressione, quando il segno
+$\ell-\ell_0$ è negativo. Sommando i lavori infinitesimi,
+\begin{align*}
+ \mathrm d\mathcal L_1+\mathrm d\mathcal L_2
+ &=k(\ell-\ell_0)(\mathrm dx_1-\mathrm dx_2)\\
+ &=-k(\ell-\ell_0)\,\mathrm d\ell.
+\end{align*}
+Poiché $\ell_0$ è costante, $\mathrm d(\ell-\ell_0)=\mathrm d\ell$.
+Integrando fra due configurazioni iniziale e finale,
+\begin{equation}
+ \mathcal L_1+\mathcal L_2
+ =-\frac{k}{2}\bigl[(\ell_f-\ell_0)^2-(\ell_i-\ell_0)^2\bigr]
+ =-\Delta U_{\mathrm{el}},
+ \qquad U_{\mathrm{el}}=\frac12k(\ell-\ell_0)^2.
+\end{equation}
+L'energia potenziale si scrive una volta sola. Se un estremo è fisso, il
+suo lavoro è nullo e tutta la variazione è dovuta al lavoro sull'altro.
+Se entrambi si muovono, i due lavori individuali dipendono dal riferimento,
+ma la loro somma è determinata dalla variazione della distanza.
+
+\section{Due masse trascinate mediante una molla}\label{reg:c17-proposed}\label{reg:c18-two-masses}
+\paragraph{Il problema.}
+Due masse $m_1$ e $m_2$, collegate da una molla ideale di costante $k$ e
+lunghezza a riposo $\ell_0$, sono inizialmente ferme su un piano orizzontale
+liscio. La molla è a riposo. All'istante iniziale si applica alla massa di
+destra $m_2$ una forza costante $\vec F=F\hat x$, con $F>0$, diretta ad
+allontanarla dalla massa $m_1$. Determinare la distanza minima e massima tra
+le masse, sia per masse generiche sia per $m_1=m_2=m$.
+\bookfigure{\resizebox{.98\linewidth}{!}{%
+\input{figures/ch18_fig01}%
+}}{La forza agisce su $m_2$: il suo punto di applicazione e il centro di massa hanno spostamenti diversi. Le posizioni sono schematiche.}
+
+
+\subsection{Condizione cinematica per gli estremi della distanza}
+
+Indichiamo con $x_1(t)$ e $x_2(t)$ le posizioni delle due masse in funzione del tempo nel sistema di riferimento del laboratorio. La distanza istantanea tra le due masse \`e:
+\begin{equation}
+d(t) = x_2(t) - x_1(t).
+\end{equation}
+Negli istanti in cui la distanza $d(t)$ raggiunge un valore stazionario (minimo o massimo), deve annullarsi la sua derivata prima rispetto al tempo:
+\begin{equation}
+\frac{dd}{dt} = \frac{dx_2}{dt} - \frac{dx_1}{dt} = v_2 - v_1 = v_{\text{rel}} = 0,
+\end{equation}
+dove $v_{\text{rel}}$ \`e la velocit\`a relativa di $m_2$ rispetto a $m_1$. Quando $v_{\text{rel}} = 0$, le due masse hanno la medesima velocit\`a istantanea: $v_1 = v_2$. Poich\'e la velocit\`a del centro di massa $v_{CM} = \frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$ \`e la media pesata di $v_1$ e $v_2$, segue immediatamente che:
+\begin{equation}
+v_1 = v_2 = v_{CM} \implies v_1' = v_1 - v_{CM} = 0, \quad v_2' = v_2 - v_{CM} = 0.
+\end{equation}
+Di conseguenza, negli istanti di massima e minima distanza, l'energia cinetica relativa al centro di massa $K'$ si annulla ($K' = 0$) e l'energia cinetica totale del sistema si riduce al solo termine associato al centro di massa:
+\begin{equation}
+K = \frac{1}{2} M v_{CM}^2, \qquad \text{con } M = m_1 + m_2.
+\end{equation}
+
+
+
+\subsection{Bilancio energetico e relazione geometrica con il centro di massa}
+
+Applichiamo il bilancio dell'energia meccanica tra l'istante iniziale (sistema fermo, $K_i = 0$, molla a riposo $d = \ell_0$, $U_{\text{el},i} = 0$) e l'istante in cui la distanza assume un valore estremale $d$. L'unica forza esterna che compie lavoro \`e la forza $\vec{F}$ applicata alla massa $m_2$, il cui punto di applicazione compie uno spostamento $\Delta x_2$:
+\begin{equation}
+\frac{1}{2} M v_{CM}^2 + \frac{1}{2} k (d - \ell_0)^2 = F \Delta x_2.
+\end{equation}
+La forza costante $\vec F$ è conservativa: potremmo introdurre il potenziale $-Fx_2$. In questo bilancio scegliamo invece di rappresentarla mediante il suo lavoro, includendo nel potenziale soltanto la molla.
+
+D'altra parte, per il teorema del moto del centro di massa espresso da~\eqref{c18:eq:cm-work}, il termine cinetico del centro di massa uguaglia il lavoro calcolato applicando la forza risultante esterna al centro di massa (essendo $v_{CM,i} = 0$):
+\begin{equation}
+\frac{1}{2} M v_{CM}^2 = F \Delta x_{CM}.
+\end{equation}
+Sostituendo nell'equazione dell'energia meccanica si ottiene:
+\begin{equation}
+\frac{1}{2} k (d - \ell_0)^2 = F (\Delta x_2 - \Delta x_{CM}).
+\end{equation}
+Per esprimere $\Delta x_2 - \Delta x_{CM}$ in funzione di $d$, calcoliamo la posizione relativa $x_2' = x_2 - x_{CM}$ a partire dalla definizione di $x_{CM}$:
+\begin{align*}
+ x_2'&=x_2-x_{CM}
+ =x_2-\frac{m_1x_1+m_2x_2}{m_1+m_2}\\
+ &=\frac{m_1(x_2-x_1)}{m_1+m_2}
+ =\frac{m_1d}{m_1+m_2}.
+\end{align*}
+Pertanto $x_2 = x_{CM} + \frac{m_1 d}{m_1 + m_2}$, da cui prendendo la variazione tra l'istante iniziale ($d_i = \ell_0$) e quello finale ($d_f = d$) si ricava:
+\begin{equation}
+\Delta x_2 - \Delta x_{CM} = \frac{m_1 \Delta d}{m_1 + m_2} = \frac{m_1 (d - \ell_0)}{m_1 + m_2}.
+\end{equation}
+
+\subsection{Soluzione per le distanze estremali}
+
+Inserendo tale espressione nell'equazione di bilancio si perviene a un'equazione di secondo grado in $d$:
+\begin{equation}
+\frac{1}{2} k (d - \ell_0)^2 = \frac{F m_1}{m_1 + m_2} (d - \ell_0),
+\end{equation}
+che si fattorizza facilmente come:
+\begin{equation}
+(d - \ell_0) \left[ \frac{1}{2} k (d - \ell_0) - \frac{F m_1}{m_1 + m_2} \right] = 0.
+\end{equation}
+Le due soluzioni corrispondono rispettivamente alla distanza minima (quella iniziale di riposo) e alla distanza massima:
+\begin{equation}
+\boxed{d_{\min} = \ell_0, \qquad d_{\max} = \ell_0 + \frac{2 F m_1}{k (m_1 + m_2)}.}
+\end{equation}
+Nel caso particolare di masse uguali ($m_1 = m_2 = m$), la distanza massima si semplifica in:
+\begin{equation}
+\boxed{d_{\max} = \ell_0 + \frac{F}{k}.}
+\end{equation}
+
+\paragraph{Verifica alternativa mediante la cinematica del centro di massa.}
+Allo stesso risultato si giunge senza invocare il teorema $\Delta E_{CM} = F \Delta x_{CM}$, integrando direttamente il moto del centro di massa. Poich\'e la forza esterna $F$ \`e costante e il sistema parte da fermo, si ha:
+\begin{equation}
+a_{CM} = \frac{F}{M}, \qquad v_{CM}(t) = a_{CM} t, \qquad \Delta x_{CM}(t) = \frac{1}{2} a_{CM} t^2.
+\end{equation}
+Sostituendo nel bilancio energetico $\frac{1}{2} M v_{CM}^2 + \frac{1}{2} k(d - \ell_0)^2 = F \left(\Delta x_{CM} + \Delta d \frac{m_1}{m_1+m_2}\right)$ e usando $F = M a_{CM}$, si ottiene:
+\begin{equation}
+\frac12M a_{CM}^2t^2+\frac12k(d-\ell_0)^2
+ =\frac12M a_{CM}^2t^2+\frac{Fm_1}{M}(d-\ell_0).
+\end{equation}
+I termini $\frac{1}{2} M a_{CM}^2 t^2$ si elidono identicamente da entrambi i lati, restituendo esattamente la stessa equazione per $d$.
+
+
+\paragraph{Perché sono davvero minimo e massimo.}
+La condizione $\dot d=0$ individua i candidati, ma occorre anche verificare
+che siano gli estremi del moto. Sottraendo il bilancio del centro di massa
+dal bilancio completo in un istante qualunque, si ottiene
+\[
+ K'+\frac12kz^2=\frac{Fm_1}{M}z,\qquad z=d-\ell_0.
+\]
+Poiché $K'\ge0$, necessariamente
+\[
+ 0\le z\le\frac{2Fm_1}{kM}.
+\]
+All'inizio $\ddot d(0)=F/m_2>0$, quindi la distanza aumenta da $\ell_0$.
+La forza relativa è di richiamo verso un allungamento intermedio:
+le equazioni dei due corpi danno
+\[
+ \ddot d=\frac{F}{m_2}
+ -k\left(\frac1{m_1}+\frac1{m_2}\right)(d-\ell_0).
+\]
+Il moto relativo è dunque oscillatorio fra i due estremi trovati, mentre
+il centro di massa accelera continuamente verso destra. Agli estremi la
+velocità relativa è nulla: non è richiesto che siano nulle le velocità nel
+laboratorio. Queste considerazioni completano la verifica del risultato.
+
+\section{Un giro su un piano inclinato con attrito}\label{reg:c18-inclined-circle}
+\paragraph{Il problema.}
+Una massa puntiforme $m$ è appoggiata su un piano inclinato di
+$\beta=30^\circ$ rispetto all'orizzontale, ed è collegata a un perno fisso
+$O$ del piano mediante un filo leggero, inestensibile, di lunghezza
+$L=30\,\mathrm{cm}$. Il coefficiente di attrito dinamico è
+$\mu_d=2/\sqrt3$; si assume il consueto $\mu_s\ge\mu_d$.
+La massa è inizialmente ferma nel punto più basso della circonferenza.
+Quale velocità tangenziale iniziale occorre impartirle affinché completi
+un giro? Si distingua il semplice raggiungimento della posizione iniziale
+dal suo superamento con velocità non nulla.
+\bookfigure{\resizebox{.98\linewidth}{!}{%
+\input{figures/ch18_fig02}%
+}}{La circonferenza è sulla superficie inclinata; $A$ è il punto più basso. Il diagramma separato usa la stessa vista: tensione radiale, attrito opposto alla velocità, normale al piano e peso verticale. $\Delta s$ è la salita lungo il piano, $\Delta h$ il dislivello verticale.}
+
+
+\subsection{Due condizioni da verificare}
+Una fune può tirare, non spingere: per conservare la traiettoria circolare
+serve una tensione non negativa, $T\ge0$. Inoltre il corpo non deve fermarsi
+prima di completare il giro. Se si arrestasse, non basterebbe attendere una
+ripartenza spontanea: infatti
+\[
+ \mu_s\ge\frac2{\sqrt3}>\tan30^\circ=\frac1{\sqrt3},
+\]
+e l'attrito statico può equilibrare la componente del peso sul piano.
+Bisogna quindi verificare sia la velocità sia la tensione lungo tutta la
+circonferenza, non solo alla sommità.
+
+\subsection{La dissipazione su un giro}
+Scegliamo $\hat z$ normale uscente dal piano. La tensione e l'attrito giacciono
+nel piano e non hanno componente lungo $\hat z$. Poiché l'accelerazione
+normale al piano è nulla,
+\[
+ N-mg\cos\beta=0,\qquad
+ N=mg\frac{\sqrt3}{2}.
+\]
+Il modulo dell'attrito dinamico è quindi costante:
+\begin{equation}
+ f_d=\mu_dN=mg.
+\end{equation}
+La sua direzione cambia, restando opposta alla velocità. Il prodotto scalare
+con lo spostamento elementare è sempre negativo, perciò
+\[
+ \mathcal L_{\mathrm{attr}}
+ =-\int f_d\,\mathrm ds=-mg\,2\pi L.
+\]
+Normale e tensione non compiono lavoro. Sul giro completo la quota torna al
+valore iniziale e la variazione di potenziale gravitazionale è nulla:
+\begin{equation}
+ \frac12mv_f^2-\frac12mv_0^2=-2\pi mgL,
+ \qquad v_0^2=v_f^2+4\pi gL.
+\end{equation}
+La soglia energetica candidata, imponendo $v_f=0$, è dunque
+\begin{equation}
+ \boxed{v_*=2\sqrt{\pi gL}.}\label{c18:eq:loop-threshold}
+\end{equation}
+Un bilancio sugli estremi non dimostra ancora che il corpo raggiunga quegli
+estremi: potrebbe essersi fermato o aver perso il vincolo prima.
+
+\subsection{Velocità a un angolo generico}
+Misuriamo $\theta$ nel piano, a partire dal raggio diretto al punto più basso,
+nel verso del moto, con $0\le\theta\le2\pi$. Il raggio del filo è $L$.
+Lo spostamento lungo la direzione di salita del piano è
+$L(1-\cos\theta)$; la quota verticale cresce invece di
+\begin{equation}
+ \Delta h=L(1-\cos\theta)\sin\beta
+ =\frac L2(1-\cos\theta).
+\end{equation}
+L'arco percorso è $L\theta$, con $\theta$ in radianti, e il lavoro
+ dell'attrito è $-mgL\theta$. Il bilancio dà
+\begin{equation}
+ \frac12mv^2-\frac12mv_0^2
+ +mg\frac L2(1-\cos\theta)=-mgL\theta,
+\end{equation}
+quindi
+\begin{equation}
+ v^2(\theta)=v_0^2-gL(1-\cos\theta)-2gL\theta.
+ \label{c18:eq:loop-speed}
+\end{equation}
+Alla soglia $v_0=v_*$,
+\[
+ v^2(\theta)=gL[4\pi-1+\cos\theta-2\theta].
+\]
+La derivata rispetto a $\theta$ soddisfa
+\[
+ \frac{\mathrm d(v^2)}{\mathrm d\theta}
+ =gL(-\sin\theta-2)\le-gL<0.
+\]
+La velocità al quadrato è strettamente decrescente; il suo minimo è
+$v^2(2\pi)=0$, quindi è positiva prima della fine. Non vi sono arresti
+anticipati.
+\bookfigure{\resizebox{.98\linewidth}{!}{%
+\input{figures/ch18_fig03}%
+}}{Alla soglia energetica la velocità si annulla soltanto alla fine del giro, mentre la tensione rimane positiva.}
+
+
+\subsection{La tensione resta positiva?}
+Prendiamo il versore radiale $\hat\rho$ \emph{verso il perno}.
+La componente del peso sul piano è diretta lungo la massima discesa e vale
+$mg\sin\beta$. La sua proiezione lungo il versore entrante è
+$-mg\sin\beta\cos\theta$. Attrito e normale non hanno componente radiale,
+perciò
+\[
+ T-mg\sin\beta\cos\theta=m\frac{v^2}{L},\qquad
+ T=\frac{mg}{2}\cos\theta+m\frac{v^2}{L}.
+\]
+Alla soglia, sostituendo~\eqref{c18:eq:loop-speed},
+\begin{equation}
+ T(\theta)=mg\left(\frac32\cos\theta+4\pi-1-2\theta\right).
+\end{equation}
+Il coefficiente del coseno è $3/2$: una parte $1/2$ viene dalla proiezione
+del peso e una parte $1$ dalla velocità ricavata con l'energia.
+Inoltre
+\[
+ \frac{\mathrm dT}{\mathrm d\theta}
+ =mg\left(-\frac32\sin\theta-2\right)
+ \le-\frac12mg<0.
+\]
+Il minimo si trova alla fine del giro e vale
+\begin{equation}
+ \boxed{T_{\min}=T(2\pi)=\frac12mg>0.}
+\end{equation}
+La fune resta quindi tesa su tutto il percorso. Per velocità iniziali maggiori
+di $v_*$, $v^2$ aumenta ovunque della stessa costante $v_0^2-v_*^2$ e la
+tensione aumenta di $m(v_0^2-v_*^2)/L$: entrambe le verifiche restano valide.
+
+\subsection{Interpretare la velocità minima}
+Per \emph{raggiungere} il punto iniziale dopo un giro, con velocità finale
+nulla ammessa, il minimo è $v_*$. Il punto è raggiunto in tempo finito:
+vicino a $\theta=2\pi$, $v^2$ si annulla linearmente con $2\pi-\theta$ e
+l'integrale del tempo $\int L\,\mathrm d\theta/v(\theta)$ converge.
+All'arrivo l'attrito può diventare statico e il corpo resta fermo.
+
+Se si richiede invece di \emph{oltrepassare} la posizione iniziale mantenendo
+il moto, serve la disuguaglianza stretta $v_0>v_*$. In questa interpretazione
+$v_*$ è l'estremo inferiore delle velocità ammesse, non un minimo raggiunto.
+Per $L=0{,}30\,\mathrm m$ e $g=9{,}81\,\mathrm{m/s^2}$,
+\begin{equation}
+ v_*\simeq6{,}08\,\mathrm{m/s}.
+\end{equation}
+
+\section{Un blocco che si solleva dal piano}\label{reg:c18-detachment}
+
+\paragraph{Testo del problema.}
+Un blocco $A$ di massa $m$ \`e appoggiato su un piano orizzontale liscio ed \`e connesso tramite due fili inestensibili rispettivamente a un punto fisso $P$ (sulla sinistra) e, attraverso una carrucola ideale molto leggera, a un contrappeso $B$ di uguale massa $m$ appeso verticalmente (sulla destra). Inoltre il blocco $A$ \`e collegato a un punto $O$ posto verticalmente sopra la sua posizione iniziale tramite una molla ideale di lunghezza a riposo $L_0 = 50\,\text{cm}$ e costante elastica $k = \frac{5mg}{L_0}$, inizialmente scarica. All'istante $t=0$ il filo $PA$ viene tagliato e il sistema inizia a muoversi. Determinare la velocit\`a di $A$ nell'istante in cui esso si solleva dal piano orizzontale.
+
+\subsection{Condizione di distacco dal piano}
+
+Sotto l'azione del contrappeso $B$, il blocco $A$ si sposta verso destra sul piano liscio, allungando la molla fino a una lunghezza $L$ e inclinandola di un angolo $\theta$ rispetto alla verticale. Le forze agenti su $A$ sono il peso $m\vec{g}$, la reazione vincolare normale $\vec{N}$, la tensione $\vec{T}$ del filo e la forza elastica $\vec{F}_{\text{el}}$ diretta lungo la molla.
+
+\bookfigure{\resizebox{.98\linewidth}{!}{%
+\input{figures/ch18_fig04}%
+}}{La discesa di $B$ trascina $A$ e tende la molla; il sollevamento inizia quando la reazione del piano si annulla.}
+
+
+Il distacco del blocco $A$ dal piano orizzontale avviene nell'istante in cui si annulla la reazione vincolare normale, $|\vec{N}| = 0$, ovvero quando la componente verticale della forza elastica uguaglia in modulo la forza peso:
+\begin{equation}
+F_{\text{el}} \cos\theta = m g.
+\end{equation}
+Dalla geometria del sistema (triangolo rettangolo di cateto verticale $L_0$ e ipotenusa $L$) si ricava $\cos\theta = \frac{L_0}{L}$. Poich\'e $F_{\text{el}} = k(L - L_0)$, la condizione di distacco diventa:
+\begin{equation}
+k (L - L_0) \frac{L_0}{L} = m g \implies k \left( 1 - \frac{L_0}{L} \right) L_0 = m g.
+\end{equation}
+Sostituendo il valore dato $k = \frac{5mg}{L_0}$:
+\begin{equation}
+\frac{5 m g}{L_0} \left( 1 - \frac{L_0}{L} \right) L_0 = m g \implies 5 \left( 1 - \frac{L_0}{L} \right) = 1 \implies 5(L - L_0) = L.
+\end{equation}
+Da questa si ottengono la lunghezza della molla al distacco, l'allungamento e le funzioni trigonometriche dell'angolo $\theta$:
+\begin{equation}
+L = \frac54L_0,\qquad L-L_0=\frac14L_0,\qquad\cos\theta=\frac45,\quad\sin\theta=\frac35.
+\end{equation}
+
+\subsection{Velocit\`a al distacco tramite la conservazione dell'energia}
+
+Poich\'e non vi sono attriti e la carrucola \`e ideale, l'energia meccanica totale del sistema formato dai due blocchi e dalla molla si conserva ($\Delta E_M = 0$). Calcoliamo le variazioni rispetto allo stato iniziale: il blocco $B$ scende, mentre $A$ mantiene quota invariata fino al distacco ($\Delta U_{G,A}=0$). Possiamo porre a zero il valore complessivo iniziale dell'energia potenziale.
+
+Inizialmente il sistema \`e fermo e la molla \`e a riposo, sicch\'e $E_{M,i} = 0$. Poich\'e il filo \`e inestensibile, quando $A$ si sposta orizzontalmente di un tratto $L\sin\theta$, il blocco $B$ scende verticalmente della stessa quantit\`a ($h_B = -L\sin\theta$) ed entrambi i blocchi possiedono la medesima velocit\`a in modulo $v$. Imponendo $E_{M,f} = E_{M,i} = 0$:
+\begin{equation}
+\frac{1}{2} (2m) v^2 - m g L \sin\theta + \frac{1}{2} k (L - L_0)^2 = 0.
+\end{equation}
+Semplificando la massa $m$ e sostituendo $L = \frac{5}{4}L_0$, $\sin\theta = \frac{3}{5}$, $k = \frac{5mg}{L_0}$ e $L - L_0 = \frac{1}{4}L_0$:
+\begin{align*}
+ v^2&=gL\sin\theta-\frac{k}{2m}(L-L_0)^2\\
+ &=g\frac54L_0\frac35
+ -\frac{5g}{2L_0}\left(\frac{L_0}{4}\right)^2\\
+ &=\left(\frac34-\frac5{32}\right)gL_0
+ =\frac{19}{32}gL_0.
+\end{align*}
+La velocit\`a di $A$ (e di $B$) al momento del sollevamento vale pertanto:
+\begin{equation}
+v = \sqrt{\frac{19}{32} L_0 g}.
+\end{equation}
+
+
+Con $L_0=0{,}50\,\mathrm m$ e $g=9{,}81\,\mathrm{m/s^2}$ si ottiene
+\[
+ \boxed{v\simeq1{,}71\,\mathrm{m/s}.}
+\]
+È essenziale contare l'energia cinetica di \emph{entrambi} i blocchi:
+$K=mv^2$, non $mv^2/2$. La tensione del filo compie lavori opposti sui due
+blocchi, che si cancellano nel bilancio del sistema. La componente elastica
+verticale cresce con $L$: prima del valore trovato la reazione è positiva.
+Il risultato riguarda il primo istante di distacco, non il successivo moto
+con il blocco sollevato, nel quale la geometria del filo cambia.
+
+\paragraph{Verifica della raggiungibilità.}
+Indichiamo con $x$ lo spostamento orizzontale di $A$ dalla posizione iniziale.
+Prima del distacco $L=\sqrt{L_0^2+x^2}$; le equazioni orizzontale di $A$ e
+verticale di $B$, sommando, danno
+\[
+ 2m\ddot x=mg-k(L-L_0)\frac{x}{L}.
+\]
+Per $u=x/L_0$ il termine elastico adimensionale è
+$f(u)=5u[1-1/\sqrt{1+u^2}]$. La funzione è crescente per $u\ge0$:
+$f'(u)=5[1-(1+u^2)^{-3/2}]\ge0$.
+Al distacco $u=3/4$ e $f=3/4$; quindi, per $0\le x\le3L_0/4$,
+$\ddot x\ge g/8>0$ e il sistema raggiunge effettivamente la posizione
+calcolata senza arrestarsi. La reazione
+$N=mg-k(L-L_0)L_0/L$ rimane non negativa fino ad allora, mentre la tensione
+$T=mg-m\ddot x$ è positiva poiché $g/8\le\ddot x\le g/2$.
+
+\section{Una catena che scivola dal tavolo}\label{reg:c18-chain}
+\paragraph{Il problema e il modello.}
+Una catena omogenea, flessibile e inestensibile, di massa totale $m$ e
+lunghezza $\ell$, è appoggiata in parte su un tavolo orizzontale liscio e in
+parte pende verticalmente dal bordo. All'inizio il tratto pendente ha
+lunghezza $d_0$, con $0<d_0<\ell$, e la catena è ferma. Determinare la
+velocità in funzione della lunghezza pendente $d$ e la legge oraria
+$d(t)$ fino all'uscita dell'ultimo anello dal tavolo.
+
+Una guida ideale liscia impone alla catena di seguire il bordo.
+Il raccordo ha raggio trascurabile e cambia la direzione del moto
+senza dissipare energia. Tutti gli elementi
+hanno lo stesso \emph{modulo} della velocità, mentre le direzioni sul tavolo
+e sul tratto verticale sono diverse.
+\bookfigure{\resizebox{.98\linewidth}{!}{%
+\input{figures/ch18_fig05}%
+}}{I due tratti scorrono in direzioni diverse con lo stesso modulo di
+velocità $v$. Le loro masse cambiano via via che cresce il tratto pendente.}
+
+
+\newpage
+\subsection{Il centro di massa di un sistema suddiviso in parti}
+Se si divide un sistema in sottosistemi di masse $M_a$ e centri di massa
+$\vec R_a$, il centro di massa totale è
+\begin{equation}
+ \vec R_{CM}=\frac{\sum_a M_a\vec R_a}{\sum_a M_a}.
+\end{equation}
+Infatti, per ogni sottosistema,
+$M_a\vec R_a=\sum_{i\in a}m_i\vec r_i$: sommando sui sottosistemi si
+ricostruisce la definizione del centro di massa totale. Si devono usare le
+masse delle parti come pesi, non fare la semplice media dei loro centri.
+
+Per la catena la densità lineare è $\lambda=m/\ell$.
+In un istante generico le masse sul tavolo e sotto il bordo sono
+\[
+ m_{\mathrm{sup}}=\lambda(\ell-d),\qquad
+ m_{\mathrm{inf}}=\lambda d.
+\]
+Questi sono sottosistemi geometrici che cambiano composizione durante il
+moto: gli anelli passano da una parte all'altra. La formula del centro di
+massa si può comunque applicare a ogni istante.
+
+Poniamo $h=0$ sul tavolo e prendiamo $y$ verticale verso l'alto.
+La parte sul tavolo ha quota del centro di massa nulla, la parte pendente
+ha il centro a metà lunghezza, alla quota $-d/2$. Perciò
+\begin{equation}
+ h_{CM}(d)
+ =\frac{0\cdot m_{\mathrm{sup}}-(d/2)m_{\mathrm{inf}}}{m}
+ =-\frac{d^2}{2\ell},
+ \qquad U(d)=-\frac{mgd^2}{2\ell}.
+\end{equation}
+Non si può usare come quota del sistema quella dell'estremo inferiore:
+inoltre, mentre $d$ aumenta, crescono sia la lunghezza sia la massa del
+tratto pendente.
+
+\subsection{La velocità in funzione di $d$}
+L'energia cinetica è $K=mv^2/2$, perché tutti gli elementi hanno il medesimo
+modulo della velocità. Dalla conservazione dell'energia fra la configurazione
+iniziale e quella generica,
+\[
+ \frac12mv^2-\frac{mgd^2}{2\ell}
+ =-\frac{mgd_0^2}{2\ell}.
+\]
+Dunque
+\begin{equation}
+ \boxed{v(d)=\sqrt{\frac g\ell(d^2-d_0^2)},\qquad
+ d_0\le d\le\ell.}\label{c18:eq:chain-speed}
+\end{equation}
+Il segno sotto radice è verificabile fisicamente: per $d>d_0$ il centro di
+massa è più basso, l'energia potenziale diminuisce e quella cinetica cresce.
+
+\subsection{Due metodi alternativi per la legge oraria}
+Poniamo $\omega=\sqrt{g/\ell}$, che ha dimensioni di un inverso del tempo.
+Per ricavare $d(t)$ si può integrare direttamente la relazione fra velocità
+e posizione, oppure risolvere un'equazione differenziale del secondo ordine.
+I due procedimenti descrivono lo stesso moto, con condizioni iniziali
+$d(0)=d_0$ e $\dot d(0)=0$.
+Poiché $d_0>0$, la parte pendente avvia immediatamente la discesa: cerchiamo
+il ramo fisico con $d(t)>d_0$ per $t>0$.
+
+\subsubsection{Primo metodo: separazione delle variabili}
+La velocità di scorrimento coincide con $\dot d$. Sul ramo discendente,
+la relazione energetica~\eqref{c18:eq:chain-speed} diventa
+\[
+ \dot d=\omega\sqrt{d^2-d_0^2}.
+\]
+Per $t>0$ separiamo posizione e tempo e integriamo fra lo stato iniziale e
+quello generico:
+\begin{equation}
+ \int_{d_0}^{d(t)}\frac{\mathrm d\xi}{\sqrt{\xi^2-d_0^2}}
+ =\omega\int_0^t\mathrm d\tau=\omega t.
+\end{equation}
+L'estremo inferiore è inteso come limite da destra: l'integrando diverge
+come $1/\sqrt{\xi-d_0}$, ma l'integrale converge. Una primitiva è
+$\ln[(\xi+\sqrt{\xi^2-d_0^2})/d_0]$; valutando la differenza agli estremi si ha
+\begin{equation}
+ \ln\!\left(\frac{d+\sqrt{d^2-d_0^2}}{d_0}\right)=\omega t.
+ \label{c18:eq:chain-log}
+\end{equation}
+Il logaritmo ha argomento adimensionale. Esponenziando e isolando la radice,
+\[
+ \sqrt{d^2-d_0^2}=d_0e^{\omega t}-d.
+\]
+Elevando al quadrato e semplificando i termini $d^2$,
+\[
+ -d_0^2=d_0^2e^{2\omega t}-2d_0d\,e^{\omega t},
+\]
+da cui si ricava esplicitamente
+\begin{equation}
+ d(t)=\frac{d_0}{2}\left(e^{\omega t}+e^{-\omega t}\right).
+\end{equation}
+Per $t\ge0$ la soluzione ottenuta verifica anche la relazione prima
+dell'elevamento al quadrato, perché
+$d_0e^{\omega t}-d(t)=\frac{d_0}{2}(e^{\omega t}-e^{-\omega t})\ge0$.
+Il primo membro di~\eqref{c18:eq:chain-log} si indica anche con
+$\operatorname{arcosh}(d/d_0)$, l'inversa del coseno iperbolico sul ramo non
+negativo.
+
+\subsubsection{Secondo metodo: soluzione esponenziale}
+Possiamo evitare l'integrale separabile e ricavare un'equazione per
+l'accelerazione. Derivando nel tempo
+$v^2=\omega^2(d^2-d_0^2)$ e usando $v=\dot d$,
+\[
+ 2\dot d\,\ddot d=2\omega^2d\dot d.
+\]
+Per $t>0$ la catena è in moto e $\dot d>0$, quindi
+\begin{equation}
+ \ddot d=\omega^2d=\frac g\ell d.
+ \label{c18:eq:chain-ode}
+\end{equation}
+Non si divide per la velocità nell'istante iniziale, quando è nulla:
+l'equazione si estende a $t=0$ per continuità sul moto avviato e dà
+$\ddot d(0)=gd_0/\ell>0$.
+
+Cerchiamo soluzioni proporzionali a $e^{rt}$. Sostituendo si trova
+$r^2=\omega^2$, quindi i due esponenti possibili sono $r=\omega$ e
+$r=-\omega$. La soluzione generale dell'equazione lineare del secondo
+ordine è pertanto
+\[
+ d(t)=Ae^{\omega t}+Be^{-\omega t}.
+\]
+Le due condizioni iniziali determinano separatamente le due costanti:
+\[
+ A+B=d_0,\qquad \omega(A-B)=0.
+\]
+Dalla seconda segue $A=B$; sostituendo nella prima,
+$A=B=d_0/2$. Si ritrova così la stessa espressione ottenuta con la
+separazione delle variabili.
+
+\paragraph{Forma compatta e controllo.}
+Definendo le funzioni iperboliche
+\[
+ \cosh u=\frac{e^u+e^{-u}}2,\qquad
+ \sinh u=\frac{e^u-e^{-u}}2,
+\]
+entrambi i metodi conducono a
+\begin{equation}
+ \boxed{d(t)=d_0\cosh\!\left(\sqrt{\frac g\ell}\,t\right).}
+\end{equation}
+La quota dell'estremo inferiore è $y_{\mathrm{est}}=-d(t)$ e il modulo della
+velocità vale
+\[
+ v(t)=d_0\sqrt{\frac g\ell}\,
+ \sinh\!\left(\sqrt{\frac g\ell}\,t\right).
+\]
+Si verificano immediatamente $d(0)=d_0$, $v(0)=0$ e la relazione energetica,
+usando $\cosh^2u-\sinh^2u=1$.
+L'accelerazione $\ddot d$ è quella \emph{scalare} di scorrimento:
+al raccordo cambia anche la direzione della velocità e compare una
+componente normale dell'accelerazione vettoriale.
+
+\subsection{Intervallo di validità}
+La descrizione con due tratti resta valida finché $d\le\ell$.
+L'ultimo anello lascia il tavolo al tempo
+\begin{equation}
+ \boxed{t_{\mathrm{bordo}}=\sqrt{\frac\ell g}\,
+ \operatorname{arcosh}\!\left(\frac\ell{d_0}\right),
+ \qquad 0\le t\le t_{\mathrm{bordo}}.}
+\end{equation}
+Non si deve prolungare la formula oltre tale istante: cambia la geometria
+fisica del sistema. La velocità in quel momento è
+$\sqrt{g(\ell^2-d_0^2)/\ell}$.
+Il caso $d_0=0$ è escluso: senza un tratto pendente il modello ideale,
+inizialmente fermo, non ha una forza trainante che avvii la caduta.

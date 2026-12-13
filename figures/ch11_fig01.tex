@@ -1,0 +1,19 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,line width=.8pt,font=\small]
+
+\coordinate (A) at (0,3);\coordinate (O) at (0,0);\coordinate (C) at (2.7,0);\coordinate (B) at (7.1,0);
+\draw[thick] (A)--(C)--(B);\draw[dashed] (A)--(O);
+\fill (A) circle (.045) node[above]{$A$};\fill (C) circle (.045) node[below right]{$C$};\fill (B) circle (.045) node[right]{$B$};\node[below left] at (O) {$O$};
+\draw[<->] (-.5,0)--(-.5,3) node[midway,left]{$h$};
+\draw[<->] (0,-.55)--(2.7,-.55) node[midway,below]{$x$};
+\draw[<->] (0,-1.15)--(7.1,-1.15) node[midway,below]{$L$};
+\draw (1.95,0) arc (180:132:.75);\node at (2.15,.24) {$\theta$};
+\coordinate (P) at (1.2,{3-3*1.2/2.7});\fill (P) circle (.10);
+\draw[->,blue!65!black,thick] (P)--++({1.5*3*2.7/(3*3+2.7*2.7)},{1.5*2.7*2.7/(3*3+2.7*2.7)}) node[above]{$\vec N$};
+\draw[->,thick] (P)--++(0,-1.5) node[right]{$m\vec g$};
+\draw[->,blue!65!black] (4.2,.4)--(5.7,.4) node[midway,above]{$\vec v_C$};
+
+\end{tikzpicture}%
+\end{document}

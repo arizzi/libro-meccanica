@@ -1,0 +1,19 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,line width=.8pt,font=\small]
+
+\draw (0,0) circle (.5);\node at (0,0) {$C$};
+\draw[->,thick,blue!65!black] (0,.5)--(0,1.7) node[above]{$T_1$};
+\draw[->,thick] (-.5,0)--(-.5,-1.2) node[below]{$T_2$};
+\draw[->,thick] (.5,0)--(.5,-1.2) node[below]{$T_2$};
+\node at (0,-2) {$T_1=2T_2$};
+\begin{scope}[xshift=4cm]
+\draw[fill=blue!6] (-.4,-.4) rectangle (.4,.4);\node at (0,0) {$m_i$};
+\draw[->,thick,blue!65!black] (0,.4)--(0,1.7) node[above]{$T_2$};
+\draw[->,thick] (0,-.4)--(0,-1.7) node[below]{$m_i g$};
+\node at (0,-2.35) {$i=2,3$};
+\end{scope}
+
+\end{tikzpicture}%
+\end{document}

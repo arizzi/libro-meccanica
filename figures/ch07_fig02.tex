@@ -1,0 +1,36 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,x=.835cm,y=.835cm,line join=round,
+  guida/.style={booknavy!55,densely dashed,thin}]
+% Mare e rupe.
+\fill[booklight] (0,-.52) rectangle (12,0);
+\draw[bookteal!70] (0,0)--(12,0);
+\draw[bookteal!40,line cap=round,thin]
+  (.26,-.20)--(.94,-.20) (1.36,-.31)--(2.82,-.31) (3.40,-.22)--(4.72,-.22)
+  (4.39,-.35)--(5.15,-.35) (6.98,-.19)--(7.84,-.19) (8.29,-.32)--(9.78,-.32);
+\node[booknavy] at (6,-.26) {mare};
+\fill[bookcream] (9.12,0)--(9.32,1.22)--(9.16,1.71)--(9.35,2.88)
+  --(9.23,3.75)--(12,3.75)--(12,0)--cycle;
+\fill[bookbrown!23!bookcream] (9.12,0)--(9.32,1.22)--(9.16,1.71)--(9.35,2.88)
+  --(9.23,3.75)--(9.79,3.75)--(9.61,2.87)--(9.79,1.64)--(9.61,1.17)--(9.78,0)--cycle;
+\draw[bookbrown,thick] (9.12,0)--(9.32,1.22)--(9.16,1.71)--(9.35,2.88)
+  --(9.23,3.75)--(12,3.75);
+\draw[bookbrown!50!bookcream,thin] (10.13,3.57)--(10.03,2.74)--(10.21,2.47)
+  (11.54,2.08)--(11.26,1.35)--(11.30,.98) (10.34,.12)--(10.54,.78);
+\pic at (10.58,3.75) {book citadel};
+\node[booknavy,left] at (9.46,4.27) {fortezza};
+% La verticale e le due linee di quota partono dagli stessi estremi.
+\begin{scope}[shift={(3.10,0)},book galleon size]
+  \coordinate (A) at (0,1.38);
+  \pic[rotate=90] (c) at (A) {book cannon};
+  \pic at (c-base) {book galleon};
+\end{scope}
+\coordinate (apice) at ($(A)+(0,1.89)$);
+\coordinate (quota) at (6.24,0);
+\draw[guida] (A)--(quota |- A) (apice)--(quota |- apice);
+\draw[<->,booknavy] (quota |- A)--(quota |- apice) node[midway,right=3pt] {$D_I/2$};
+\draw[bookship,very thick,->] (A)--(apice);
+\node[bookship!85!black,above=2pt] at (apice) {tiro verticale};
+\end{tikzpicture}%
+\end{document}

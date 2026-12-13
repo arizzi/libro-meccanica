@@ -1,0 +1,16 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,line width=.8pt,font=\small]
+
+\draw[->] (-3,0)--(3.2,0) node[right]{$x$};\draw[->] (0,-.4)--(0,3.1) node[above]{$y$};
+\draw[line width=2pt,blue!65!black] (2.4,0) arc (0:180:2.4);
+\draw[->] (0,0)--(50:2.4) node[midway,above left]{$R$};
+\draw[very thick] (45:2.4) arc (45:55:2.4);\node[right] at (1.7,2) {$d\ell=R\,d\theta$};
+\draw (.65,0) arc (0:50:.65);\node[right] at (.65,.35) {$\theta$};
+\fill (0,{4.8/pi}) circle (.065);\draw (0,{4.8/pi}) circle (.14);\node[above left] at (-.2,{4.8/pi}) {CM};
+\draw[dashed] (0,{4.8/pi})--(-2.8,{4.8/pi});\node[left] at (-2.8,{4.8/pi}) {$2R/\pi$};
+\node[below left] at (0,0) {$O$};
+
+\end{tikzpicture}%
+\end{document}

@@ -1,0 +1,231 @@
+\chapter{Vincoli e sistemi di corpi}\label{c10}
+\section{Fili e carrucole ideali}
+\label{reg:pulleys}
+Le forze peso, elastiche e di contatto introdotte nel capitolo precedente permettono di studiare sistemi di più corpi. Il passaggio essenziale consiste nell'affiancare alle equazioni di Newton le relazioni geometriche imposte dai collegamenti.
+
+\subsection{Tensione in fili e carrucole ideali}
+
+Un filo ideale è assunto flessibile, inestensibile e di massa trascurabile. In queste condizioni la tensione ha lo stesso modulo in ogni punto del filo. Se il filo passa su carrucole ideali, anch'esse prive di massa e senza attrito, la tensione conserva lo stesso modulo anche nei tratti che cambiano direzione.
+
+La direzione della forza di tensione, invece, dipende dal tratto di filo e dal corpo su cui essa agisce. Per questo motivo è opportuno distinguere tra il vettore forza e il modulo della tensione: lo stesso simbolo \(T\) può indicare il modulo comune, mentre i vettori delle forze applicate a corpi diversi possono avere direzioni differenti.
+
+La proprietà di uniformità della tensione deriva dal modello ideale. Se un filo o una carrucola ha massa non trascurabile, deve essere trattato come un corpo dotato di massa e la sua dinamica va inclusa nell'analisi. In generale, la tensione non è allora necessariamente uniforme.
+
+Per un corpo di massa nulla, il secondo principio di Newton richiede che la risultante delle forze sia nulla:
+\begin{equation}
+  m=0
+  \quad\Longrightarrow\quad
+  \vec{F}_{\mathrm{ris}}=\vec{0}
+  \quad\Longrightarrow\quad
+  \sum_i \vec{F}_i=\vec{0}.
+\end{equation}
+Questa condizione sarà usata, più avanti, per determinare la relazione tra le tensioni agenti su una carrucola ideale priva di massa.
+
+\section{I principi della dinamica}
+
+\subsection{Scelta del riferimento}
+La definizione è operativa: la natura inerziale di un sistema si verifica mediante esperimenti e dipende dalla precisione richiesta. La Terra non è rigorosamente un sistema inerziale, poiché ruota attorno al proprio asse e orbita attorno al Sole. Per molti esperimenti di laboratorio, tuttavia, gli effetti associati a tali moti sono trascurabili e il riferimento terrestre può essere trattato come approssimativamente inerziale.
+
+A scale molto grandi, come quelle meteorologiche, la rotazione terrestre diventa rilevante. In un riferimento rotante compaiono forze apparenti, tra cui la forza di Coriolis, che contribuisce alla deviazione dei moti atmosferici e al diverso verso di rotazione dei cicloni nei due emisferi. La scelta del sistema di riferimento va quindi valutata in relazione alla precisione e alla scala del problema.
+
+\subsection{Terzo principio}
+
+Se un corpo \(A\) esercita una forza su un corpo \(B\), allora \(B\) esercita su \(A\) una forza uguale in modulo e opposta in verso:
+\begin{equation}
+  \vec{F}_{A\to B}=-\vec{F}_{B\to A}.
+\end{equation}
+Le due forze agiscono su corpi diversi. Perciò non si annullano nel diagramma di corpo libero di uno stesso corpo. Il principio non assegna un significato fisico privilegiato alle parole «azione» e «reazione»: afferma la reciprocità delle interazioni.
+
+Per esempio, la Terra esercita su una persona la forza gravitazionale che costituisce il suo peso; la persona esercita contemporaneamente sulla Terra una forza gravitazionale uguale e opposta.
+
+
+\bookfigure{
+\input{figures/ch10_fig01}
+}{Una coppia di forze di azione e reazione agisce su due corpi distinti.\label{c10:fig-reciprocita}}
+
+\section{Procedura generale per risolvere un problema di meccanica}
+\label{reg:problem-method}
+
+Per affrontare sistematicamente un problema di dinamica è utile seguire quattro passaggi.
+
+\begin{enumerate}
+  \item \textbf{Scegliere il sistema di riferimento o i sistemi di riferimento.}
+  Si stabiliscono gli assi e i versi positivi. Le coordinate devono descrivere in modo conveniente la posizione dei corpi.
+
+  \item \textbf{Disegnare un diagramma di corpo libero per ciascun corpo.}
+  Si isola il corpo dal resto del sistema e si rappresentano tutte e sole le forze che agiscono su di esso. Forze esercitate da corpi diversi vanno riportate nei diagrammi dei rispettivi corpi.
+
+  \item \textbf{Scrivere le equazioni della dinamica.}
+  Si applica il secondo principio di Newton a ogni corpo, lungo le direzioni utili. In seguito, quando disponibili, si possono usare anche relazioni derivate dal secondo principio, quali equazioni dei momenti o leggi di conservazione.
+
+  \item \textbf{Scrivere i vincoli cinematici.}
+  Si ricavano le relazioni tra le coordinate, gli spostamenti o le accelerazioni dei corpi imposte da aste, fili e carrucole.
+\end{enumerate}
+
+I primi tre passaggi trasformano la descrizione fisica in equazioni di dinamica. I vincoli, invece, richiedono di analizzare la geometria del sistema e sono spesso il passaggio più delicato.
+
+\begin{esempioteoria}{Due corpi collegati da un’asta}
+Due corpi collegati da un'asta rigida di lunghezza costante \(L\), disposti lungo un asse \(x\), hanno coordinate legate da
+\begin{equation}
+  x_2=x_1+L,
+\end{equation}
+se si sceglie il verso degli assi in modo coerente con l'ordine dei corpi. Derivando rispetto al tempo si ottiene
+\begin{equation}
+  \dot{x}_2=\dot{x}_1,
+\end{equation}
+e derivando una seconda volta,
+\begin{equation}
+  \ddot{x}_2=\ddot{x}_1.
+\end{equation}
+Il vincolo geometrico tra posizioni implica dunque vincoli corrispondenti tra velocità e accelerazioni.
+
+
+\bookfigure{
+\input{figures/ch10_fig02}
+}{Un’asta rigida in traslazione lungo una retta mantiene costante la distanza tra i due corpi.\label{c10:fig-asta}}
+\end{esempioteoria}
+
+\section{Sistema di tre masse e carrucola mobile}
+\label{reg:three-mass-pulley}
+
+\subsection{Descrizione e scelta delle coordinate}
+
+Si consideri una massa \(m_1\) appoggiata su un piano orizzontale liscio e collegata, mediante un filo ideale che passa su una carrucola fissa, al centro di una carrucola mobile \(C\). Un secondo filo ideale passa attorno alla carrucola mobile; alle sue estremità sono appese le masse \(m_2\) e \(m_3\).
+
+Il piano è liscio, dunque l'attrito è assente. Si assumono ideali e prive di massa le funi e le carrucole. Si vogliono determinare le accelerazioni delle tre masse.
+
+Si sceglie per \(m_1\) un asse orizzontale \(x\) positivo verso sinistra e per \(m_2\) e \(m_3\) un asse verticale \(y\) positivo verso il basso. Le coordinate sono \(x_1\), \(y_2\) e \(y_3\); le accelerazioni lungo tali assi sono
+\begin{equation}
+  a_{1x}=\ddot{x}_1,\qquad
+  a_{2y}=\ddot{y}_2,\qquad
+  a_{3y}=\ddot{y}_3.
+\end{equation}
+La scelta dei versi è convenzionale: un'accelerazione negativa indica una variazione di velocità nel verso opposto a quello scelto come positivo, senza determinare da sola il verso della velocità.
+
+
+\bookfigure{
+\input{figures/ch10_fig03}
+}{Il primo filo sostiene il centro della carrucola mobile; il secondo sostiene le due masse appese.\label{c10:fig-tremasse}}
+
+\subsection{Diagrammi di corpo libero}
+
+Per \(m_1\) agiscono il peso \(m_1g\), la reazione normale \(N\) del piano e la tensione \(T_1\) del primo filo. La forza d'attrito non è presente perché il piano è liscio.
+
+Su \(m_2\) agiscono il peso \(m_2g\) e la tensione \(T_2\) del secondo filo. Su \(m_3\) agiscono analogamente il peso \(m_3g\) e la tensione \(T_2\). Il modulo della tensione è lo stesso nei due rami del secondo filo ideale.
+
+Anche la carrucola mobile \(C\) va considerata nel diagramma di corpo libero, perché su di essa agiscono la tensione \(T_1\) del primo filo e le due tensioni \(T_2\) del secondo filo. Le due forze \(T_2\) sono dirette verso il basso, mentre \(T_1\) è diretta verso l'alto.
+
+
+\bookfigure{
+\input{figures/ch10_fig04}
+}{Il bilancio sulla carrucola di massa trascurabile determina il rapporto tra le tensioni; ciascuna massa appesa ha il proprio bilancio dinamico.\label{c10:fig-dcl}}
+
+\subsection{Equazioni del secondo principio}
+
+Per la massa \(m_1\), lungo la verticale essa non accelera. Con verso verticale positivo verso il basso, si ha
+\begin{equation}
+  m_1g-N=m_1a_{1y}=0,
+\end{equation}
+da cui
+\begin{equation}
+  N=m_1g.
+\end{equation}
+Questa equazione determina la reazione normale, ma non è necessaria per trovare le accelerazioni lungo il filo.
+
+Lungo l'asse \(x\), la tensione \(T_1\) è diretta verso destra, cioè nel verso negativo dell'asse scelto. Pertanto
+\begin{equation}
+  -T_1=m_1a_{1x}.
+\end{equation}
+
+Per \(m_2\) e \(m_3\), con asse verticale positivo verso il basso, il peso è positivo e la tensione è negativa:
+\begin{align}
+  m_2g-T_2&=m_2a_{2y},\\
+  m_3g-T_2&=m_3a_{3y}.
+\end{align}
+
+La carrucola \(C\) ha massa nulla. La risultante delle forze verticali su di essa deve quindi essere nulla:
+\begin{equation}
+  2T_2-T_1=0,
+\end{equation}
+ossia
+\begin{equation}
+  T_1=2T_2.
+\end{equation}
+
+Le equazioni dinamiche ottenute sono quattro. Le incognite sono le tre accelerazioni \(a_{1x}\), \(a_{2y}\), \(a_{3y}\) e le due tensioni \(T_1\), \(T_2\): occorre dunque un'ulteriore equazione, fornita dal vincolo cinematico.
+
+\subsection{Vincolo cinematico imposto dai fili}
+
+Sia \(q_C\) la coordinata verticale del centro della carrucola mobile, positiva verso il basso. Per il primo filo, la somma della lunghezza del tratto orizzontale che raggiunge \(m_1\) e del tratto verticale che raggiunge la carrucola è costante. Con la scelta degli assi adottata, ciò implica
+\begin{equation}
+  x_1+q_C=\text{costante}.
+\end{equation}
+
+Per il secondo filo, la somma dei due tratti verticali che collegano la carrucola mobile alle masse è costante:
+\begin{equation}
+  (y_2-q_C)+(y_3-q_C)=\text{costante}.
+\end{equation}
+Sostituendo la relazione per \(q_C\), si ottiene una relazione tra le coordinate delle masse:
+\begin{equation}
+  y_2+y_3+2x_1=\text{costante}.
+\end{equation}
+Derivando due volte rispetto al tempo:
+\begin{equation}
+  \boxed{a_{2y}+a_{3y}=-2a_{1x}.}
+\end{equation}
+Il segno dipende dalla scelta dei versi degli assi; la relazione qui scritta corrisponde a \(x_1\) positivo verso sinistra e \(y_2,y_3\) positivi verso il basso.
+
+\subsection{Risoluzione del sistema}
+
+Le cinque equazioni indipendenti sono
+\begin{align}
+  -T_1&=m_1a_{1x},\\
+  m_2g-T_2&=m_2a_{2y},\\
+  m_3g-T_2&=m_3a_{3y},\\
+  T_1&=2T_2,\\
+  a_{2y}+a_{3y}&=-2a_{1x}.
+\end{align}
+Dalla prima e dalla quarta equazione,
+\begin{equation}
+  a_{1x}=-\frac{2T_2}{m_1}.
+\end{equation}
+Dalle equazioni per le masse appese,
+\begin{equation}
+  a_{2y}=g-\frac{T_2}{m_2},
+  \qquad
+  a_{3y}=g-\frac{T_2}{m_3}.
+\end{equation}
+Inserendo queste relazioni nel vincolo cinematico:
+\begin{equation}
+  2g-T_2\left(\frac{1}{m_2}+\frac{1}{m_3}\right)
+  =\frac{4T_2}{m_1}.
+\end{equation}
+Pertanto,
+\begin{equation}
+  T_2=
+  \frac{2g}{
+    \dfrac{1}{m_2}+\dfrac{1}{m_3}+\dfrac{4}{m_1}
+  },
+  \qquad
+  T_1=2T_2.
+\end{equation}
+Le accelerazioni si ricavano quindi da
+\begin{equation}
+  a_{1x}=-\frac{2T_2}{m_1},
+  \qquad
+  a_{2y}=g-\frac{T_2}{m_2},
+  \qquad
+  a_{3y}=g-\frac{T_2}{m_3}.
+\end{equation}
+Un valore negativo indica che l'accelerazione effettiva è opposta al verso positivo scelto per l'asse corrispondente. Il segno dell'accelerazione non determina da solo il verso del moto.
+
+\section{Osservazioni conclusive}
+
+La soluzione di un problema di dinamica si basa sulla combinazione di due tipi di informazioni:
+\begin{itemize}
+  \item le equazioni dinamiche, ottenute applicando il secondo principio a ciascun corpo;
+  \item le equazioni cinematiche, ottenute dai vincoli geometrici imposti da aste, fili e carrucole.
+\end{itemize}
+Nel sistema considerato, le equazioni dinamiche forniscono quattro relazioni, mentre il vincolo dei fili fornisce la quinta. Solo il sistema completo permette di determinare tutte le accelerazioni e le tensioni.
+
+La scelta degli assi, la costruzione dei diagrammi di corpo libero e la scrittura accurata dei vincoli sono quindi passaggi essenziali. I segni nelle equazioni non vanno memorizzati separatamente: si ottengono sempre confrontando la direzione di ogni forza con il verso positivo dell'asse scelto.

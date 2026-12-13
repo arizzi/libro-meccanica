@@ -1,0 +1,37 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+  \coordinate (C) at (0,0);
+  \coordinate (O) at (0,1.03);
+  \draw[booknavy,thick,fill=bookteal!8] (O) circle (1.03);
+  \fill[booknavy] (O) circle (1.8pt) node[left] {$m$};
+  \draw[->,very thick,booknavy] (O)--++(0,-.39)
+    node[left=3pt] {$m\vec g$};
+  \draw[->,very thick,bookteal] (C)--++(0,.49)
+    node[right] {$\vec N$};
+  \draw[->,very thick,bookterra] (C)--++(1.02,0)
+    node[right] {$\vec f$};
+  \draw[->,thick,bookterra] (42:.71)+(0,1.03)
+    arc[start angle=42,end angle=145,radius=.71];
+  \node[bookterra,above] at (0,2.1) {rotazione antioraria};
+  \node[booknavy,below] at (0,-1.52) {Sfera};
+\end{scope}
+\begin{scope}[xshift=5.8cm]
+  \draw[booknavy,thick,fill=booklight] (-1.35,-.53) rectangle (1.54,0);
+  \node[booknavy] at (.76,-.28) {$M$};
+  \draw[->,very thick,bookteal] (-.95,-.53)--++(0,1.21)
+    node[above] {$\vec N_2$};
+  \draw[->,very thick,bookterra] (0,0)--++(-1.11,0)
+    node[above left] {$-\vec f$};
+  \draw[->,very thick,bookteal] (0,0)--++(0,-.87)
+    node[below] {$-\vec N$};
+  \draw[->,very thick,booknavy] (.68,-.52)--++(0,-.68)
+    node[right] {$M\vec g$};
+  \draw[->,very thick,bookterra] (1.54,-.27)--++(1.19,0)
+    node[right] {$\vec F$};
+  \node[booknavy,below] at (.38,-1.52) {Slitta};
+\end{scope}
+\end{tikzpicture}%
+\end{document}

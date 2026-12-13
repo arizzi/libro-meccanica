@@ -1,0 +1,230 @@
+\chapter{Moto balistico}
+\label{c07:chapter}
+
+\section{Il moto dei gravi nel piano}
+\label{reg:projectile-theory}
+Trascurando la resistenza dell'aria e le variazioni locali del campo gravitazionale, un corpo libero ha accelerazione $\vec a=\vec g$, indipendente dalla sua massa. Scegliamo $x$ orizzontale e $y$ verticale verso l'alto, con $g\simeq9{,}81\,\mathrm{m/s^2}$. La velocità iniziale ha modulo $v_0$ e alzo $\theta$:
+\begin{equation}
+\vec r_0=(x_0,y_0),\qquad
+\vec v_0=(v_0\cos\theta,v_0\sin\theta),\qquad
+\vec a=(0,-g).
+\end{equation}
+L'integrazione separata lungo i due assi dà
+\begin{align}
+v_x(t)&=v_0\cos\theta,&v_y(t)&=v_0\sin\theta-gt,\\
+x(t)&=x_0+v_0\cos\theta\,t,&y(t)&=y_0+v_0\sin\theta\,t-\frac12gt^2.
+\end{align}
+La componente orizzontale è uniforme, quella verticale uniformemente accelerata: sono due aspetti simultanei dello stesso moto.
+
+\subsection{Dalle equazioni parametriche alla parabola}
+Se $v_{0x}\ne0$, dalla prima equazione si ricava $t=(x-x_0)/v_{0x}$. Sostituendo nella seconda,
+\begin{equation}
+y(x)=y_0+\frac{v_{0y}}{v_{0x}}(x-x_0)
+-\frac{g}{2v_{0x}^2}(x-x_0)^2.
+\end{equation}
+Ponendo l'origine nel punto di lancio,
+\begin{equation}
+y(x)=x\tan\theta-\frac{g}{2v_0^2\cos^2\theta}\,x^2.
+\label{c07:parabola}
+\end{equation}
+È una parabola con concavità verso il basso. Per un lancio verticale, invece, non si può dividere per $v_{0x}=0$: la traiettoria è una retta verticale e vanno usate le equazioni parametriche.
+
+\bookfigure{\input{figures/ch07_fig01}}{La traiettoria parabolica è simmetrica rispetto alla verticale passante per il vertice quando partenza e arrivo sono alla stessa quota.}
+
+\subsection{Tempo di volo, gittata e altezza massima}
+Per un lancio verso l'alto con ritorno alla quota di partenza, $0<\theta<\pi/2$, la condizione $y(t_f)=y_0$ fornisce
+\begin{equation}
+t_f\left(v_0\sin\theta-\frac12gt_f\right)=0.
+\end{equation}
+Scartata la radice iniziale $t_f=0$,
+\begin{equation}
+t_f=\frac{2v_0\sin\theta}{g},\qquad
+D=v_0\cos\theta\,t_f=\frac{v_0^2}{g}\sin(2\theta).
+\end{equation}
+A velocità iniziale fissata, $\sin(2\theta)\le1$, perciò
+\begin{equation}
+\theta_{\mathrm{ott}}=45^\circ,\qquad D_{\max}=\frac{v_0^2}{g}.
+\end{equation}
+Questa formula richiede quote iniziale e finale uguali. Con un dislivello, il tempo di impatto cambia e l'alzo di massima gittata non è in generale $45^\circ$.
+
+Al vertice si annulla soltanto $v_y$, mentre $v_x$ resta invariata:
+\begin{equation}
+t_{\mathrm{apice}}=\frac{v_{0y}}g=\frac{t_f}2,\qquad
+h_{\max}-y_0=\frac{v_{0y}^2}{2g}
+=\frac{v_0^2\sin^2\theta}{2g}.
+\end{equation}
+La relazione inversa $v_{0y}=\sqrt{2g(h_{\max}-y_0)}$ restituisce la componente verticale necessaria per raggiungere una data altezza.
+
+\begin{esempioteoria}{La nave e la fortezza}
+\label{reg:coastal-battery}
+Una nave può colpire fino a $2\,\mathrm{km}$ quando spara verso un bersaglio alla sua stessa quota. Vorremmo collocare una fortezza così in alto che non possa raggiungerla neppure avvicinandosi alla base della rupe. A quale altezza dobbiamo salire?
+
+\textbf{Svolgimento.} Indichiamo con $D_I=2\,\mathrm{km}$ la gittata massima in piano. Dalla relazione già trovata,
+\begin{equation}
+v_0^2=gD_I.
+\end{equation}
+Nessun colpo può salire più in alto di un tiro verticale con la stessa velocità iniziale:
+\begin{equation}
+h_{\mathrm{vert}}=\frac{v_0^2}{2g}=\frac{D_I}2=1\,\mathrm{km}.
+\end{equation}
+Una quota strettamente maggiore di $1\,\mathrm{km}$ rende la postazione irraggiungibile nel modello ideale. A $1\,\mathrm{km}$ il proiettile può ancora raggiungerla con velocità verticale nulla: l'uguaglianza è una soglia, non un margine.
+
+\bookfigure{\input{figures/ch07_fig02}}{La quota massima raggiungibile dalla nave dipende dalla componente verticale della velocità iniziale.}
+\end{esempioteoria}
+
+Il confronto cambia se si chiede che i cannoni del fortino, pur meno potenti, possano colpire la nave da una distanza maggiore di quella da cui la nave può rispondere. Il caso di gittata in piano dei difensori pari a $D_I/2$ è sviluppato più avanti, nella sezione sul fortino e la nave.
+
+\section{Gittata con dislivello: il fortino e la nave}
+\label{reg:fortino}
+\label{c08:fortino}
+Le navi avversarie hanno cannoni che arrivano a $2\,\mathrm{km}$; i nostri, in mare, colpiscono soltanto fino a $1\,\mathrm{km}$. Siamo in svantaggio. Decidiamo allora di portare i cannoni su un'altura a picco sul mare: riusciremo a compensare la gittata più corta sfruttando il dislivello?
+
+Cerchiamo l'altezza $h$ alla quale il nostro fortino può colpire la nave almeno dalla stessa distanza da cui essa può colpire noi. Indichiamo con $D=2\,\mathrm{km}$ la gittata in piano dei cannoni nemici; quella dei difensori è $D/2$.
+Questo obiettivo differisce dall'irraggiungibilità assoluta: qui si confrontano due distanze di tiro, mentre nell'esempio della batteria costiera si cercava una quota superiore alla massima altezza raggiungibile da qualunque colpo nemico.
+
+Indichiamo con $V_0$ la velocità iniziale dei colpi del fortino e con $v_0$ quella dei colpi della nave. Dalla gittata in piano,
+\begin{equation}
+\frac{V_0^2}{g}=\frac D2,\qquad \frac{v_0^2}{g}=D.
+\end{equation}
+Poniamo l'origine sulla scogliera, alla quota di arrivo, con $x$ verso il largo e $y$ verso l'alto. Il colpo del fortino parte da $(0,h)$ con alzo $\alpha$:
+\begin{equation}
+x(t)=V_0\cos\alpha\,t,\qquad
+y(t)=h+V_0\sin\alpha\,t-\frac12gt^2.
+\end{equation}
+
+\bookfigure{\input{figures/ch07_fig03}}{La variazione di quota è $-h$ dal fortino alla nave (linea continua) e $+h$ dalla nave al fortino (linea tratteggiata).}
+
+\subsection{Massimizzare la distanza senza derivare l'alzo}
+Nel punto di arrivo sulla nave si ha $y=0$. Eliminando $t$ si ottiene
+\begin{equation}
+0=h+x\tan\alpha-\frac{gx^2}{2V_0^2\cos^2\alpha}.
+\end{equation}
+Con $u=\tan\alpha$ e $1/\cos^2\alpha=1+u^2$,
+\begin{equation}
+-\frac{gx^2}{2V_0^2}u^2+xu+
+\left(h-\frac{gx^2}{2V_0^2}\right)=0.
+\end{equation}
+Per raggiungere una data distanza $x>0$ deve esistere almeno un alzo reale: il discriminante rispetto a $u$ deve essere non negativo. Alla massima distanza la coppia di alzi possibili si riduce a un unico valore, perciò $\Delta=0$:
+\begin{align}
+\Delta&=x^2+\frac{2gx^2}{V_0^2}
+\left(h-\frac{gx^2}{2V_0^2}\right)\\
+&=x^2\left(1+\frac{2gh}{V_0^2}-\frac{g^2x^2}{V_0^4}\right)=0.
+\end{align}
+Scartata la soluzione $x=0$, si ricava
+\begin{equation}
+x_{\max,F}^2=\frac{V_0^4}{g^2}+\frac{2hV_0^2}{g}
+=\frac{D^2}{4}+hD,
+\qquad x_{\max,F}=\sqrt{\frac{D^2}{4}+hD}.
+\end{equation}
+Il metodo del discriminante cerca il confine della regione raggiungibile, anziché massimizzare direttamente una formula di gittata dipendente dall'angolo.
+
+\subsection{Il tiro della nave verso una quota superiore}
+Per il colpo nemico il punto di arrivo è $h$ più in alto del punto di partenza. Applicando la stessa relazione con dislivello iniziale $-h$ e con $v_0^2/g=D$,
+\begin{equation}
+x_{\max,N}=\sqrt{D^2-2hD}.
+\end{equation}
+Questa espressione descrive un bersaglio raggiungibile soltanto per $0\le h\le D/2$. Se $h>D/2$, il fortino è oltre la massima altezza raggiungibile dalla nave; al limite $h=D/2$ rimane possibile soltanto il tiro verticale.
+
+La soglia di parità delle distanze si ottiene eguagliando i quadrati:
+\begin{equation}
+\frac{D^2}{4}+hD=D^2-2hD,
+\qquad 3hD=\frac{3D^2}{4},\qquad h=\frac D4.
+\end{equation}
+Con $D=2000\,\mathrm m$,
+\begin{equation}
+h=500\,\mathrm m,\qquad
+x_{\max,F}=x_{\max,N}=\frac D{\sqrt2}\simeq1414\,\mathrm m.
+\end{equation}
+A $500\,\mathrm m$ le gittate verso il bersaglio sono uguali; per avere un vantaggio di distanza strettamente positivo occorre $h>500\,\mathrm m$. Questa quota è inferiore a quella necessaria per rendere il fortino assolutamente irraggiungibile.
+
+\section[Un tiro veloce: calcio e pallavolo]{Un tiro veloce: calcio e pallavolo}
+\label{reg:two-heights}
+\label{reg:projectile-obstacles}
+Una punizione viene battuta a $30\,\mathrm m$ dalla porta, con la barriera a metà strada. La barriera è alta $1{,}80\,\mathrm m$ e la traversa $2{,}40\,\mathrm m$. Come scegliere il calcio perché il pallone oltrepassi gli uomini in barriera ed entri in porta nel minor tempo possibile? Il tiro limite sfiora la sommità della barriera e arriva subito sotto la traversa: non gli chiediamo di scendere fino al terreno sulla linea di porta, perché ciò richiederebbe più tempo.
+
+Mettiamo l'origine nel punto di battuta e traduciamo la scena in geometria. La barriera si trova in $(D,h_1)$, la traversa in $(2D,h_2)$; i dati del calcio sono $D=15\,\mathrm m$, $h_1=1{,}80\,\mathrm m$ e $h_2=2{,}40\,\mathrm m$. Svolgiamo il conto con questi simboli, così sarà semplice cambiare le altezze.
+La stessa domanda si può raccontare con una battuta nella pallavolo: il pallone parte dalla mano del giocatore a $2{,}5\,\mathrm m$, deve superare una rete alta $2{,}4\,\mathrm m$ e ricadere nel campo avversario. Cambiano le quote di partenza e di arrivo; il ragionamento è lo stesso. Svolgiamo una sola volta il problema, nell'ambientazione calcistica.
+
+Con $v_{0x}>0$,
+\begin{equation}
+x(t)=v_{0x}t,\qquad y(t)=v_{0y}t-\frac12gt^2.
+\end{equation}
+
+\bookfigure{\input{figures/ch07_fig04}}{Due ambientazioni dello stesso problema, con il vincolo intermedio a metà del percorso: barriera e traversa nel calcio, rete e punto di caduta nella pallavolo.}
+
+Le quattro condizioni sono
+\begin{equation}
+\begin{cases}
+v_{0x}t_1=D,\\
+v_{0x}t_2=2D,\\
+v_{0y}t_1-\frac12gt_1^2=h_1,\\
+v_{0y}t_2-\frac12gt_2^2=h_2.
+\end{cases}
+\end{equation}
+Le prime due implicano $t_2=2t_1$. Sostituendo nelle ultime,
+\begin{equation}
+h_1=\frac12v_{0y}t_2-\frac18gt_2^2,\qquad
+h_2=v_{0y}t_2-\frac12gt_2^2.
+\end{equation}
+Moltiplicando la prima per due e sottraendo la seconda si elimina $v_{0y}$:
+\begin{equation}
+2h_1-h_2=\frac14gt_2^2,
+\qquad
+ t_2=2\sqrt{\frac{2h_1-h_2}{g}},\qquad t_1=\frac{t_2}{2}.
+\end{equation}
+Occorre $2h_1>h_2$ per un tempo finito e positivo. Questa è davvero la soglia di tempo minimo: per un tiro qualsiasi che superi la barriera e resti sotto la traversa, le quote effettive $Y_1\ge h_1$ e $Y_2\le h_2$ soddisfano
+\begin{equation}
+\frac{g t_2^2}{4}=2Y_1-Y_2\ge 2h_1-h_2.
+\end{equation}
+L'uguaglianza si ottiene ai bordi e dà il minimo nel modello con
+disuguaglianze inclusive. Con margini strettamente positivi il tempo può
+avvicinarsi a questo limite senza raggiungerlo. Nel caso limite le
+componenti iniziali sono
+\begin{equation}
+v_{0x}=\frac{2D}{t_2},\qquad
+v_{0y}=\frac{4h_1-h_2}{t_2},\qquad
+\tan\alpha=\frac{4h_1-h_2}{2D}.
+\end{equation}
+Questi ultimi passaggi completano la determinazione dei dati iniziali a partire dai due vincoli. Se si richiede che il colpo sia discendente al secondo punto, bisogna controllare anche
+\begin{equation}
+v_y(t_2)=v_{0y}-gt_2=\frac{3h_2-4h_1}{t_2}<0,
+\quad\text{ossia}\quad 3h_2<4h_1.
+\end{equation}
+Il caso di passaggio esatto ai bordi non va confuso con un insieme di disuguaglianze: per superare una barriera e rimanere sotto una traversa occorre verificare separatamente i relativi margini e le dimensioni del proiettile, qui idealizzato come punto materiale.
+
+Nell'ambientazione pallavolistica si misurano le quote dal punto di battuta: la rete è a $h_1=2{,}4-2{,}5=-0{,}1\,\mathrm m$, il punto di caduta a $h_2=0-2{,}5=-2{,}5\,\mathrm m$. Se la rete è a metà del percorso, le formule appena trovate si riusano direttamente. Per distanze $d_1$ e $d_2$ diverse cambia soltanto il rapporto fra i due tempi nelle equazioni orizzontali: il metodo resta lo stesso.
+
+\section{Il ranger e la scimmia}
+\label{reg:falling-target}
+Una scimmia molto malata è appesa al ramo di un albero. Per poterla curare, un ranger vuole addormentarla con un dardo narcotizzante e si apposta sdraiato dietro un cespuglio. Al rumore dello sparo, però, la scimmia si spaventa e lascia il ramo. Il ranger deve mirare più in alto, più in basso oppure direttamente verso di lei?
+
+Idealizziamo il dardo come lanciato da terra e la propagazione del suono come istantanea: sparo e rilascio avvengono insieme. La velocità del dardo non è nota, ma è sufficiente a raggiungere la scimmia prima che tocchi il suolo. Poniamo il ranger nell'origine e la posizione iniziale della scimmia in $(D,h)$. Dardo e scimmia hanno la stessa accelerazione gravitazionale; trascuriamo l'aria.
+Le leggi orarie sono
+\begin{align}
+x_P(t)&=v_{0x}t,&y_P(t)&=v_{0y}t-\frac12gt^2,\\
+x_B(t)&=D,&y_B(t)&=h-\frac12gt^2.
+\end{align}
+
+\Needspace{30\baselineskip}
+\bookfigure{\input{figures/ch07_fig05}}{La caduta abbassa nello stesso modo proiettile e bersaglio rispetto alla linea di mira iniziale.}
+
+All'incontro $t^*>0$ le coordinate devono coincidere:
+\begin{equation}
+v_{0x}t^*=D,\qquad
+v_{0y}t^*-\frac12g(t^*)^2=h-\frac12g(t^*)^2.
+\end{equation}
+I termini gravitazionali si cancellano, quindi $v_{0y}t^*=h$. Dividendo membro a membro,
+\begin{equation}
+\frac{v_{0y}}{v_{0x}}=\frac hD,\qquad
+\tan\alpha=\frac hD.
+\end{equation}
+Bisogna mirare direttamente alla scimmia, nella sua posizione iniziale. Durante il volo la gravità abbassa entrambi della stessa quantità rispetto alla linea di mira. Il risultato non dipende dal modulo $v_0$, purché l'incontro avvenga prima che la scimmia tocchi terra. Poiché
+\begin{equation}
+t^*=\frac{\sqrt{D^2+h^2}}{v_0},\qquad
+t_{\mathrm{suolo}}=\sqrt{\frac{2h}{g}},
+\end{equation}
+per un incontro strettamente sopra il suolo serve
+\begin{equation}
+v_0>\sqrt{\frac{g(D^2+h^2)}{2h}}\qquad(h>0).
+\end{equation}
+La spiegazione si legge anche nel riferimento relativo: la differenza fra le accelerazioni è nulla, quindi il moto relativo è rettilineo uniforme diretto verso la posizione iniziale del bersaglio.

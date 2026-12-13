@@ -1,0 +1,17 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[line cap=round]
+\coordinate (O) at (0,0);
+\coordinate (P) at (40:1.12);
+\draw[booknavy] (O) circle (1.12);
+\draw[booknavy!75] (O)--(P) node[pos=.55,below right,inner sep=2pt] {$r$};
+\draw[->,thick,bookteal] (P)--++(130:1.06) node[above left] {$\vec v$};
+\draw[->,thick,bookterra] (204:1.38)
+ arc[start angle=204,end angle=265,radius=1.38]
+ node[midway,below left,inner sep=2pt] {$\omega$};
+\node[booknavy,fill=white,inner sep=0pt] at (O) {$\odot$};
+\fill[booknavy] (P) circle (1.6pt);
+\node[booknavy,right] at (P) {$P$};
+\end{tikzpicture}%
+\end{document}

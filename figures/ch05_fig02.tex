@@ -1,0 +1,12 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,x=1.35cm,y=.68cm]
+\draw[->] (0,0)--(4.8,0) node[right] {$t$};\draw[->] (0,0)--(0,5.2) node[above] {$x$};
+\draw[very thick,blue!70!black,domain=0:4,samples=80] plot(\x,{2*\x-.25*\x*\x});
+\draw[very thick,orange!85!black] (0,1)--(4.2,5.2) node[above right] {$x_G$};
+\draw[dashed] (2,0) node[below] {$t^*$}--(2,3);\fill (2,3) circle (2pt);
+\node[left] at (0,1) {$x_G^0$};\node[right,blue!70!black] at (4,4) {$x_A$};
+\node[align=left] at (3.2,1.2) {contatto limite:\ $v_A(t^*)=v_G$};
+\end{tikzpicture}%
+\end{document}

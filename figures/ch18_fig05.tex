@@ -1,0 +1,29 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},x=1cm,y=1cm]
+\draw[thick,booknavy] (.1,0)--(5,0)--(5,-3.8);
+\draw[->,booknavy] (.1,-.5)--(.1,1.2) node[above] {$y$};
+\draw[very thick,bookterra] (1,0)--(5,0);
+\draw[very thick,bookteal] (5,0)--(5,-3);
+\foreach \x in {1.1,1.35,...,4.9}{\draw[bookterra] (\x,0) ellipse (.09 and .05);}
+\foreach \y in {-.1,-.35,...,-2.9}{\draw[bookteal] (5,\y) ellipse (.05 and .09);}
+\draw[<->,booknavy] (1,.65)--(5,.65) node[midway,fill=white,inner sep=1pt] {$\ell-d$};
+\draw[<->,booknavy] (5.55,0)--(5.55,-3) node[midway,right] {$d$};
+\draw[densely dashed,booknavy!45] (5,-1.5)--(5.5,-1.5);
+\fill[bookterra] (3,0) circle (2.5pt) node[above] {$C_1$};
+\fill[bookteal] (5,-1.5) circle (2.5pt) node[left] {$C_2$};
+\draw[densely dashed,booknavy!45] (3,0)--(5,-1.5);
+% Le lunghezze schematiche 4 e 3 danno masse nel rapporto 4:3.
+\coordinate (G) at ({(4*3+3*5)/7},{-4.5/7});
+\fill[booknavy] (G) circle (2.5pt) node[below left] {CM};
+\node[booknavy,anchor=west] at (6.2,.5) {$h=0$};
+\node[bookterra,anchor=west] at (6.2,-.2) {$m_{\mathrm{sup}}=\lambda(\ell-d)$};
+\node[bookteal,anchor=west] at (6.2,-.85) {$m_{\mathrm{inf}}=\lambda d$};
+\node[bookteal,anchor=west] at (6.2,-1.5) {$y_{C_2}=-d/2$};
+\node[booknavy,anchor=west] at (6.2,-2.3) {$y_{\rm CM}=-d^2/(2\ell)$};
+\node[booknavy,anchor=west] at (6.2,-3) {$\lambda=m/\ell$};
+\draw[->,very thick,booknavy] (4.3,.25)--(4.9,.25) node[midway,above] {$v$};
+\draw[->,very thick,booknavy] (5,-3.1)--(5,-3.7) node[right] {$v$};
+\end{tikzpicture}%
+\end{document}

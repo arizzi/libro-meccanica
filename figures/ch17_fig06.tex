@@ -1,0 +1,42 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,x=.95cm,y=.95cm]
+% Geometria e forza applicata alla slitta.
+\coordinate (O) at (0,4);
+\coordinate (B) at ({3*tan(30)},1);
+\filldraw[thick,draw=booknavy,fill=booklight] (-1,.4) rectangle (4.5,.65);
+\draw[very thick,booknavy!35] (-1.1,.37)--(4.6,.37);
+\node[booknavy,below] at (3.9,.35) {slitta};
+\draw[thick,booknavy] (-.7,4)--(3.1,4);
+\foreach \x in {-.6,-.3,0,.3,.6,.9,1.2,1.5,1.8,2.1,2.4,2.7,3}{\draw[booknavy!45] (\x,4)--++(.15,.15);}
+\fill[booknavy] (O) circle (2pt) node[above left] {$O$ fisso};
+\draw[densely dashed,booknavy!40] (-.32,.65) rectangle (.32,1.35);
+\draw[densely dashed,booknavy!40] (O)--(0,1);
+\draw[<->,booknavy!70] (-.65,1)--(-.65,4) node[midway,left] {$\ell_0$};
+\draw[decorate,decoration={coil,aspect=.5,segment length=4pt,amplitude=3pt},thick,booknavy] (O)--(B);
+\filldraw[draw=bookteal,fill=booklight,thick] ({3*tan(30)-.35},.65) rectangle ({3*tan(30)+.35},1.35);
+\node[bookteal] at (B) {$m$};
+\draw[booknavy] (0,3.05) arc[start angle=270,end angle=300,radius=.95];
+\node[booknavy] at (.28,2.7) {$30^\circ$};
+\draw[->,very thick,bookterra] (4.5,.53)--(5.9,.53) node[midway,above] {$\vec F_{\rm est}$};
+\draw[->,booknavy] (3.4,2.55)--(4.9,2.55) node[midway,above] {moto lento};
+\draw[<->,booknavy!65] (0,-.25)--({3*tan(30)},-.25) node[midway,below] {$\Delta x$};
+% Diagrammi distinti: un colore per ciascun corpo.
+\node[bookteal] at (8.1,4.65) {forze sul blocco};
+\coordinate (Q) at (8.1,2.8);
+\fill[bookteal] (Q) circle (2pt);
+\draw[->,very thick,bookteal] (Q)--++(-.57,.99) node[above left] {$\vec F_{\rm el}$};
+\draw[->,very thick,bookteal] (Q)--++(0,.95) node[right] {$\vec N$};
+\draw[->,very thick,bookteal] (Q)--++(1.12,0) node[right] {$\vec F_A$};
+\draw[->,very thick,bookteal] (Q)--++(0,-1.0) node[right] {$m\vec g$};
+\node[bookterra] at (8.1,1.2) {forze sulla slitta};
+\coordinate (S) at (8.1,0);
+\filldraw[draw=bookterra,fill=bookterra!7] (7.7,-.12) rectangle (8.5,.12);
+\draw[->,very thick,bookterra] (8.5,0)--(9.85,0) node[right] {$\vec F_{\rm est}$};
+\draw[->,very thick,bookterra] (7.7,0)--(6.55,0) node[left] {$-\vec F_A$};
+\draw[->,very thick,bookterra] (7.88,-.12)--(7.88,-.95) node[below left] {$-\vec N$};
+\draw[->,very thick,bookterra] (8.35,-.12)--(8.35,-1.28) node[below right] {$\vec P_s$};
+\draw[->,very thick,bookterra] (S)--(8.1,.87) node[midway,left] {$\vec N_p$};
+\end{tikzpicture}%
+\end{document}

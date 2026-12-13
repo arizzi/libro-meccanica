@@ -1,0 +1,10 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.95]
+\draw[->] (-.3,0)--(5,0) node[right] {$x$};\draw[->] (0,-.3)--(0,3.6) node[above] {$y$};
+\draw[very thick,blue!65!black,->] (0,0)--(3.8,2.5) node[midway,above left] {$\vec a$};
+\draw[thick,->] (0,0)--(3.8,0) node[midway,below] {$a_x\hat i$};\draw[thick,->] (3.8,0)--(3.8,2.5) node[midway,right] {$a_y\hat j$};
+\draw[dotted] (3.8,2.5)--(0,2.5);\draw[very thick,->] (0,-.6)--(1,-.6) node[midway,below] {$\hat i$};\draw[very thick,->] (-.7,0)--(-.7,1) node[midway,left] {$\hat j$};
+\end{tikzpicture}%
+\end{document}

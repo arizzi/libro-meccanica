@@ -1,0 +1,27 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1.28cm]
+\begin{scope}
+  \coordinate (C) at (3.45,0);
+  \draw[->,booknavy] (.15,0)--(4.05,0) node[right] {$x$};
+  \draw[->,booknavy] (C)--++(0,1.17) node[above] {$y$};
+  \fill[bookterra] (.72,0) circle (2.4pt) node[below=4pt] {$m_1$};
+  \fill[bookteal] (C) circle (2.4pt) node[below=4pt] {$m_2$};
+  \draw[->,very thick,bookterra] (.82,0)--(2.82,0) node[midway,above] {$\vec v_0$};
+  \node[bookteal,align=center] at (2.57,.82) {$\vec v_{2,i}=\vec 0$};
+  \node[booknavy] at (2,-1.62) {Prima dell'urto};
+\end{scope}
+\begin{scope}[xshift=5.1cm]
+  \coordinate (C) at (1.05,0);
+  \draw[->,booknavy] (.2,0)--(3.84,0) node[right] {$x$};
+  \draw[->,booknavy] (1.05,-1.1)--(1.05,1.17) node[above] {$y$};
+  \draw[->,very thick,bookterra] (C)--(2.33,-.75)
+    node[right] {$\vec v_1$};
+  \draw[->,very thick,bookteal] (C)--(1.77,.75)
+    node[right] {$\vec v_2$};
+  \fill[booknavy] (C) circle (1.7pt);
+  \node[booknavy] at (2,-1.62) {Dopo l'urto};
+\end{scope}
+\end{tikzpicture}%
+\end{document}

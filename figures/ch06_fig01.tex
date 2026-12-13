@@ -1,0 +1,14 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=1.05]
+\draw[->] (-2.4,0)--(3,0) node[right] {$x$};\draw[->] (0,-2.3)--(0,2.7) node[above] {$y$};
+\draw[thick] (0,0) circle (1.8);\coordinate(P) at (50:1.8);
+\draw[->,very thick,blue!70!black] (0,0)--(P) node[midway,above left] {$R\hat\rho$};
+\draw[->,very thick,orange!85!black] (P)--++(140:1.2) node[above left] {$\hat\theta$};
+\draw[->,thick,blue!70!black] (P)--++(50:.9) node[right] {$\hat\rho$};
+\draw[->] (.65,0) arc(0:50:.65) node[midway,right] {$\theta$};
+\draw[line width=1.6pt,orange!85!black] (1.8,0) arc(0:50:1.8);
+\node[right] at (25:2.05) {$s=R\theta$};\fill (P) circle (2pt) node[below right] {$P$};\node[below left] at (0,0) {$O$};
+\end{tikzpicture}%
+\end{document}

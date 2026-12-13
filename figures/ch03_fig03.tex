@@ -1,0 +1,8 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex]
+\foreach \yy/\len/\lab in {0/2/{\vec a},-1/4/{2\vec a},-2/-2/{-\vec a}} {
+\draw[dotted] (-2.5,\yy)--(4.6,\yy);\fill (0,\yy) circle(1.5pt);\draw[very thick,blue!65!black,->] (0,\yy)--(\len,\yy) node[midway,above] {$\lab$};}
+\end{tikzpicture}%
+\end{document}

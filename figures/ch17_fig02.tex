@@ -1,0 +1,27 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,x=1.2cm,y=1.2cm]
+\coordinate (Q) at (2.8,1.8);
+\fill[booklight!45] (Q) ellipse (2.4 and 1.45);
+\draw[booknavy,thick] (Q) ellipse (2.4 and 1.45);
+\draw[booknavy,thick] (Q) ellipse (1.5 and .9);
+\draw[booknavy,thick] (Q) ellipse (.72 and .43);
+\draw[->,booknavy] (.15,0)--(5.7,0) node[right] {$x$};
+\draw[->,booknavy] (.15,0)--(.15,3.55) node[above] {$y$};
+\node[booknavy,fill=white,inner sep=1pt] at (2.8,1.8) {$U=-10$};
+\node[booknavy,fill=white,inner sep=1pt] at (1.45,1.43) {$U=-5$};
+\node[booknavy,fill=white,inner sep=1pt] at (.92,.83) {$U=-2$};
+% P=(a cos t,b sin t) sulla curva centrale; normale ~(cos t/a,sin t/b).
+\coordinate (P) at ({2.8+1.5*cos(40)},{1.8+.9*sin(40)});
+\draw[densely dashed,booknavy!45] ($(P)+(-.57,.407)$)--($(P)+(.57,-.407)$);
+\draw[booknavy!65] ($(P)+(.163,-.116)$)--($(P)+(.279,.047)$)--($(P)+(.116,.163)$);
+\draw[->,very thick,bookterra] (P)--++(.64,.895) node[above right] {$\nabla U$};
+\draw[->,very thick,bookteal] (P)--++(-.64,-.895);
+\fill[booknavy] (P) circle (1.8pt);
+\node[booknavy] at (3.65,2.85) {$P$};
+\node[bookterra,anchor=west,align=left] at (5.65,2.95) {$U$ cresce\\verso l'esterno};
+\node[bookteal,anchor=west,align=left] at (5.65,1.65) {$\vec F=-\nabla U$\\verso $U$ minore};
+\node[booknavy,anchor=west,align=left] at (5.65,.45) {entrambi normali\\alle equipotenziali};
+\end{tikzpicture}%
+\end{document}

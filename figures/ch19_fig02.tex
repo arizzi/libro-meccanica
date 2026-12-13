@@ -1,0 +1,15 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\path[use as bounding box] (0,-1.06) rectangle (7.6,1.06);
+\coordinate (M1) at (1.64,0);
+\coordinate (M2) at (5.53,0);
+\draw[->,booknavy] (.15,0)--(7.22,0) node[right] {$x$};
+\draw[->,very thick,bookterra] (M1)--(3.28,0)
+  node[midway,below=7pt] {$v_{0x}>0$};
+\fill[bookterra] (M1) circle (2.7pt) node[above=8pt] {$m_1$};
+\fill[bookteal] (M2) circle (2.7pt) node[above=8pt] {$m_2$};
+\node[bookteal,below=7pt] at (M2) {fermo};
+\end{tikzpicture}%
+\end{document}

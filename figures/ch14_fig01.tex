@@ -1,0 +1,17 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.88]
+\fill[booklight] (0,0)--(0,3.464102)--(6,0)--cycle;\draw[thick,booknavy] (0,0)--(0,3.464102)--(6,0)--cycle;
+\draw[line width=1.5pt,booknavy] (-.5,-.08)--(7,-.08);
+\foreach \x in {0,.5,...,6.5}{\draw[booknavy!35] (\x,-.1)--++(-.2,-.2);}
+\node at (1.6,.7) {$M$};
+\begin{scope}[shift={(2.2,2.193931)},rotate=-30]
+\draw[draw=booknavy,fill=bookgold!65,thick] (-.36,0) rectangle (.36,.55);\node at (0,.275) {$m$};
+\end{scope}
+\draw[booknavy] (5,0) arc (180:150:1);\node at (4.77,.27) {$\alpha$};
+\draw[->,very thick,bookteal] (3,.7)--(1.9,.7) node[midway,above] {$\vec a_M$};
+\draw[->,very thick,bookterra] (3.1,2.3)--(4.42,1.537898) node[right] {$\vec a_{m/M}$};
+\draw[->,booknavy!65] (-.2,-.75)--(-1.1,-.75) node[left] {$x$};
+\end{tikzpicture}%
+\end{document}

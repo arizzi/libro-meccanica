@@ -1,0 +1,10 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.95]
+\draw[->] (-.4,0)--(5,0) node[right] {$x$};\draw[->] (0,-.4)--(0,3.5) node[above] {$y$};
+\draw[very thick,blue!65!black,->] (0,0)--(3.8,2.5) node[midway,above left] {$\vec r$};
+\draw[dashed] (3.8,0) node[below] {$r_x$}--(3.8,2.5)--(0,2.5) node[left] {$r_y$};
+\fill (3.8,2.5) circle(2pt) node[above right] {$P$};\node[below left] at (0,0) {$O$};
+\end{tikzpicture}%
+\end{document}

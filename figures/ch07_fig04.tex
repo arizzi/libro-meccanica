@@ -1,0 +1,191 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[
+    scale=.88,
+    x={(1cm,0cm)},
+    y={(0.45cm,0.32cm)},
+    z={(0cm,1cm)},
+    >=Stealth,
+    dim/.style={<->, sportsSlate, semithick},
+    guide/.style={dotted, sportsSlate!70, thin},
+    traj/.style={sportsPetrol, very thick}
+]
+\definecolor{sportsPetrol}{HTML}{006D77}
+\definecolor{sportsCoral}{HTML}{C85A32}
+\definecolor{sportsSlate}{HTML}{2B3A42}
+\definecolor{sportsSkin}{HTML}{F2CBB0}
+\definecolor{sportsPitch}{HTML}{EAF2EE}
+\definecolor{sportsFreezone}{HTML}{ECE8E0}
+\definecolor{sportsCourt}{HTML}{F7EBDC}
+
+% ==========================================
+% 1. CALCIO
+% ==========================================
+\begin{scope}[shift={(0,0)}]
+    \node[anchor=west, font=\bfseries\large, sportsSlate] at (-1.2, 0, 3.6) {Calcio};
+
+    % Terreno di gioco in prospettiva
+    \fill[sportsPitch] (-1.5,-2.2,0) -- (11.2,-2.2,0) -- (11.2,2.2,0) -- (-1.5,2.2,0) -- cycle;
+    \draw[sportsSlate!30, thin] (-1.5,-2.2,0) -- (11.2,-2.2,0) -- (11.2,2.2,0) -- (-1.5,2.2,0) -- cycle;
+    \draw[white, very thick] (9.0,-2.2,0) -- (9.0,2.2,0);
+
+    % Asse x sul piano della traiettoria (y = 0)
+    \draw[->, sportsSlate!70, thin] (-0.8,0,0) -- (10.9,0,0) node[right, font=\itshape] {$x$};
+
+    % Calciatore (ombra in 3D, corpo nel piano frontale)
+    \fill[sportsSlate!20] (-0.55,0,0) ellipse [x radius=0.42, y radius=0.18];
+    \begin{scope}[shift={(-0.55,0,0)}, x={(1cm,0cm)}, y={(0cm,1cm)}]
+        % Gamba d'appoggio e gamba che calcia
+        \draw[sportsSlate, line width=2.4pt, line cap=round] (-0.06,0) -- (-0.02,0.48);
+        \draw[sportsSlate, line width=2.4pt, line cap=round, line join=round] (0.02,0.48) -- (0.20,0.34) -- (0.36,0.12);
+        % Braccia
+        \draw[sportsSkin, line width=2pt, line cap=round] (-0.06,0.88) -- (-0.28,0.68);
+        \draw[sportsSkin, line width=2pt, line cap=round] (0.08,0.88) -- (0.28,1.04);
+        % Busto
+        \fill[sportsPetrol, rounded corners=1.5pt] (-0.11,0.46) rectangle (0.11,0.95);
+        % Testa tonda con capelli
+        \fill[sportsSkin] (0.04,1.12) circle (0.125);
+        \fill[sportsSlate] (0.04,1.12) ++(15:0.125) arc (15:175:0.125) -- cycle;
+    \end{scope}
+
+    % Pallone alla partenza (cerchio frontale)
+    \begin{scope}[shift={(0,0,0.09)}, x={(1cm,0cm)}, y={(0cm,1cm)}]
+        \fill[white] (0,0) circle (0.09);
+        \draw[sportsSlate, thick] (0,0) circle (0.09);
+    \end{scope}
+
+    % Barriera di 4 difensori disposti lungo y (in profondità)
+    \foreach \yy in {-1.4, -0.9333333333, -0.4666666667, 0}{
+        \fill[sportsSlate!25] (4.5,\yy,0) ellipse [x radius=0.22, y radius=0.12];
+        \begin{scope}[shift={(4.5,\yy,0)}, x={(1cm,0cm)}, y={(0cm,1cm)}, yscale={1.8/1.84}]
+            % Gambe
+            \fill[sportsSkin] (-0.10,0) rectangle (-0.02,0.74);
+            \fill[sportsSkin] (0.02,0) rectangle (0.10,0.74);
+            % Pantaloncini e maglia
+            \fill[sportsSlate] (-0.13,0.70) rectangle (0.13,0.96);
+            \fill[sportsPetrol, rounded corners=1pt] (-0.15,0.96) rectangle (0.15,1.56);
+            % Braccia
+            \draw[sportsSkin, line width=1.8pt, line cap=round] (-0.14,1.48) -- (-0.18,1.10);
+            \draw[sportsSkin, line width=1.8pt, line cap=round] (0.14,1.48) -- (0.18,1.10);
+            % Testa tonda con capelli
+            \fill[sportsSkin] (0,1.72) circle (0.12);
+            \fill[sportsSlate] (0,1.72) ++(15:0.12) arc (15:165:0.12) -- cycle;
+        \end{scope}
+    }
+
+    % Porta 3D
+    \foreach \i in {0,...,8}{
+        \pgfmathsetmacro{\yy}{-1.6 + 0.4*\i}
+        \draw[sportsPetrol!45, thin] (9.0,\yy,2.40) -- (10.2,\yy,2.40) -- (10.2,\yy,0);
+    }
+    \foreach \i in {0,...,6}{
+        \pgfmathsetmacro{\zz}{0.4*\i}
+        \draw[sportsPetrol!45, thin] (9.0,-1.6,\zz) -- (10.2,-1.6,\zz) -- (10.2,1.6,\zz) -- (9.0,1.6,\zz);
+    }
+    \draw[sportsSlate, line width=2pt] (9.0,-1.6,0) -- (9.0,-1.6,2.40) -- (9.0,1.6,2.40) -- (9.0,1.6,0);
+    \draw[sportsSlate!60, thick] (10.2,-1.6,0) -- (10.2,-1.6,2.40) -- (10.2,1.6,2.40) -- (10.2,1.6,0);
+    \draw[sportsSlate!60, thick] (9.0,-1.6,2.40) -- (10.2,-1.6,2.40);
+    \draw[sportsSlate!60, thick] (9.0,1.6,2.40) -- (10.2,1.6,2.40);
+
+    % Traiettoria
+    \draw[traj] plot[domain=0:9, samples=60] (\x, 0, {((4*1.8-2.4)/(2*4.5))*\x + ((2.4-2*1.8)/(2*4.5^2))*\x^2});
+    \draw[sportsSlate!30, dashed, thin] (0,0,0) -- (9,0,0);
+
+    \fill[sportsCoral] (4.5,0,1.80) circle (2pt) node[above left=2pt, sportsCoral] {$t_1$};
+    \fill[sportsCoral] (9.0,0,2.40) circle (2pt) node[above left=2pt, sportsCoral] {$t_2$};
+
+    \draw[guide] (4.5,0,1.80) -- (3.6,0,1.80);
+    \draw[dim] (3.7,0,0) -- (3.7,0,1.80) node[midway, left=2pt] {$h_1$};
+
+    \draw[guide] (9.0,0,2.40) -- (11.5,0,2.40);
+    \draw[guide] (9.0,0,0) -- (11.5,0,0);
+    \draw[dim] (11.4,0,0) -- (11.4,0,2.40) node[midway, right=2pt] {$h_2$};
+
+    \draw[guide] (0,0,0) -- (0,-2.6,0);
+    \draw[guide] (4.5,0,0) -- (4.5,-2.6,0);
+    \draw[guide] (9.0,0,0) -- (9.0,-2.6,0);
+    \draw[dim] (0,-2.5,0) -- (4.5,-2.5,0) node[midway, below=2pt] {$D$};
+    \draw[dim] (4.5,-2.5,0) -- (9.0,-2.5,0) node[midway, below=2pt] {$D$};
+\end{scope}
+
+% ==========================================
+% 2. PALLAVOLO (piedi al limite a x=0, campo [0, 2d])
+% ==========================================
+\begin{scope}[shift={(0,0,-5.4)}]
+    \node[anchor=west, font=\bfseries\large, sportsSlate] at (-1.2, 0, 3.3) {Pallavolo};
+
+    % Zona libera esterna
+    \fill[sportsFreezone] (-1.5,-2.4,0) -- (10.5,-2.4,0) -- (10.5,2.4,0) -- (-1.5,2.4,0) -- cycle;
+    % Campo da gioco: da x = 0 a x = 9 (rete al centro a x = 4.5, quindi d1 = d2 = d)
+    \fill[sportsCourt] (0,-1.9,0) -- (9.0,-1.9,0) -- (9.0,1.9,0) -- (0,1.9,0) -- cycle;
+    \draw[white, line width=1.4pt] (0,-1.9,0) -- (9.0,-1.9,0) -- (9.0,1.9,0) -- (0,1.9,0) -- cycle;
+    % Linea centrale e linee d'attacco
+    \draw[white, line width=1.4pt] (4.5,-1.9,0) -- (4.5,1.9,0);
+    \draw[white, thin] (3.0,-1.9,0) -- (3.0,1.9,0);
+    \draw[white, thin] (6.0,-1.9,0) -- (6.0,1.9,0);
+
+    % Ombra traiettoria
+    \draw[sportsSlate!35, dashed, thin] (0,0,0) -- (9.0,0,0);
+
+    % Giocatore con i piedi proprio al limite del bordo (piede davanti a x = 0)
+    \fill[sportsSlate!20] (-0.16,0,0) ellipse [x radius=0.28, y radius=0.14];
+    \begin{scope}[shift={(-0.16,0,0)}, x={(1cm,0cm)}, y={(0cm,1cm)}]
+        % Gambe (piede anteriore proprio al limite x = 0, cioè locale x = +0.16)
+        \draw[sportsSkin, line width=3pt, line cap=round] (-0.10,0) -- (-0.06,0.74);
+        \draw[sportsSkin, line width=3pt, line cap=round] (0.14,0) -- (0.06,0.74);
+        % Pantaloncini e maglia
+        \fill[sportsSlate] (-0.14,0.70) rectangle (0.14,1.00);
+        \fill[sportsPetrol, rounded corners=1.5pt] (-0.16,1.00) rectangle (0.16,1.68);
+        % Braccia alzate verso la palla (palla a locale x = +0.16, y = 2.50)
+        \draw[sportsCoral!50!orange, line width=2.8pt, line cap=round, line join=round] (-0.12,1.62) -- (-0.22,2.08) -- (-0.12,2.38);
+        \draw[sportsCoral!50!orange, line width=2.8pt, line cap=round, line join=round] (0.12,1.62) -- (0.20,2.08) -- (0.16,2.42);
+        % Testa tonda con capelli
+        \fill[sportsSkin] (0,1.84) circle (0.13);
+        \fill[sportsSlate] (0,1.84) ++(15:0.13) arc (15:165:0.13) -- cycle;
+    \end{scope}
+
+    % Palla alla partenza (cerchio frontale a x=0, z=2.5 m)
+    \begin{scope}[shift={(0,0,2.50)}, x={(1cm,0cm)}, y={(0cm,1cm)}]
+        \fill[white] (0,0) circle (0.095);
+        \draw[sportsSlate, thick] (0,0) circle (0.095);
+    \end{scope}
+
+    % Rete a x = 4.5
+    \fill[sportsPetrol!10, opacity=0.75] (4.5,-2.05,1.4) -- (4.5,2.05,1.4) -- (4.5,2.05,2.4) -- (4.5,-2.05,2.4) -- cycle;
+    \foreach \i in {0,...,10}{
+        \pgfmathsetmacro{\yy}{-2.05 + 0.41*\i}
+        \draw[sportsPetrol!45, thin] (4.5,\yy,1.4) -- (4.5,\yy,2.4);
+    }
+    \foreach \i in {0,...,4}{
+        \pgfmathsetmacro{\zz}{1.4 + 0.25*\i}
+        \draw[sportsPetrol!45, thin] (4.5,-2.05,\zz) -- (4.5,2.05,\zz);
+    }
+    \draw[sportsSlate, line width=2pt] (4.5,-2.05,0) -- (4.5,-2.05,2.48);
+    \draw[sportsSlate, line width=2pt] (4.5,2.05,0) -- (4.5,2.05,2.48);
+    \draw[sportsSlate, line width=1.6pt] (4.5,-2.05,2.4) -- (4.5,2.05,2.4);
+
+    % Traiettoria parabolica: z(0)=2.5, z(4.5)=2.4, z(9.0)=0
+    \draw[traj] plot[domain=0:9.0, samples=60] (\x, 0, {2.5+(2.1/9)*\x-(2.3/(2*4.5^2))*\x^2});
+
+    % Punto sulla rete e arrivo sul bordo opposto (x = 9.0)
+    \fill[sportsCoral] (4.5,0,2.4) circle (1.8pt);
+    \fill[sportsCoral] (9.0,0,0) circle (2.2pt) node[above right=2pt, sportsSlate] {arrivo};
+
+    % Quote altezze
+    \draw[guide] (0,0,2.5) -- (-0.95,0,2.5);
+    \draw[dim] (-0.85,0,0) -- (-0.85,0,2.5) node[midway, left=2pt] {$2{,}5\text{ m}$};
+
+    \draw[guide] (4.5,0,2.4) -- (2.9,0,2.4);
+    \draw[dim] (3.0,0,0) -- (3.0,0,2.4) node[midway, left=2pt] {$2{,}4\text{ m}$};
+
+    % Quote distanze d e d
+    \draw[guide] (0,0,0) -- (0,-2.7,0);
+    \draw[guide] (4.5,0,0) -- (4.5,-2.7,0);
+    \draw[guide] (9.0,0,0) -- (9.0,-2.7,0);
+    \draw[dim] (0,-2.6,0) -- (4.5,-2.6,0) node[midway, below=2pt] {$d$};
+    \draw[dim] (4.5,-2.6,0) -- (9.0,-2.6,0) node[midway, below=2pt] {$d$};
+\end{scope}
+
+\end{tikzpicture}%
+\end{document}

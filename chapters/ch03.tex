@@ -1,0 +1,242 @@
+\chapter{Vettori e rappresentazioni cartesiane}
+\label{c03:chapter}
+\section{Un esempio di calcolo con il tempo}
+Prima di introdurre le grandezze vettoriali, applichiamo gli strumenti del capitolo precedente a una funzione del tempo. Le notazioni $\dot x=\mathrm dx/\mathrm dt$ e $\ddot x=\mathrm d^2x/\mathrm dt^2$ rendono più compatta la scrittura delle leggi del moto.
+
+\begin{esercizioteoria}{Derivate e primitiva di un esponenziale}
+\textbf{Per allenarti.} Data la legge $x(t)=A\,e^{-t/\tau}$, calcola la derivata prima, la seconda e una primitiva. Sai riconoscere la regola per la derivata di ordine $n$?
+
+\textbf{Soluzione per l'autoverifica.} Partiamo da:
+\begin{equation}
+    x(t) = A \, \mathrm{e}^{-t/\tau},
+\end{equation}
+dove $A$ e $\tau>0$ sono costanti: $A$ ha dimensioni di una lunghezza e $\tau$ è un tempo caratteristico. Il calcolo delle derivate successive conduce a:
+\begin{equation}
+    \dot{x}(t) = -\frac{A}{\tau} \, \mathrm{e}^{-t/\tau}, \qquad \ddot{x}(t) = \frac{A}{\tau^2} \, \mathrm{e}^{-t/\tau}, \qquad \dots \qquad \frac{\mathrm{d}^n x}{\mathrm{d}t^n} = \left(-\frac{1}{\tau}\right)^n A \, \mathrm{e}^{-t/\tau}.
+\end{equation}
+Analogamente, l'integrazione indefinita richiede il cambio di variabile $\xi = -t/\tau$, con $\mathrm{d}\xi = -\frac{\mathrm{d}t}{\tau}$:
+\begin{equation}
+    \int x(t) \, \mathrm{d}t = A \int \mathrm{e}^{-t/\tau} \, \mathrm{d}t = -A\tau \int \mathrm{e}^\xi \, \mathrm{d}\xi = -A\tau \, \mathrm{e}^{-t/\tau} + C.
+\end{equation}
+\end{esercizioteoria}
+
+
+\section{Vettori: geometria e coordinate}
+\label{reg:vectors}
+\subsection{Motivazione fisica e proprietà intrinseche}
+Fissata un'origine $O$ e una terna cartesiana ortogonale, la posizione di un oggetto $T$ si descrive mediante $(x_T,y_T,z_T)$. Ruotando gli assi cambiano le coordinate, non la posizione dell'oggetto rispetto a $O$. Nel piano:
+\begin{equation}
+    (x_T, y_T) \longrightarrow (x'_T, y'_T).
+\end{equation}
+Ci sono però proprietà puramente geometriche che non dipendono dalla scelta del sistema di riferimento:
+\begin{itemize}
+    \item la \textbf{distanza} euclidea tra l'osservatore e il punto $T$;
+    \item la \textbf{direzione} della retta passante per $O$ e per il punto $T$ (ad esempio l'allineamento con un secondo punto retrostante nello spazio);
+    \item il \textbf{verso} di percorrenza lungo tale retta (dall'osservatore verso l'oggetto).
+\end{itemize}
+Per formalizzare grandezze fisiche indipendenti dal sistema di coordinate adottato, si introduce l'ente matematico denominato \textbf{vettore}.
+
+\subsection{Definizione geometrica di vettore}
+Un vettore è un segmento orientato caratterizzato da:
+\begin{enumerate}
+    \item \textbf{Modulo} (o norma, intensità, lunghezza): un numero reale non negativo che esprime l'estensione del vettore nella corrispondente unità di misura.
+    \item \textbf{Direzione}: la retta d'azione (o giacitura) su cui giace il vettore.
+    \item \textbf{Verso}: l'orientazione lungo la retta d'azione, indicata graficamente da una freccia.
+\end{enumerate}
+Indicheremo un vettore con $\vec{r}$ (oppure $\vec{v}$, $\vec{a}$, o in grassetto $\mathbf{r}$). Il modulo si denota indifferentemente con:
+\begin{equation}
+    \|\vec{r}\|, \quad |\vec{r}| \quad \text{oppure} \quad r.
+\end{equation}
+\textit{Nota}: Non si deve confondere il modulo del vettore con il valore assoluto scalare, sebbene la notazione con le sbarrette sia analoga.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ch03_fig01}
+\caption{Le componenti cartesiane sono le proiezioni orientate del vettore sugli assi.}
+\label{c03:fig:00_17_20}
+\end{figure}
+
+\section{Rappresentazione cartesiana e calcolo del modulo}
+\label{reg:vector-components}
+\subsection{Componenti cartesiane in $\mathbb{R}^2$ e $\mathbb{R}^3$}
+Fissato un sistema di coordinate cartesiane ortogonali con origine in $O$, a ogni vettore applicato $\vec{r}$ corrisponde univocamente una tupla di numeri reali, detti \textbf{componenti cartesiane}:
+\begin{equation}
+    \vec{r} = (r_x, r_y) \in \mathbb{R}^2 \qquad \text{oppure} \qquad \vec{r} = (r_x, r_y, r_z) \in \mathbb{R}^3.
+\end{equation}
+Le componenti corrispondono alle proiezioni ortogonali del vettore lungo gli assi coordinati.
+
+\subsection{Teorema di Pitagora e invarianza del modulo}
+Nel piano cartesiano $\mathbb{R}^2$, l'ipotenusa del triangolo rettangolo avente per cateti i segmenti $r_x$ e $r_y$ fornisce direttamente la lunghezza del vettore:
+\begin{equation}
+    |\vec{r}| = \sqrt{r_x^2 + r_y^2}.
+\end{equation}
+Nello spazio tridimensionale $\mathbb{R}^3$, applicando due volte consecutive il teorema di Pitagora (la diagonale della proiezione sul piano $xy$ ha lunghezza $\sqrt{r_x^2 + r_y^2}$, che fa da cateto di base al triangolo rettangolo verticale con altezza $r_z$), si ottiene:
+\begin{equation}
+    |\vec{r}| = \sqrt{\left(\sqrt{r_x^2 + r_y^2}\right)^2 + r_z^2} = \sqrt{r_x^2 + r_y^2 + r_z^2}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ch03_fig02}
+\caption{Due applicazioni del teorema di Pitagora forniscono il modulo nello spazio.}
+\label{c03:fig:00_19_00}
+\end{figure}
+
+
+
+Un risultato concettuale fondamentale della fisica è l'\textbf{invarianza scalare del modulo}: ruotando gli assi cartesiani, le singole componenti $(r_x, r_y, r_z)$ cambiano valore, ma la quantità
+\begin{equation}
+    r_x^2 + r_y^2 + r_z^2 = \text{costante}
+\end{equation}
+rimane identica per ogni rotazione degli assi attorno alla stessa origine.
+
+\subsection{Scalari e omogeneità dimensionale}
+Distinguiamo gli \textbf{scalari} (numeri appartenenti a $\mathbb{R}$, invarianti per rotazione delle coordinate) dai \textbf{vettori}. Inoltre, dal punto di vista dell'analisi dimensionale, se una grandezza vettoriale possiede una certa unità di misura (ad esempio $\mathrm{m/s}$ per la velocità), tutte le sue componenti cartesiane e il suo modulo condividono obbligatoriamente la medesima unità di misura.
+
+\section{Operazioni con i vettori}
+\label{reg:vector-operations}
+
+\subsection{Moltiplicazione per uno scalare}
+Data una quantità scalare $\lambda \in \mathbb{R}$ e un vettore $\vec{a}$, l'operazione di moltiplicazione per scalare definisce un nuovo vettore $\lambda \vec{a}$ che soddisfa le seguenti proprietà geometriche:
+\begin{itemize}
+    \item \textbf{Modulo}: $|\lambda \vec{a}| = |\lambda| \, |\vec{a}|$.
+    \item \textbf{Direzione}: parallela a quella di $\vec{a}$ ($\lambda \vec{a} \parallel \vec{a}$).
+    \item \textbf{Verso}: concorde con $\vec{a}$ se $\lambda > 0$, discorde (opposto) se $\lambda < 0$. Se $\lambda = 0$, il risultato è il vettore nullo $\vec{0}$, che non ha direzione e verso definiti.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ch03_fig03}
+\caption{Un fattore scalare modifica il modulo e può invertire il verso del vettore.}
+\label{c03:fig:00_29_00}
+\end{figure}
+
+
+
+La divisione per uno scalare non nullo si definisce come moltiplicazione per il reciproco:
+\begin{equation}
+    \frac{\vec{a}}{\lambda} \equiv \left(\frac{1}{\lambda}\right) \vec{a}.
+\end{equation}
+In coordinate cartesiane, la moltiplicazione per uno scalare agisce componente per componente:
+\begin{equation}
+    \lambda \vec{a} = (\lambda a_x, \, \lambda a_y, \, \lambda a_z).
+\end{equation}
+Verifica analitica della consistenza del modulo:
+\begin{equation}
+    \begin{aligned}
+|\lambda\vec a|&=\sqrt{(\lambda a_x)^2+(\lambda a_y)^2+(\lambda a_z)^2}\\
+&=\sqrt{\lambda^2}\sqrt{a_x^2+a_y^2+a_z^2}=|\lambda|\,|\vec a|.
+\end{aligned}
+\end{equation}
+
+
+
+\subsection{Somma vettoriale}
+La somma di due vettori $\vec{a}$ e $\vec{b}$ rispecchia la composizione fisica degli spostamenti: compiere uno spostamento $\vec{a}$ seguito da uno spostamento $\vec{b}$ produce uno spostamento netto risultante.
+
+\subsubsection{Definizione geometrica: metodo punta-coda e regola del parallelogramma}
+Geometricamente la somma si ottiene mediante:
+\begin{itemize}
+    \item \textbf{Metodo punta-coda}: si trasla rigidamente il vettore $\vec{b}$ in modo che la sua coda coincida con la punta di $\vec{a}$. Il vettore somma $\vec{a} + \vec{b}$ connette la coda di $\vec{a}$ con la punta di $\vec{b}$.
+    \item \textbf{Regola del parallelogramma}: applicando entrambi i vettori allo stesso punto $O$, $\vec{a} + \vec{b}$ coincide con la diagonale principale del parallelogramma generato da $\vec{a}$ e $\vec{b}$.
+\end{itemize}
+L'operazione è commutativa: $\vec a+\vec b=\vec b+\vec a$. È inoltre associativa, ammette il vettore nullo come elemento neutro e per ogni vettore esiste l'opposto. Il modulo della somma soddisfa la disuguaglianza triangolare:
+\begin{equation}
+|\vec a+\vec b|\le |\vec a|+|\vec b|.
+\end{equation}
+Per due vettori non nulli l'uguaglianza si verifica quando sono paralleli e concordi; vale anche se uno dei due è nullo.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ch03_fig04}
+\caption{La somma è la diagonale del parallelogramma; le proiezioni orizzontali si sommano.}
+\label{c03:fig:00_38_20}
+\end{figure}
+
+
+
+\subsubsection{Rappresentazione in coordinate cartesiane}
+In componenti, la somma vettoriale corrisponde alla somma algebrica componente per componente:
+\begin{equation}
+    \vec{a} + \vec{b} = (a_x + b_x, \, a_y + b_y, \, a_z + b_z).
+\end{equation}
+
+\subsection{Dimostrazione geometrica dell'addizione per componenti}
+Dimostriamo che la definizione geometrica (punta-coda) coincide con la somma per componenti.
+
+
+
+
+
+Consideriamo il piano $xy$. Disponendo il vettore $\vec{b}$ con la coda nell'origine, la sua punta proietta sull'asse $x$ il valore $b_x$. Traslando il vettore $\vec{a}$ parallelamente a se stesso sulla punta di $\vec{b}$, la variazione orizzontale tra l'inizio e la fine di $\vec{a}$ è pari alla proiezione $a_x$. La coordinata totale dell'estremo finale del vettore somma è quindi la somma dei due segmenti orientati contigui:
+\begin{equation}
+    (\vec{a} + \vec{b})_x = a_x + b_x, \qquad (\vec{a} + \vec{b})_y = a_y + b_y.
+\end{equation}
+Il risultato si estende immediatamente a $\mathbb{R}^3$ per linearità delle proiezioni ortogonali.
+
+
+
+
+
+\subsection{Differenza vettoriale}
+La differenza tra due vettori $\vec{a}$ e $\vec{b}$ è definita rigorosamente attraverso la somma con l'opposto del vettore:
+\begin{equation}
+    \vec{a} - \vec{b} \equiv \vec{a} + (-1)\vec{b} = \vec{a} + (-\vec{b}).
+\end{equation}
+Geometricamente, se $\vec{a}$ e $\vec{b}$ condividono la medesima origine:
+\begin{itemize}
+    \item $\vec{a} - \vec{b}$ è il vettore che unisce la punta di $\vec{b}$ alla punta di $\vec{a}$;
+    \item $\vec{b} - \vec{a} = -(\vec{a} - \vec{b})$ è il vettore opposto, che va dalla punta di $\vec{a}$ alla punta di $\vec{b}$.
+\end{itemize}
+All'interno della costruzione del parallelogramma, mentre la somma $\vec{a} + \vec{b}$ costituisce la diagonale uscente dall'origine comune, la differenza $\vec{a} - \vec{b}$ costituisce la seconda diagonale congiungente i due estremi.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ch03_fig05}
+\caption{La differenza $\vec a-\vec b$ va dalla punta di $\vec b$ alla punta di $\vec a$.}
+\label{c03:fig:00_49_20}
+\end{figure}
+
+In coordinate cartesiane si ha direttamente:
+\begin{equation}
+    \vec{a} - \vec{b} = (a_x - b_x, \, a_y - b_y, \, a_z - b_z).
+\end{equation}
+
+\section{Versori e decomposizione ortogonale}
+\label{reg:versors}
+
+\subsection{Definizione e normalizzazione}
+Si definisce \textbf{versore} (o vettore unitario) un vettore adimensionale avente norma identicamente pari a 1:
+\begin{equation}
+    \hat{u} \quad \text{tale che} \quad |\hat{u}| = 1.
+\end{equation}
+Dato un generico vettore non nullo $\vec{a}$, è sempre possibile definire il versore $\hat{a}$ che ne individua unicamente la direzione e il verso mediante normalizzazione:
+\begin{equation}
+    \hat{a} \equiv \frac{\vec{a}}{|\vec{a}|}.
+\end{equation}
+Infatti:
+\begin{equation}
+    |\hat{a}| = \left|\frac{\vec{a}}{|\vec{a}|}\right| = \frac{|\vec{a}|}{|\vec{a}|} = 1.
+\end{equation}
+Pertanto, ogni vettore può essere espresso come il prodotto del proprio modulo per il corrispondente versore direzionale:
+\begin{equation}
+    \vec{a} = |\vec{a}| \, \hat{a}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ch03_fig06}
+\caption{La scomposizione cartesiana ricostruisce il vettore mediante componenti lungo gli assi.}
+\label{c03:fig:00_55_00}
+\end{figure}
+
+\subsection{Versori fondamentali della base cartesiana}
+In un sistema cartesiano ortogonale tridimensionale, si introducono i tre versori associati agli assi $x, y, z$, comunemente indicati come $(\hat{i}, \hat{j}, \hat{k})$ oppure $(\hat{u}_x, \hat{u}_y, \hat{u}_z)$ o $(\hat{x}, \hat{y}, \hat{z})$:
+\begin{equation}
+    \hat{i} = (1, 0, 0), \qquad \hat{j} = (0, 1, 0), \qquad \hat{k} = (0, 0, 1).
+\end{equation}
+Questi vettori formano una base ortonormale di $\mathbb{R}^3$. Di conseguenza, qualsiasi vettore $\vec{a} = (a_x, a_y, a_z)$ può essere univocamente decomposto come combinazione lineare dei versori fondamentali:
+\begin{equation}
+    \vec{a} = a_x \hat{i} + a_y \hat{j} + a_z \hat{k}.
+\end{equation}
+La scrittura distingue le componenti scalari $a_x,a_y,a_z$ dai vettori componenti $a_x\hat i,a_y\hat j,a_z\hat k$. Le prime sono numeri con la stessa unità del modulo; i secondi sono vettori paralleli agli assi, la cui somma ricostruisce il vettore originario. I versori, invece, sono adimensionali.

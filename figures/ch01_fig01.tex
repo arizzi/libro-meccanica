@@ -1,0 +1,11 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.9]
+\draw[->] (-.4,0)--(5.8,0) node[right] {$x$};\draw[->] (0,-.4)--(0,3.8) node[above] {$y$};
+\draw[thick,blue!65!black] (0,0)--(5,3) node[right] {$y=mx$};
+\draw[dashed] (2,0) node[below] {$A$}--(2,1.2)--(0,1.2) node[left] {$B$};
+\draw[dashed] (4.5,0) node[below] {$X$}--(4.5,2.7)--(0,2.7) node[left] {$Y$};
+\node at (7.7,1.8) {$\displaystyle\frac{B}{A}=\frac{Y}{X}=m$};
+\end{tikzpicture}%
+\end{document}

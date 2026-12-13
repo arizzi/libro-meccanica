@@ -1,0 +1,11 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,x={(.95cm,0cm)},y={(-.48cm,-.38cm)},z={(0cm,.95cm)}]
+\coordinate (O) at (0,0,0);\coordinate (A) at (3.5,0,0);\coordinate (B) at (3.5,2.5,0);\coordinate (P) at (3.5,2.5,3);
+\draw[->] (O)--(5,0,0) node[right] {$x$};\draw[->] (O)--(0,4,0) node[below] {$y$};\draw[->] (O)--(0,0,4.1) node[above] {$z$};
+\draw[dashed] (A)--(B)--(0,2.5,0);\draw[dashed] (B)--(P)--(0,0,3);\draw[thick] (O)--(B) node[midway,below] {$d_{xy}$};
+\draw[very thick,blue!65!black,->] (O)--(P) node[midway,above left] {$\vec r$};
+\fill (P) circle(2pt) node[right] {$P$};\node[below] at (A) {$r_x$};\node[left] at (0,2.5,0) {$r_y$};\node[left] at (0,0,3) {$r_z$};
+\end{tikzpicture}%
+\end{document}

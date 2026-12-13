@@ -1,0 +1,14 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.95]
+\draw[->] (-.3,0)--(6.2,0) node[right] {$x$};\draw[->] (0,-.3)--(0,4.5) node[above] {$y$};
+\draw[thick,blue!65!black,domain=.3:5.4,samples=60] plot(\x,{.12*\x*\x+.5});
+\draw[thick,domain=.4:5.5,samples=2] plot(\x,{.66*\x-.22}) node[right] {secante};
+\draw[dashed,domain=.2:4.6,samples=2] plot(\x,{.36*\x+.23}) node[right] {tangente in $P$};
+\fill (1.5,.77) circle(2pt) node[above left] {$P$};\fill (4,2.42) circle(2pt) node[above left] {$Q$};
+\draw[dotted] (1.5,.77)--(4,.77) node[midway,below] {$\Delta x$}--(4,2.42);
+\node[right] at (4.1,1.1) {$\Delta y$};
+\draw[dashed] (1.5,0) node[below] {$x_1$}--(1.5,.77);\draw[dashed] (4,0) node[below] {$x_2$}--(4,2.42);
+\end{tikzpicture}%
+\end{document}

@@ -1,0 +1,12 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,scale=.9]
+\draw[->] (-.3,0)--(6,0) node[right] {$x$};\draw[->] (0,-.3)--(0,4) node[above] {$y$};
+\draw[thick,blue!65!black] (-.2,.88)--(5.5,4.3) node[right] {$y=mx+q$};
+\fill (1,1.6) circle(2pt) node[above left] {$P$};\fill (4,3.4) circle(2pt) node[above left] {$Q$};
+\draw[dashed] (1,1.6)--(4,1.6) node[midway,below] {$\Delta x$}--(4,3.4) node[midway,right] {$\Delta y$};
+\draw (1.65,1.6) arc(0:31:.65) node[midway,right] {$\beta$};\node[left] at (0,1) {$q$};
+\node at (7.5,2) {$\displaystyle m=\frac{\Delta y}{\Delta x}$};
+\end{tikzpicture}%
+\end{document}

@@ -1,0 +1,353 @@
+\chapter{Strumenti matematici per la meccanica}
+\label{c02:chapter}
+Le equazioni del moto richiedono strumenti algebrici, geometrici e di analisi. Questo capitolo ne presenta le proprietà operative e il significato geometrico, con attenzione alle dimensioni fisiche degli argomenti e dei risultati.
+
+\section{Algebra di base e geometria analitica}
+\label{reg:algebra}
+
+\subsection{Equazioni di secondo grado e parabola}
+L'equazione algebrica di secondo grado canonica si presenta nella forma:
+\begin{equation}
+    a x^2 + b x + c = 0, \quad \text{con } a \neq 0.
+    \label{c02:eq:secondo_grado}
+\end{equation}
+Le radici dell'equazione sono determinate dalla formula risolutiva generale:
+\begin{equation}
+    x_{1,2} = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}.
+    \label{c02:eq:formula_generale}
+\end{equation}
+Nel caso notevole in cui il coefficiente lineare $b$ sia pari, è operativamente vantaggioso impiegare la cosiddetta \emph{formula ridotta}:
+\begin{equation}
+    x_{1,2} = \frac{-\dfrac{b}{2} \pm \sqrt{\left(\dfrac{b}{2}\right)^2 - ac}}{a}.
+    \label{c02:eq:formula_ridotta}
+\end{equation}
+L'equazione \eqref{c02:eq:secondo_grado} è strettamente legata alla funzione polinomiale:
+\begin{equation}
+    y(x) = a x^2 + b x + c,
+\end{equation}
+il cui grafico cartesiano corrisponde a una \textbf{parabola} con asse di simmetria verticale.
+
+Il comportamento qualitativo della curva è determinato dai seguenti parametri:
+\begin{itemize}
+    \item \textbf{Segno del coefficiente $a$}:
+    \begin{itemize}
+        \item $a > 0$: concavità rivolta verso l'alto;
+        \item $a < 0$: concavità rivolta verso il basso.
+    \end{itemize}
+    \item \textbf{Discriminante $\Delta = b^2 - 4ac$}:
+    \begin{itemize}
+        \item $\Delta > 0$: due intersezioni distinte con l'asse $x$ (due radici reali e distinte);
+        \item $\Delta = 0$: la parabola è tangente all'asse $x$ (radice reale doppia);
+        \item $\Delta < 0$: nessuna intersezione reale con l'asse delle ascisse.
+    \end{itemize}
+    \item \textbf{Vertice della parabola}: il punto stazionario, ricavabile annullando la derivata prima $\frac{\mathrm{d}y}{\mathrm{d}x} = 2ax + b = 0$, ha ascissa:
+    \begin{equation}
+        x_V = -\frac{b}{2a}.
+    \end{equation}
+    L'ordinata corrispondente si ottiene valutando la funzione nel vertice: $y_V = y(x_V) = -\frac{\Delta}{4a}$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ch02_fig01}
+\caption{Il discriminante determina le intersezioni con l'asse delle ascisse; il segno di $a$ determina la concavità.}
+\label{c02:fig:parabola_lavagna}
+\end{figure}
+
+Questa curva riveste un ruolo primario in fisica classica: come si vedrà nello studio del \emph{moto dei proiettili} (o moto dei gravi), la traiettoria percorsa da una massa puntiforme soggetta all'accelerazione di gravità costante ha un profilo parabolico.
+
+\subsection{Forme di rappresentazione di una curva piana}
+Una curva su un piano cartesiano può essere formalmente descritta in tre modalità distinte:
+\begin{enumerate}
+    \item \textbf{Forma Esplicita}: una coordinata è espressa direttamente in funzione dell'altra:
+    \begin{equation}
+        y = f(x).
+    \end{equation}
+    \item \textbf{Forma Implicita}: la relazione geometrica è definita dal luogo degli zeri di una funzione di due variabili:
+    \begin{equation}
+        F(x, y) = 0.
+    \end{equation}
+    Un esempio tipico è l'equazione della circonferenza di raggio $R$ centrata nell'origine:
+    \begin{equation}
+        x^2 + y^2 - R^2 = 0.
+    \end{equation}
+    \item \textbf{Forma Parametrica}: ciascuna coordinata dipende da una terza variabile indipendente ausiliaria (parametro $t$):
+    \begin{equation}
+        \begin{cases}
+            x = x(t), \\
+            y = y(t).
+        \end{cases}
+    \end{equation}
+    In cinematica, il parametro $t$ rappresenta il \textbf{tempo} e le equazioni parametriche descrivono la \textbf{legge oraria}, la cui traccia nello spazio geometrico individua la \textbf{traiettoria}.
+\end{enumerate}
+
+
+\section{Funzioni trascendenti e analisi dimensionale}
+\label{reg:functions}
+
+\subsection{Proprietà delle potenze}
+Dati $x > 0$ e $a, b \in \mathbb{R}$, valgono le proprietà fondamentali:
+\begin{align}
+    x^a \cdot x^b &= x^{a+b}, \\
+    \frac{x^a}{x^b} &= x^{a-b}, \\
+    (x^a)^b &= x^{a \cdot b}, \\
+    x^{-a} &= \frac{1}{x^a}, \\
+    x^{1/n} &= \sqrt[n]{x} \qquad(n\in\mathbb N,\ n\ge1).
+\end{align}
+
+\subsection{Funzione esponenziale e logaritmo}
+La funzione esponenziale con base di Nepero $e \approx 2.71828$ è indicata con $y(x) = e^x$. È monotona strettamente crescente, con:
+\begin{equation}
+    \lim_{x \to -\infty} e^x = 0, \quad e^0 = 1, \quad \lim_{x \to +\infty} e^x = +\infty.
+\end{equation}
+La sua inversa è la funzione logaritmo naturale, denotata di prassi in fisica con $\log(y)$ (o $\ln(y)$):
+\begin{equation}
+    y = e^x \iff x = \log(y), \quad \text{con } y > 0.
+\end{equation}
+Proprietà cardinali del logaritmo:
+\begin{itemize}
+    \item $\log(1) = 0$;
+    \item $\log(y) < 0$ per $0 < y < 1$;
+    \item $\log(y) > 0$ per $y > 1$;
+    \item $\log(a \cdot b) = \log(a) + \log(b)$;
+    \item $\log\left(\dfrac{a}{b}\right) = \log(a) - \log(b)$;
+    \item $\log(a^b) = b \log(a)$;
+    \item Cambio di base: $\log_c(x) = \dfrac{\log(x)}{\log(c)}$.
+\end{itemize}
+
+\subsection{Principio di omogeneità dimensionale per le funzioni trascendenti}
+In fisica generale è tassativo applicare l'analisi dimensionale:
+\begin{quote}
+    \emph{Gli argomenti di funzioni trascendenti (esponenziali, logaritmi, funzioni trigonometriche) devono necessariamente essere grandezze adimensionali (numeri puri).}
+\end{quote}
+Ad esempio, una scrittura del tipo $e^{-t}$, dove $t$ ha le dimensioni di un tempo $[T]$, è priva di consistenza fisica. L'espressione corretta prevede l'introduzione di una costante temporale caratteristica $\tau$ avente dimensione $[T]$:
+\begin{equation}
+    A(t) = A_0 \, e^{-t/\tau}, \quad \text{con } \left[\frac{t}{\tau}\right] = 1.
+\end{equation}
+Similmente, per il logaritmo ha significato fisico calcolare $\log\left(\frac{x_2}{x_1}\right)$, dove le dimensioni delle lunghezze si elidono, Per scrivere una differenza di logaritmi si introduce una lunghezza di riferimento $x_*>0$: $\log(x_2/x_*)-\log(x_1/x_*)=\log(x_2/x_1)$. I singoli logaritmi di quantità dimensionali non sono definiti in questa convenzione.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ch02_fig02}
+\caption{L'esponenziale e il logaritmo naturale sono funzioni inverse.}
+\label{c02:fig:esponenziale_logaritmo}
+\end{figure}
+
+
+\section{Trigonometria fondamentale}
+\label{reg:trigonometry}
+
+\subsection{Definizione delle funzioni goniometriche}
+Dato un cerchio di raggio $R$ centrato nell'origine e considerato un punto sulla circonferenza individuato dall'angolo $\theta$ (misurato in senso antiorario rispetto all'asse positivo $x$):
+\begin{itemize}
+    \item La misura dell'angolo $\theta$ in \textbf{radianti} è definita come il rapporto adimensionale tra la lunghezza dell'arco $s$ e il raggio $R$:
+    \begin{equation}
+        \theta = \frac{s}{R} \quad [\text{adimensionale}].
+    \end{equation}
+    \item Le proiezioni cartesiane del segmento individuano il coseno e il seno dell'angolo:
+    \begin{align}
+        x &= R \cos(\theta), \\
+        y &= R \sin(\theta).
+    \end{align}
+\end{itemize}
+Nel triangolo rettangolo che ne deriva, per il teorema di Pitagora discende l'identità fondamentale:
+\begin{equation}
+    \cos^2(\theta) + \sin^2(\theta) = 1.
+\end{equation}
+Si definisce inoltre la tangente goniometrica:
+\begin{equation}
+    \tan(\theta) = \frac{\sin(\theta)}{\cos(\theta)}.
+\end{equation}
+
+\bookfigure{\input{figures/ch02_fig03}}{Le proiezioni del raggio esprimono seno e coseno.\label{c02:fig:circonferenza}}
+
+\subsection{Formule trigonometriche notevoli}
+Nelle applicazioni dinamiche e oscillatorie, le seguenti relazioni goniometriche sono di uso frequente:
+\begin{align}
+    \sin(\alpha \pm \beta) &= \sin(\alpha)\cos(\beta) \pm \cos(\alpha)\sin(\beta), \\
+    \cos(\alpha \pm \beta) &= \cos(\alpha)\cos(\beta) \mp \sin(\alpha)\sin(\beta), \\
+    \sin(2\alpha) &= 2\sin(\alpha)\cos(\alpha), \\
+    \cos(2\alpha) &= \cos^2(\alpha) - \sin^2(\alpha) = 1 - 2\sin^2(\alpha) = 2\cos^2(\alpha) - 1.
+\end{align}
+
+\begin{esercizioteoria}{Quanto si alza il pendolo?}
+\textbf{Prova tu.} Un pendolo ha un filo lungo $L$. Nella posizione più bassa il filo è verticale; ora spostiamo la pallina di un angolo $\theta$ senza cambiare la lunghezza del filo. Di quanto si è alzata? Disegna il triangolo e prova a trovare $h$ prima di leggere lo svolgimento.
+
+\textbf{Svolgimento.} Proiettiamo il filo lungo la verticale:
+\begin{itemize}
+    \item La distanza verticale dal perno, misurata positivamente verso il basso, è $y = L \cos(\theta)$;
+    \item La quota iniziale di minima altezza misurata dal perno è pari ad $L$;
+    \item Di conseguenza, l'innalzamento verticale $h$ subito dalla massa vale:
+    \begin{equation}
+        h = L - L \cos(\theta) = L(1 - \cos(\theta)).
+        \label{c02:eq:altezza_pendolo}
+    \end{equation}
+\end{itemize}
+Questa geometria servirà per calcolare l'energia potenziale del pendolo.
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\input{figures/ch02_fig04}
+\captionof{figure}{Il dislivello si misura rispetto alla posizione più bassa, non rispetto al perno.}
+\label{c02:fig:trigonometria}
+\end{minipage}\par
+\end{esercizioteoria}
+
+
+
+\section{Calcolo differenziale}
+\label{reg:differentiation}
+
+\subsection{Significato geometrico e rapporto incrementale}
+Sia $y = f(x)$ una funzione reale di variabile reale. Dati due punti distinti $x_1$ e $x_2$, si definisce l'incremento della variabile indipendente come:
+\begin{equation}
+    \Delta x = x_2 - x_1 = x_f - x_i.
+\end{equation}
+La corrispondente variazione della funzione è $\Delta y = f(x_2) - f(x_1)$. Il \textbf{rapporto incrementale} esprime la pendenza media della retta secante passante per i punti $(x_1, f(x_1))$ e $(x_2, f(x_2))$:
+\begin{equation}
+    \frac{\Delta y}{\Delta x} = \frac{f(x_2)-f(x_1)}{x_2-x_1},
+\end{equation}
+In assi omogenei con la stessa scala il rapporto è $\tan\alpha$, dove $\alpha$ è l'inclinazione della secante. In generale il rapporto ha dimensioni $[f]/[x]$.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ch02_fig05}
+\caption{Il rapporto incrementale è la pendenza della secante; nel limite si ottiene la tangente.}
+\label{c02:fig:rapporto_incrementale}
+\end{figure}
+
+Passando al limite per $\Delta x \to 0$, si definisce la \textbf{derivata prima} nel punto, la quale rappresenta geometricamente il coefficiente angolare della retta tangente alla curva in quel punto:
+\begin{equation}
+    f'(x) = \lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x} = \lim_{\Delta x \to 0} \frac{f(x + \Delta x) - f(x)}{\Delta x}.
+\end{equation}
+
+\subsection{Notazione di Leibniz e notazione puntata di Newton}
+In fisica è fondamentale specificare la variabile rispetto alla quale si effettua l'operazione di derivazione. Per questa ragione, la \textbf{notazione differenziale di Leibniz} è ampiamente preferita rispetto alla notazione $f'(x)$:
+\begin{equation}
+    \frac{\mathrm{d}f}{\mathrm{d}x}.
+\end{equation}
+Tale notazione esplicita immediatamente le dimensioni fisiche: $[\mathrm{d}f/\mathrm{d}x] = [f]/[x]$.
+
+Quando la variabile indipendente è il \textbf{tempo} $t$, si adotta comunemente la convenzione di Newton ponendo un punto sovrapposto alla variabile dipendente:
+\begin{align}
+    \frac{\mathrm{d}x}{\mathrm{d}t} &= \dot{x} \quad (\text{velocità scalare}), \\
+    \frac{\mathrm{d}^2x}{\mathrm{d}t^2} &= \ddot{x} \quad (\text{accelerazione scalare}).
+\end{align}
+Per la derivata seconda rispetto a una variabile generica $x$, la notazione di Leibniz si scrive:
+\begin{equation}
+    \frac{\mathrm{d}^2f}{\mathrm{d}x^2} = \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\mathrm{d}f}{\mathrm{d}x}\right).
+\end{equation}
+
+\subsection{Regole di derivazione fondamentali}
+Di seguito si riassumono le regole operative essenziali:
+\begin{itemize}
+    \item \textbf{Costante}: $\dfrac{\mathrm{d}C}{\mathrm{d}x} = 0 \quad (C \in \mathbb{R})$;
+    \item \textbf{Potenza}: $\dfrac{\mathrm{d}}{\mathrm{d}x}(x^n) = n x^{n-1}$ per $x>0$ e $n \in \mathbb{R}$;
+    \item \textbf{Prodotto per uno scalare}: $\dfrac{\mathrm{d}}{\mathrm{d}x}(C \cdot g(x)) = C \dfrac{\mathrm{d}g}{\mathrm{d}x}$;
+    \item \textbf{Somma/Differenza}: $\dfrac{\mathrm{d}}{\mathrm{d}x}(g(x) \pm h(x)) = \dfrac{\mathrm{d}g}{\mathrm{d}x} \pm \dfrac{\mathrm{d}h}{\mathrm{d}x}$;
+    \item \textbf{Prodotto (Regola di Leibniz)}:
+    \begin{equation}
+        \frac{\mathrm{d}}{\mathrm{d}x}\big(g(x) \cdot h(x)\big) = \frac{\mathrm{d}g}{\mathrm{d}x} h(x) + g(x) \frac{\mathrm{d}h}{\mathrm{d}x};
+    \end{equation}
+    \item \textbf{Funzioni trascendenti elementari}:
+    \begin{equation}
+        \frac{\mathrm{d}}{\mathrm{d}x}\sin(x) = \cos(x), \quad \frac{\mathrm{d}}{\mathrm{d}x}\cos(x) = -\sin(x), \quad \frac{\mathrm{d}}{\mathrm{d}x}e^x = e^x, \quad \frac{\mathrm{d}}{\mathrm{d}x}\log(x) = \frac{1}{x}.
+    \end{equation}
+\end{itemize}
+
+\subsection{Regola della catena (chain rule)}
+Sia $f(x) = g(h(x))$ una funzione composta. Ponendo $y = h(x)$, la derivata prima rispetto ad $x$ si esprime mediante la regola della catena:
+\begin{equation}
+    \frac{\mathrm{d}f}{\mathrm{d}x} = \frac{\mathrm{d}g}{\mathrm{d}y} \cdot \frac{\mathrm{d}y}{\mathrm{d}x} = \frac{\mathrm{d}g(h(x))}{\mathrm{d}h} \cdot \frac{\mathrm{d}h(x)}{\mathrm{d}x}.
+    \label{c02:eq:chain_rule}
+\end{equation}
+
+\begin{esercizioteoria}{Derivare una legge oscillatoria}
+\textbf{Prova tu.} Una particella oscilla secondo la legge seguente. Trova la sua velocità applicando la regola della catena e controlla le unità.
+
+Si consideri la legge oraria di una particella in oscillazione armonica lungo l'asse $x$:
+\begin{equation}
+    x(t) = A \cos(\omega t),
+\end{equation}
+dove $A$ e $\omega$ sono costanti: $A$ è l'ampiezza (in metri), $t$ è il tempo (in secondi) e $\omega$ è la pulsazione angolare (in $\mathrm{rad/s}$ o $\mathrm{s^{-1}}$).
+\textbf{Svolgimento.} Per calcolare la derivata prima rispetto al tempo, poniamo $u = \omega t$:
+\begin{align}
+    \dot{x}(t) &= \frac{\mathrm{d}x}{\mathrm{d}t} = \frac{\mathrm{d}(A \cos(u))}{\mathrm{d}u} \cdot \frac{\mathrm{d}u}{\mathrm{d}t} = \big(-A \sin(u)\big) \cdot \omega \\
+    &=-A \omega \sin(\omega t).
+\end{align}
+La coerenza dimensionale è garantita: se $[A] = [L]$ e $[\omega] = [T^{-1}]$, allora $[\dot{x}] = [L][T^{-1}]$, che è l'unità di misura della velocità.
+\end{esercizioteoria}
+
+
+
+\section{Calcolo integrale}
+\label{reg:integration}
+
+\subsection{Definizione geometrica e somme di Riemann}
+Il problema del calcolo dell'area della regione compresa tra il grafico di una funzione continua $f(x)$, l'asse delle ascisse e le rette verticali $x = x_A$ e $x = x_B$ viene formalizzato mediante la discretizzazione dell'intervallo $[x_A, x_B]$ in $N$ sottointervalli di ampiezza $\Delta x_i$. Per $f\ge0$ l'area geometrica è approssimata dalla somma di Riemann; per una funzione di segno variabile si considera invece l'area orientata, con contributi negativi sotto l'asse:
+\begin{equation}
+    S_N = \sum_{i=1}^N f(x_i^*) \, \Delta x_i.
+\end{equation}
+Nel limite in cui l'ampiezza massima dei sottointervalli tende a zero, la somma converge all'\textbf{integrale definito}:
+\begin{equation}
+    \lim_{\Delta x_i \to 0} \sum_{i} f(x_i^*) \, \Delta x_i = \int_{x_A}^{x_B} f(x) \, \mathrm{d}x.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/ch02_fig06}
+\caption{L'integrale definito come limite delle somme di aree dei rettangoli.}
+\label{c02:fig:integrale_riemann}
+\end{figure}
+
+\subsection{Teorema fondamentale del calcolo e primitive}
+Se $F(x)$ è una primitiva di $f(x)$, ovvero:
+\begin{equation}
+    \frac{\mathrm{d}F(x)}{\mathrm{d}x} = f(x),
+\end{equation}
+allora l'integrale definito tra $x_A$ e $x_B$ è dato da:
+\begin{equation}
+    \int_{x_A}^{x_B} f(x) \, \mathrm{d}x = \Big[ F(x) \Big]_{x_A}^{x_B} = F(x_B) - F(x_A).
+\end{equation}
+L'aggiunta di una costante additiva arbitraria $C$ alla primitiva non altera il valore dell'integrale definito, poiché:
+\begin{equation}
+    (F(x_B) + C) - (F(x_A) + C) = F(x_B) - F(x_A).
+\end{equation}
+
+\paragraph{Primitive notevoli:}
+\begin{align}
+    f(x) = x^n &\implies F(x) = \frac{1}{n+1} x^{n+1} + C \quad (x>0,\ n \neq -1), \\
+    f(x) = \frac{1}{x} &\implies F(x) = \log|x| + C \quad \text{su ogni intervallo con } x\ne 0, \\
+    f(x) = \sin(x) &\implies F(x) = -\cos(x) + C, \\
+    f(x) = \cos(x) &\implies F(x) = \sin(x) + C.
+\end{align}
+
+\subsection{Integrazione per sostituzione e cambio di variabili}
+La linearità permette di portare fuori dall'integrale una costante: $\int c f(x)\,\mathrm dx=c\int f(x)\,\mathrm dx$, con $c\in\mathbb R$.
+
+\begin{esempioteoria}{Un integrale con il tempo}
+Per $\omega\ne0$, si consideri l'integrazione di $\cos(\omega t)$ rispetto al tempo tra gli istanti $t_A$ e $t_B$:
+\begin{equation}
+    I = \int_{t_A}^{t_B} \cos(\omega t) \, \mathrm{d}t.
+\end{equation}
+Introducendo la nuova variabile adimensionale $q = \omega t$, il differenziale risulta:
+\begin{equation}
+    \frac{\mathrm{d}q}{\mathrm{d}t} = \omega \implies \mathrm{d}t = \frac{1}{\omega} \, \mathrm{d}q.
+\end{equation}
+Trasformando gli estremi di integrazione in $q_A = \omega t_A$ e $q_B = \omega t_B$:
+\begin{equation}
+    \begin{aligned}
+I&=\frac1\omega\int_{q_A}^{q_B}\cos q\,\mathrm dq
+=\frac1\omega[\sin q]_{q_A}^{q_B}\\
+&=\frac{\sin(\omega t_B)-\sin(\omega t_A)}{\omega}.
+\end{aligned}
+\end{equation}
+Per $\omega=0$ l'integrando è costante e l'integrale vale $t_B-t_A$.
+\end{esempioteoria}
+
+
+\subsection{Integrale del differenziale esatto}
+L'integrale di un differenziale esatto restituisce la variazione della grandezza fra gli estremi. È un risultato ricorrente nei bilanci fisici:
+\begin{align}
+\int_{x_A}^{x_B}\mathrm dx&=[x]_{x_A}^{x_B}=x_B-x_A=\Delta x,\\
+\int_A^B\mathrm du&=u_B-u_A=\Delta u.
+\end{align}

@@ -1,0 +1,33 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (O) at (.25,.05);
+\coordinate (P) at (2.18,1.56);
+\draw[booknavy!45,densely dashed] (-.15,1.56)--(3.55,1.56);
+\draw[->,thick,booknavy] (O)--(P) node[midway,below right] {$\vec r$};
+\draw[bookteal,thick] (O)--(.25,1.56) node[midway,left] {$b$};
+\draw[bookteal] (.25,1.37)--(.43,1.37)--(.43,1.56);
+\draw[->,very thick,bookterra] (P)--(3.6,1.56) node[right] {$\vec F$};
+\draw[booknavy!50,densely dashed] (P)--(3.03,2.225);
+\draw[booknavy] (2.79,1.56) arc[start angle=0,end angle=38,radius=.61];
+\node[booknavy] at (3.02,1.82) {$\beta$};
+\fill[booknavy] (O) circle (2pt) node[below] {$O$};
+\fill[booknavy] (P) circle (2pt) node[above left] {$P$};
+\node[booknavy] at (1.75,-.53) {Braccio della forza};
+\begin{scope}[xshift=6.9cm]
+  \draw[booknavy,fill=bookteal!8] (0,1.09) circle (.84);
+  \fill[booknavy] (0,1.09) circle (2pt);
+  \draw[->,booknavy] (0,1.09)--(-.54,.45)
+    node[midway,left] {$R$};
+  \draw[bookbrown,thick] (-.84,-.03)--(-.84,1.09)
+    arc[start angle=180,end angle=0,radius=.84] --(.84,-.03);
+  \draw[->,bookterra,very thick] (28:.58)+(0,1.09)
+    arc[start angle=28,end angle=150,radius=.58];
+  \node[bookterra] at (0,1.40) {$\omega$};
+  \draw[->,bookteal,very thick] (1.12,.40)--(1.12,1.50)
+    node[right] {$v$};
+  \node[booknavy] at (0,-.53) {Corda e carrucola};
+\end{scope}
+\end{tikzpicture}%
+\end{document}

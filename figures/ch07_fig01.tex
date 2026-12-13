@@ -1,0 +1,13 @@
+\documentclass[11pt,tikz,border=5pt]{standalone}
+\IfFileExists{illustrations.tex}{\input{illustrations}}{\input{../illustrations}}
+\begin{document}
+\begin{tikzpicture}[>=Latex,x=.95cm,y=.9cm]
+\draw[->] (0,0)--(7.7,0) node[right] {$x$};\draw[->] (0,0)--(0,3.7) node[above] {$y$};
+\draw[very thick,blue!70!black,domain=0:7,samples=80] plot(\x,{1.4*\x-.2*\x*\x});
+\draw[->,very thick,orange!85!black] (0,0)--(1.6,2.24) node[above right] {$\vec v_0$};
+\draw[dashed] (0,2.45)--(3.5,2.45)--(3.5,0);\node[left] at (0,2.45) {$h_{\max}$};
+\draw[->] (.65,0) arc(0:54.46:.65);\node at (.95,.35) {$\theta$};
+\draw[<->] (0,-.45)--(7,-.45) node[midway,below] {$D$};\fill (7,0) circle (2pt);
+\draw[->,thick] (6,3.4)--(6,2.3) node[midway,right] {$\vec g$};
+\end{tikzpicture}%
+\end{document}

@@ -1,0 +1,256 @@
+\chapter{Esercizi di dinamica e moto relativo}\label{c11}
+I problemi seguenti applicano la procedura sviluppata nel capitolo precedente: scelta degli assi, diagrammi di corpo libero, equazioni di Newton e vincoli cinematici. I primi due esercizi mostrano come la dinamica si colleghi all'ottimizzazione e alle equazioni differenziali; il terzo richiede anche il moto relativo.
+
+\section[Esercizio 1: guida raccordata]{Esercizio 1: Minimizzazione del tempo di percorrenza su piano inclinato raccordato}
+
+\subsection{Descrizione del problema}
+Un punto materiale di massa $m$ viene lasciato cadere con velocità iniziale nulla da un punto $A$, situato ad altezza verticale $h$ rispetto all'orizzontale. Il corpo scivola lungo una guida rettilinea liscia inclinata $AC$, priva di attrito, collegata in $C$, mediante un raccordo ideale, a un piano orizzontale privo di attrito che conduce al punto $B$, situato a distanza orizzontale totale $L$ dalla proiezione a terra del punto $A$ (origine $O$).
+
+Si assume che il raccordo sia privo di attrito, non dissipi energia e abbia estensione e tempo di transito trascurabili nel modello. Esso devia la direzione della velocità, mantenendone il modulo ($v_{C^-}=v_{C^+}$). Per un raccordo di estensione finita occorrerebbe conoscerne la geometria e includerne il tempo di percorrenza. Indicata con $x$ la distanza orizzontale dell'estremo $C$ dall'origine $O$ ($0 < x < L$), si determini il valore di $x$ che rende minimo il tempo totale di transito $t_{A \to B}$.
+
+
+\bookfigure{
+\input{figures/ch11_fig01}
+}{La discesa sul tratto inclinato produce la velocità utilizzata per percorrere il tratto orizzontale.\label{c11:fig-guida}}
+
+\subsection{Dinamica lungo il piano inclinato}
+Fissiamo un asse $u$ parallelo alla superficie del piano inclinato orientato verso il basso e un asse perpendicolare ad esso. L'angolo di inclinazione del piano rispetto all'orizzontale è denotato con $\theta$.
+
+Le forze agenti sulla massa $m$ lungo il piano $AC$ sono la forza peso $\vec{P} = m\vec{g}$ e la reazione vincolare normale $\vec{N}$ (essendo la superficie liscia, la componente tangenziale dell'attrito è nulla). Proiettando il secondo principio lungo l'asse $u$:
+\begin{equation}
+    F_u = m g \sin\theta = m a_u \implies a_u = g \sin\theta
+\end{equation}
+Dalla geometria del triangolo rettangolo $OAC$, avente cateti $h$ e $x$:
+\begin{equation}
+    \overline{AC} = \sqrt{h^2 + x^2}, \qquad \sin\theta = \frac{h}{\overline{AC}} = \frac{h}{\sqrt{x^2 + h^2}}
+\end{equation}
+L'accelerazione $a_u$ lungo il piano è quindi costante ed espressa da:
+\begin{equation}
+    a_u = \frac{gh}{\sqrt{x^2 + h^2}}
+\end{equation}
+
+\subsection{Calcolo dei tempi di transito}
+Essendo il moto lungo $AC$ uniformemente accelerato con partenza da fermo, l'equazione oraria per lo spazio percorso $s(t) = \frac{1}{2} a_u t^2$ fornisce il tempo di discesa $t_{A \to C}$:
+\begin{equation}
+    t_{A \to C} = \sqrt{\frac{2 \overline{AC}}{a_u}} = \sqrt{\frac{2 \sqrt{x^2 + h^2}}{\dfrac{gh}{\sqrt{x^2 + h^2}}}} = \sqrt{\frac{2(x^2 + h^2)}{gh}}
+\end{equation}
+Il modulo della velocità raggiunta nel punto $C$ è dato da:
+\begin{equation}
+    v_C = a_u \, t_{A \to C} = \left(\frac{gh}{\sqrt{x^2 + h^2}}\right) \sqrt{\frac{2(x^2 + h^2)}{gh}} = \sqrt{2gh}
+\end{equation}
+Si noti che tale valore coincide con la velocità derivante dal teorema di conservazione dell'energia meccanica per caduta libera da quota $h$, ossia $v_C = \sqrt{2gh}$, ed è indipendente dall'inclinazione del piano (quindi indipendente da $x$).
+
+Nel tratto orizzontale da $C$ a $B$, la forza risultante è nulla (la reazione normale bilancia esattamente la gravità) e il corpo compie un moto rettilineo uniforme percorrendo la distanza residua $L - x$ a velocità $v_C$:
+\begin{equation}
+    t_{C \to B} = \frac{L - x}{v_C} = \frac{L - x}{\sqrt{2gh}}
+\end{equation}
+Il tempo complessivo per compiere il tragitto da $A$ a $B$ è dunque:
+\begin{equation}
+    t_{A \to B}(x) = t_{A \to C} + t_{C \to B} = \sqrt{\frac{2(x^2 + h^2)}{gh}} + \frac{L - x}{\sqrt{2gh}} = \frac{1}{\sqrt{gh}} \left( \sqrt{2(x^2 + h^2)} + \frac{L - x}{\sqrt{2}} \right)
+\end{equation}
+
+\subsection{Minimizzazione della funzione tempo}
+Per individuare la configurazione geometrica ottimale, studiamo il segno della derivata prima rispetto alla variabile $x$:
+\begin{equation}
+    \frac{d t_{A \to B}}{dx} = \frac{1}{\sqrt{gh}} \left( \frac{1}{2\sqrt{2(x^2 + h^2)}} \cdot 4x - \frac{1}{\sqrt{2}} \right) = \frac{1}{\sqrt{gh}} \left( \frac{2x}{\sqrt{2(x^2 + h^2)}} - \frac{1}{\sqrt{2}} \right)
+\end{equation}
+Imponendo la condizione di crescenza $\frac{d t_{A \to B}}{dx} \ge 0$:
+\begin{equation}
+    \frac{2x}{\sqrt{2(x^2 + h^2)}} \ge \frac{1}{\sqrt{2}} \iff 2\sqrt{2}\,x \ge \sqrt{2(x^2 + h^2)}
+\end{equation}
+Elevando al quadrato entrambi i membri (essendo entrambi positivi per $x > 0$):
+\begin{equation}
+    8x^2 \ge 2(x^2 + h^2) \iff 4x^2 \ge x^2 + h^2 \iff 3x^2 \ge h^2 \iff x \ge \frac{h}{\sqrt{3}}
+\end{equation}
+La derivata prima risulta strettamente negativa per $x < \frac{h}{\sqrt{3}}$ e strettamente positiva per $x > \frac{h}{\sqrt{3}}$. Si conclude che in:
+\begin{equation}
+    x^* = \frac{h}{\sqrt{3}}
+\end{equation}
+la funzione ammette un minimo assoluto interno, purché $L>h/\sqrt{3}$.
+
+Dal punto di vista trigonometrico, l'angolo di inclinazione ottimale $\theta^*$ soddisfa:
+\begin{equation}
+    \tan\theta^* = \frac{h}{x^*} = \sqrt{3} \implies \theta^* = 60^\circ
+\end{equation}
+Se si ammette anche un tratto orizzontale di lunghezza nulla, il dominio è $0\le x\le L$ e il minimo vincolato si scrive
+\[
+ x_{\min}=\min\!\left\{\frac{h}{\sqrt{3}},L\right\}.
+\]
+Se invece si impone strettamente $0<x<L$ e $L\le h/\sqrt{3}$, il valore all'estremo $x=L$ è soltanto un infimo, avvicinato per $x\to L^-$ e non raggiunto nel dominio aperto.
+
+\section[Esercizio 2: resistenza quadratica]{Esercizio 2: Attraversamento di un mezzo viscoso con resistenza quadratica}
+
+\subsection{Descrizione del problema}
+Un proiettile di massa $m$ penetra orizzontalmente all'interno di una lastra di mezzo resistente di spessore fissato $H$. Il corpo entra nel mezzo all'ascissa $x = 0$ al tempo $t = 0$ con velocità iniziale $\vec{v}_0 = v_0 \hat{i}$ ed emerge all'estremo $x = H$ con velocità residua $\vec{v}_1 = v_1 \hat{i}$, con $0<v_1<v_0$. Si studia il moto unidimensionale, trascurando la deviazione verticale dovuta al peso durante l’attraversamento.
+
+Durante il passaggio, la materia circostante esercita una forza resistente di tipo idrodinamico con andamento quadratico nella velocità:
+\begin{equation}
+    \vec{F}_r = -k v^2 \hat{i}
+\end{equation}
+dove il coefficiente di resistenza $k>0$, di dimensioni $[k]=\mathrm{kg/m}$, non è noto a priori. La forma resistente valida per entrambi i versi sarebbe $F_{r,x}=-k|v_x|v_x$; qui $v_x>0$ per tutta la traversata. Si calcoli il tempo complessivo $T$ necessario al proiettile per attraversare interamente lo strato.
+
+
+\bookfigure{
+\input{figures/ch11_fig02}
+}{La forza resistente riduce la velocità del corpo durante l’attraversamento dello strato.\label{c11:fig-resistenza}}
+
+\subsection{Risoluzione dell'equazione del moto rispetto al tempo}
+L'equazione differenziale scalare del moto lungo la direzione orizzontale $\hat{i}$ è:
+\begin{equation}
+    m \frac{dv_x}{dt} = -k v_x^2
+\end{equation}
+Separando le variabili $v_x$ e $t$:
+\begin{equation}
+    m \frac{dv_x}{v_x^2} = -k dt
+\end{equation}
+Integrando ambo i membri tra l'istante di ingresso $(t = 0, v_x = v_0)$ e un generico istante $t$ con velocità $v_x(t)$:
+\begin{equation}
+    m \int_{v_0}^{v_x} v_x^{-2}\, dv_x = -k \int_0^t dt \implies m \left[ -\frac{1}{v_x} \right]_{v_0}^{v_x} = -kt \implies m \left( \frac{1}{v_x} - \frac{1}{v_0} \right) = kt
+\end{equation}
+Applicando tale espressione al momento dell'uscita ($t = T$ e $v_x = v_1$):
+\begin{equation}
+    \label{c11:eq:tempo_T}
+    T = \frac{m}{k} \left( \frac{1}{v_1} - \frac{1}{v_0} \right)
+\end{equation}
+Tale risultato dipende però dal parametro incognito $k$.
+
+\subsection{Determinazione del parametro di resistenza $k$}
+Per determinare il rapporto $\frac{m}{k}$ in funzione delle grandezze note ($H, v_0, v_1$), si possono seguire due procedimenti.
+
+\paragraph{Metodo 1: Integrazione temporale della posizione.}
+Esplicitiamo la velocità oraria $v_x(t)$:
+\begin{equation}
+    \frac{1}{v_x(t)} = \frac{1}{v_0} + \frac{k}{m}t = \frac{m + v_0 k t}{m v_0} \implies v_x(t) = \frac{dx}{dt} = \frac{m v_0}{m + v_0 k t}
+\end{equation}
+Separando le variabili $x$ e $t$ ed integrando da $x(0)=0$ a $x(t)$:
+\begin{equation}
+    x(t) = \int_0^t \frac{m v_0}{m + v_0 k \tau}\, d\tau = \frac{m}{k} \left[ \ln\!\left(\frac{m + v_0 k \tau}{m}\right) \right]_0^t = \frac{m}{k} \ln\left( 1 + \frac{v_0 k}{m}t \right)
+\end{equation}
+All'istante di uscita $t = T$, la posizione è $x(T) = H$. Sostituendo la relazione \eqref{c11:eq:tempo_T}, per cui $1 + \frac{v_0 k}{m}T = 1 + v_0 \left(\frac{1}{v_1} - \frac{1}{v_0}\right) = \frac{v_0}{v_1}$, si ottiene:
+\begin{equation}
+    H = \frac{m}{k} \ln\left( \frac{v_0}{v_1} \right) \implies \frac{m}{k} = \frac{H}{\ln(v_0 / v_1)}
+\end{equation}
+
+\paragraph{Metodo 2: Eliminazione del tempo (Regola della catena).}
+In alternativa, si può riscrivere l'accelerazione in forma spaziale sfruttando la cinematica differenziale:
+\begin{equation}
+    a_x = \frac{dv_x}{dt} = \frac{dv_x}{dx} \frac{dx}{dt} = v_x \frac{dv_x}{dx}
+\end{equation}
+L'equazione dinamica di Newton diviene istantaneamente:
+\begin{equation}
+    m v_x \frac{dv_x}{dx} = -k v_x^2 \implies m \frac{dv_x}{v_x} = -k dx
+\end{equation}
+Integrando direttamente su tutto lo spessore attraversato ($x \in [0, H]$ e $v_x \in [v_0, v_1]$):
+\begin{equation}
+    m \int_{v_0}^{v_1} \frac{dv_x}{v_x} = -k \int_0^H dx \implies m \ln\left(\frac{v_1}{v_0}\right) = -k H \implies \frac{m}{k} = \frac{H}{\ln(v_0 / v_1)}
+\end{equation}
+Questo secondo approccio evita il calcolo dell'equazione oraria temporale intermedia.
+
+\subsection{Tempo totale di attraversamento}
+Sostituendo l'espressione di $\frac{m}{k}$ nella \eqref{c11:eq:tempo_T}, si perviene alla soluzione chiusa:
+\begin{equation}
+    T = \frac{H}{\ln(v_0 / v_1)} \left( \frac{1}{v_1} - \frac{1}{v_0} \right) = \frac{H (v_0 - v_1)}{v_0 v_1 \ln(v_0 / v_1)}
+\end{equation}
+
+\section[Esercizio 3: paranco e moto relativo]{Esercizio 3: Dinamica e moto relativo in un paranco a carrucola mobile}
+
+\subsection{Descrizione del problema}
+Si consideri il sistema meccanico illustrato in figura, costituito da:
+\begin{itemize}
+    \item una carrucola fissa vincolata al soffitto;
+    \item una carrucola mobile $C$ di massa trascurabile ($m_C \approx 0$);
+    \item un corpo puntiforme 1 di massa $m_1$;
+    \item una sbarra verticale omogenea 2 di massa $m_2$ e lunghezza $L = 1\text{ m}$.
+\end{itemize}
+Le masse delle carrucole e delle funi sono trascurabili, così come ogni forma di attrito nei perni. La massa del primo corpo è legata a quella del secondo dal coefficiente numerico $\eta$:
+\begin{equation}
+    m_1 = \eta\, m_2, \qquad \text{con } \eta = 1{,}8
+\end{equation}
+All'istante iniziale $t = 0$, il sistema viene abbandonato a riposo con la massa 1 allineata all'estremità inferiore della sbarra 2. Si determini l'intervallo di tempo $T^*$ al quale la massa 1 si troverà allineata all'estremità superiore della sbarra.
+
+
+\bookfigure{
+\input{figures/ch11_fig03}
+}{Il primo filo collega la massa $m_1$ al centro della carrucola mobile; il secondo passa sopra di essa e collega la sbarra a un punto fisso.\label{c11:fig-paranco}}
+
+\subsection{Equazioni cardinali della dinamica}
+Orientiamo un asse verticale $y$ concorde verso l'alto. Indichiamo con $T_1$ la tensione nella fune che sostiene il corpo 1 e con $T_2$ la tensione nella fune avvolta attorno alla carrucola mobile collegata al corpo 2.
+
+\paragraph{Diagramma di corpo libero per la massa 1:}
+\begin{equation}
+    \label{c11:eq:din_corpo1}
+    T_1 - m_1 g = m_1 a_{1y}
+\end{equation}
+
+\paragraph{Diagramma di corpo libero per la massa 2:}
+\begin{equation}
+    \label{c11:eq:din_corpo2}
+    T_2 - m_2 g = m_2 a_{2y}
+\end{equation}
+
+\paragraph{Equilibrio dinamico della carrucola mobile $C$:}
+Poiché la carrucola mobile è ideale ($m_C = 0$), la risultante delle forze applicate deve essere nulla in ogni istante:
+\begin{equation}
+    \label{c11:eq:din_carrucola}
+    T_1 - 2T_2 = m_C a_{Cy} = 0 \implies T_1 = 2T_2
+\end{equation}
+
+\subsection{Relazione cinematica di vincolo}
+L'inestensibilità delle funi impone un legame cinematico rigido tra le coordinate verticali dei corpi. Se la massa 1 subisce un incremento di quota $\Delta y_1 > 0$, la fune associata costringe la carrucola $C$ ad abbassarsi di una quantità pari a $\Delta y_1$. A sua volta, la seconda fune, rinviata sulla carrucola mobile e collegata alla sbarra 2 trasmette uno spostamento doppio dell'estremo mobile, conducendo alla relazione geometrica:
+\begin{equation}
+    y_2 + 2y_1 = \text{costante}
+\end{equation}
+Derivando due volte rispetto al tempo, si ottiene il vincolo cinematico tra le componenti di accelerazione:
+\begin{equation}
+    \label{c11:eq:vincolo_acc}
+    a_{2y} = -2 a_{1y}
+\end{equation}
+
+\subsection{Calcolo delle accelerazioni}
+Dalle relazioni \eqref{c11:eq:din_corpo1} e \eqref{c11:eq:din_carrucola}:
+\begin{equation}
+    2T_2 = m_1 g + m_1 a_{1y} \implies T_2 = \frac{\eta m_2 g + \eta m_2 a_{1y}}{2}
+\end{equation}
+Dalla dinamica del corpo 2 \eqref{c11:eq:din_corpo2}, unitamente al vincolo cinematico \eqref{c11:eq:vincolo_acc}:
+\begin{equation}
+    T_2 = m_2 g + m_2 a_{2y} = m_2 g - 2 m_2 a_{1y}
+\end{equation}
+Uguagliando le due espressioni di $T_2$ ed elidendo la massa comune $m_2 \neq 0$:
+\begin{equation}
+    \frac{\eta g}{2} + \frac{\eta}{2} a_{1y} = g - 2 a_{1y}
+\end{equation}
+Raggruppando i termini omologhi:
+\begin{equation}
+    a_{1y} \left( \frac{\eta}{2} + 2 \right) = g \left( 1 - \frac{\eta}{2} \right) \iff a_{1y} (\eta + 4) = g (2 - \eta)
+\end{equation}
+da cui si ricavano le accelerazioni dei due corpi:
+\begin{align}
+    a_{1y} &= g \, \frac{2 - \eta}{\eta + 4} \\
+    a_{2y} &= -2g \, \frac{2 - \eta}{\eta + 4}
+\end{align}
+Poiché $\eta = 1{,}8 < 2$, si nota che $a_{1y} > 0$ (la massa 1 accelera verso l'alto) e $a_{2y} < 0$ (la sbarra 2 accelera verso il basso). Nonostante $m_1>m_2$, il rapporto tra le tensioni rende possibile questo verso delle accelerazioni. Il valore di soglia è $m_1=2m_2$, non $m_1=m_2$.
+
+\subsection{Moto relativo e determinazione del tempo di transito}
+Il moto reciproco è descritto dalla cinematica relativa unidimensionale. Fissato un sistema di riferimento solidale alla sbarra 2, l'accelerazione relativa del corpo 1 rispetto al corpo 2 è:
+\begin{equation}
+    a_{\text{rel}} = a_{1y} - a_{2y} = a_{1y} - (-2 a_{1y}) = 3 a_{1y} = 3g \, \frac{2 - \eta}{\eta + 4}
+\end{equation}
+Essendo l'accelerazione relativa costante e partendo da quiete relativa ($v_{\text{rel}}(0) = 0$), la legge oraria del moto relativo è:
+\begin{equation}
+    s_{\text{rel}}(t) = \frac{1}{2} a_{\text{rel}} t^2
+\end{equation}
+La condizione di allineamento finale con l'estremità superiore della sbarra corrisponde a percorrere l'intera lunghezza $L$:
+\begin{equation}
+    s_{\text{rel}}(T^*) = L \implies L = \frac{1}{2} a_{\text{rel}} (T^*)^2
+\end{equation}
+Risolvendo rispetto all'incognita temporale $T^*$:
+\begin{equation}
+    T^* = \sqrt{\frac{2L}{a_{\text{rel}}}} = \sqrt{\frac{2L (\eta + 4)}{3g(2 - \eta)}}
+\end{equation}
+
+Sostituendo i dati numerici forniti ($L = 1\text{ m}$, $\eta = 1{,}8$, $g \approx 9{,}81\text{ m/s}^2$):
+\begin{equation}
+    T^* = \sqrt{\frac{2 \cdot 1 \cdot (1{,}8 + 4)}{3 \cdot 9{,}81 \cdot (2 - 1{,}8)}} = \sqrt{\frac{11{,}6}{5{,}886}} \approx 1{,}40\text{ s}
+\end{equation}
+
+Il risultato temporale richiede $\eta<2$ e funi sempre tese. Per $\eta=2$ il sistema lasciato da fermo resta in equilibrio; per $\eta>2$ il moto relativo iniziale avviene nel verso opposto e l'allineamento richiesto non è raggiunto a partire da queste condizioni iniziali.

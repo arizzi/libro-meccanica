@@ -12,6 +12,9 @@ jobs:
   pdf:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      digest: ${{ steps.upload.outputs.artifact-digest }}
     steps:
       - name: Scarica il sorgente
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,9 +43,49 @@ jobs:
           fi
 
       - name: Rendi disponibile il PDF
+        id: upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           path: meccanica.pdf
           archive: false
           if-no-files-found: error
           retention-days: 30
+
+  release:
+    needs: pdf
+    if: github.repository == 'arizzi/libro-meccanica' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency: release-pdf
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Aggiorna il PDF della release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ARTIFACT_ID: ${{ needs.pdf.outputs.artifact-id }}
+          DIGEST: ${{ needs.pdf.outputs.digest }}
+        run: |
+          # Con archive: false l'endpoint /zip restituisce direttamente il PDF.
+          gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT_ID/zip" > meccanica.pdf
+          printf '%s  meccanica.pdf\n' "$DIGEST" | sha256sum --check
+          [[ "$(head -c 5 meccanica.pdf)" == '%PDF-' ]]
+
+          # Una compilazione precedente può terminare dopo quella più recente.
+          current=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "Il ramo main è avanzato. Mantengo il PDF già pubblicato."
+            exit 0
+          fi
+
+          # --clobber rimuove il vecchio file prima del caricamento.
+          gh release download pdf --pattern meccanica.pdf --dir precedente
+          if ! gh release upload pdf meccanica.pdf --clobber; then
+            gh release upload pdf precedente/meccanica.pdf
+            exit 1
+          fi
+          url="$GITHUB_SERVER_URL/$GH_REPO"
+          gh release edit pdf --notes "[Scarica il libro in PDF]($url/releases/download/pdf/meccanica.pdf) · [Sorgenti di questa edizione]($url/tree/$GITHUB_SHA)"

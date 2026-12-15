@@ -1,6 +1,6 @@
 \chapter{Strumenti matematici per la meccanica}
 \label{c02:chapter}
-Le equazioni del moto richiedono strumenti algebrici, geometrici e di analisi. Questo capitolo ne presenta le proprietà operative e il significato geometrico, con attenzione alle dimensioni fisiche degli argomenti e dei risultati.
+Riprendiamo alcuni strumenti di algebra, geometria e analisi. Ci abitueremo a leggere una formula anche quando cambiano i nomi delle variabili e a controllare le dimensioni delle grandezze che vi compaiono.
 
 \section{Algebra di base e geometria analitica}
 \label{reg:algebra}
@@ -40,11 +40,11 @@ Il comportamento qualitativo della curva è determinato dai seguenti parametri:
         \item $\Delta = 0$: la parabola è tangente all'asse $x$ (radice reale doppia);
         \item $\Delta < 0$: nessuna intersezione reale con l'asse delle ascisse.
     \end{itemize}
-    \item \textbf{Vertice della parabola}: il punto stazionario, ricavabile annullando la derivata prima $\frac{\mathrm{d}y}{\mathrm{d}x} = 2ax + b = 0$, ha ascissa:
+    \item \textbf{Vertice della parabola}. Completiamo il quadrato scrivendo $y=a(x+b/(2a))^2-\Delta/(4a)$. Il vertice si trova dove si annulla il termine al quadrato, quindi la sua ascissa è
     \begin{equation}
         x_V = -\frac{b}{2a}.
     \end{equation}
-    L'ordinata corrispondente si ottiene valutando la funzione nel vertice: $y_V = y(x_V) = -\frac{\Delta}{4a}$.
+    L'ordinata del vertice è $y_V = -\Delta/(4a)$.
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -54,7 +54,7 @@ Il comportamento qualitativo della curva è determinato dai seguenti parametri:
 \label{c02:fig:parabola_lavagna}
 \end{figure}
 
-Ritroveremo la parabola nella traiettoria di una palla lanciata obliquamente, se trascuriamo l'aria e consideriamo costante l'accelerazione di gravità. Facciamo già una distinzione. Se lanciamo la palla in verticale, anche in quel caso la quota è una funzione di secondo grado del tempo, ma nello spazio la palla percorre una retta.
+Se la parabola è rivolta verso il basso, qual è il valore massimo di $y$? Attenzione a quale delle due coordinate del vertice ci interessa. L'ascissa ci dice \emph{dove} si raggiunge il massimo, l'ordinata ci dice \emph{quanto vale}.
 
 \subsection{Forme di rappresentazione di una curva piana}
 Una curva su un piano cartesiano può essere formalmente descritta in tre modalità distinte:
@@ -78,7 +78,7 @@ Una curva su un piano cartesiano può essere formalmente descritta in tre modali
             y = y(t).
         \end{cases}
     \end{equation}
-    In cinematica, il parametro $t$ rappresenta il \textbf{tempo} e le equazioni parametriche descrivono la \textbf{legge oraria}, la cui traccia nello spazio geometrico individua la \textbf{traiettoria}.
+    Per esempio, prendiamo $x=t$ e $y=t^2$. Quale curva otteniamo al variare di $t$ in $\mathbb R$? Eliminando il parametro ritroviamo la parabola $y=x^2$.
 \end{enumerate}
 
 
@@ -186,7 +186,7 @@ Proviamo a rimettere il pendolo in basso. Per $\theta=0$ la proiezione vale $L$,
         h = L - L \cos(\theta) = L(1 - \cos(\theta)).
         \label{c02:eq:altezza_pendolo}
     \end{equation}
-Questa geometria servirà per calcolare l'energia potenziale del pendolo.
+Per $\theta=\pi/2$ il filo è orizzontale. Ritroviamo $h=L$, come ci aspettiamo.
 
 \par\noindent\begin{minipage}{\linewidth}\centering
 \input{figures/ch02_fig04}
@@ -202,13 +202,13 @@ Questa geometria servirà per calcolare l'energia potenziale del pendolo.
 \label{reg:differentiation}
 
 \subsection{Significato geometrico e rapporto incrementale}
-Sia $y = f(x)$ una funzione reale di variabile reale. Dati due punti distinti $x_1$ e $x_2$, si definisce l'incremento della variabile indipendente come:
+Prendiamo due punti del grafico di $y=f(x)$ di ascisse $x_1$ e $x_2$ distinte. Se passiamo dal primo al secondo, di quanto cambia $x$? Usiamo la lettera $\Delta$ per indicare la differenza fra il valore finale e quello iniziale,
 \begin{equation}
     \Delta x = x_2 - x_1 = x_f - x_i.
 \end{equation}
-La corrispondente variazione della funzione è $\Delta y = f(x_2) - f(x_1)$. Il \textbf{rapporto incrementale} esprime la pendenza media della retta secante passante per i punti $(x_1, f(x_1))$ e $(x_2, f(x_2))$:
+Facciamo la stessa cosa per le ordinate. Otteniamo $\Delta y = f(x_2) - f(x_1)$. La pendenza della retta che unisce i due punti, la \textbf{secante}, è il \textbf{rapporto incrementale}
 \begin{equation}
-    \frac{\Delta y}{\Delta x} = \frac{f(x_2)-f(x_1)}{x_2-x_1},
+    \frac{\Delta y}{\Delta x} = \frac{f(x_2)-f(x_1)}{x_2-x_1}.
 \end{equation}
 In assi omogenei con la stessa scala il rapporto è $\tan\alpha$, dove $\alpha$ è l'inclinazione della secante. In generale il rapporto ha dimensioni $[f]/[x]$.
 
@@ -219,29 +219,29 @@ In assi omogenei con la stessa scala il rapporto è $\tan\alpha$, dove $\alpha$ 
 \label{c02:fig:rapporto_incrementale}
 \end{figure}
 
-Passando al limite per $\Delta x \to 0$, si definisce la \textbf{derivata prima} nel punto, la quale rappresenta geometricamente il coefficiente angolare della retta tangente alla curva in quel punto:
+Teniamo fisso il primo punto, di ascissa $x$, e avviciniamo il secondo, di ascissa $x+\Delta x$. Se il rapporto incrementale ha limite finito per $\Delta x\to 0$, otteniamo la \textbf{derivata prima} di $f$ in $x$,
 \begin{equation}
     f'(x) = \lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x} = \lim_{\Delta x \to 0} \frac{f(x + \Delta x) - f(x)}{\Delta x}.
 \end{equation}
+Sul grafico siamo passati dalla pendenza della secante a quella della tangente.
 
 \subsection{Notazione di Leibniz e notazione puntata di Newton}
-Siamo abituati a chiamare $x$ la variabile indipendente e a derivare $f(x)$ rispetto a $x$. Appena cominciamo a studiare il moto di un corpo lungo una retta, come chiamiamo la sua posizione? Proprio $x$. E siccome la posizione cambia nel tempo, scriviamo $x(t)$. La $x$ è passata a fare il lavoro che prima faceva la $f$.
-
-Conviene allora abituarsi a dire sia \emph{che cosa} deriviamo sia \emph{rispetto a che cosa}. Nella \textbf{notazione di Leibniz}, per la funzione di partenza scriviamo
+Quando scriviamo $f(x)$ siamo abituati a chiamare $x$ la variabile indipendente. Se la stessa funzione la scriviamo $z(q)$, cambia qualcosa nel calcolo della derivata? Nella \textbf{notazione di Leibniz} scriviamo nei due casi
 \begin{equation}
-    \frac{\mathrm{d}f}{\mathrm{d}x}.
+    \frac{\mathrm df}{\mathrm dx} \qquad \text{e} \qquad \frac{\mathrm dz}{\mathrm dq}.
 \end{equation}
-Per la posizione scriveremo invece $\mathrm dx/\mathrm dt$. Possiamo già leggere le dimensioni della derivata, $[\mathrm dx/\mathrm dt]=[x]/[t]$, così come in generale $[\mathrm df/\mathrm dx]=[f]/[x]$.
+Proviamo ora a chiamare la funzione $x$ e la variabile indipendente $t$. Scriviamo $x(t)$ e la derivata diventa $\mathrm dx/\mathrm dt$. La $x$ è finita al numeratore! Conviene sempre chiedersi \emph{che cosa} stiamo derivando e \emph{rispetto a che cosa}.
 
-Quando la variabile indipendente è il \textbf{tempo} $t$, si adotta comunemente la convenzione di Newton ponendo un punto sovrapposto alla variabile dipendente:
+Quando deriviamo rispetto al \textbf{tempo} $t$, possiamo abbreviare la scrittura mettendo un punto sopra il nome della funzione. Due punti indicano che abbiamo derivato due volte rispetto al tempo.
 \begin{align}
-\frac{\mathrm{d}x}{\mathrm{d}t} &= \dot{x} \quad (\text{componente della velocità lungo }x), \\
-    \frac{\mathrm{d}^2x}{\mathrm{d}t^2} &= \ddot{x} \quad (\text{componente dell'accelerazione lungo }x).
+    \dot{x} &= \frac{\mathrm{d}x}{\mathrm{d}t}, \\
+    \ddot{x} &= \frac{\mathrm{d}^2x}{\mathrm{d}t^2}.
 \end{align}
-Per la derivata seconda rispetto a una variabile generica $x$, la notazione di Leibniz si scrive:
+Torniamo a $f(x)$. Per calcolare la \textbf{derivata seconda} prendiamo la derivata prima e la deriviamo a sua volta,
 \begin{equation}
-    \frac{\mathrm{d}^2f}{\mathrm{d}x^2} = \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\mathrm{d}f}{\mathrm{d}x}\right).
+    f''(x)=\frac{\mathrm{d}^2f}{\mathrm{d}x^2} = \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\mathrm{d}f}{\mathrm{d}x}\right).
 \end{equation}
+Attenzione a dove compaiono i due $2$. Le dimensioni di $f'$ sono $[f]/[x]$. Derivando ancora dividiamo di nuovo per $[x]$ e otteniamo $[f]/[x]^2$. Se $x(t)$ si misura in metri e $t$ in secondi, $\dot x$ si misura in $\mathrm{m/s}$ e $\ddot x$ in $\mathrm{m/s^2}$. Che cosa misureremmo in $\mathrm{m^2/s^2}$? Il quadrato della derivata prima, $(\dot x)^2$.
 
 \subsection{Regole di derivazione fondamentali}
 Di seguito si riassumono le regole operative essenziali:
@@ -260,26 +260,32 @@ Di seguito si riassumono le regole operative essenziali:
     \end{equation}
 \end{itemize}
 
+Riprendiamo la parabola $y=ax^2+bx+c$. Nel vertice la tangente è orizzontale. Ponendo $y'=2ax+b=0$ ritroviamo proprio $x_V=-b/(2a)$.
+
 \subsection{Regola della catena (chain rule)}
-Sia $f(x) = g(h(x))$ una funzione composta. Ponendo $y = h(x)$, la derivata prima rispetto ad $x$ si esprime mediante la regola della catena:
+Se $f(x)=g(h(x))$, diamo un nome all'argomento di $g$. Posto $u=h(x)$, la \textbf{regola della catena} ci dice che
 \begin{equation}
-    \frac{\mathrm{d}f}{\mathrm{d}x} = \frac{\mathrm{d}g}{\mathrm{d}y} \cdot \frac{\mathrm{d}y}{\mathrm{d}x} = \frac{\mathrm{d}g(h(x))}{\mathrm{d}h} \cdot \frac{\mathrm{d}h(x)}{\mathrm{d}x}.
+    \frac{\mathrm{d}f}{\mathrm{d}x} = \frac{\mathrm{d}g}{\mathrm{d}u} \cdot \frac{\mathrm{d}u}{\mathrm{d}x} = g'\big(h(x)\big)\,h'(x).
     \label{c02:eq:chain_rule}
 \end{equation}
 
-\begin{esercizioteoria}{Derivare una legge oscillatoria}
-\textbf{Prova tu.} Trova la velocità di una particella che oscilla lungo l'asse $x$ secondo la legge
+\begin{esercizioteoria}{Rispetto a quale variabile stiamo derivando?}
+\textbf{Prova tu.} Calcola la derivata rispetto al tempo $t$ della funzione
 \begin{equation}
     x(t) = A \cos(\omega t),
 \end{equation}
-dove $A$ è l'ampiezza (in metri), $t$ è il tempo (in secondi) e $\omega$ è la pulsazione (in $\mathrm{rad/s}$ o $\mathrm{s^{-1}}$). Consideriamo $A$ e $\omega$ costanti.
+con $A$ e $\omega$ costanti. Se $t$ si misura in secondi e $x$ in metri, quali unità di misura devono avere le due costanti?
 
-\textbf{Svolgimento.} Se ci fermiamo a $-A\sin(\omega t)$, abbiamo ancora una lunghezza. Eppure ricordiamo bene che la derivata del coseno è meno il seno. Rispetto a che cosa abbiamo derivato? Rispetto all'argomento del coseno, $u=\omega t$. Per ottenere la velocità ci manca la derivata di $u$ rispetto al tempo.
+\textbf{Svolgimento.} L'argomento del coseno è un numero puro, quindi $\omega$ si misura in $\mathrm{s^{-1}}$. Anche il coseno restituisce un numero puro. I metri vengono da $A$.
+
+La derivata del coseno è meno il seno. Viene allora spontaneo scrivere $-A\sin(\omega t)$. Questo risultato si misura ancora in metri. Quale derivata abbiamo calcolato?
+
+Chiamiamo $u=\omega t$ l'argomento del coseno. Abbiamo calcolato $\mathrm dx/\mathrm du$. Per derivare rispetto a $t$ ci manca il fattore $\mathrm du/\mathrm dt=\omega$.
 \begin{align}
-    \dot{x}(t) &= \frac{\mathrm{d}x}{\mathrm{d}t} = \frac{\mathrm{d}(A \cos(u))}{\mathrm{d}u} \cdot \frac{\mathrm{d}u}{\mathrm{d}t} = \big(-A \sin(u)\big) \cdot \omega \\
+    \dot{x}(t) &= \frac{\mathrm{d}x}{\mathrm{d}u}\,\frac{\mathrm{d}u}{\mathrm{d}t} = \big(-A \sin u\big)\,\omega \\
     &=-A \omega \sin(\omega t).
 \end{align}
-È proprio il fattore $\omega$ a trasformare i metri in metri al secondo.
+Ora le unità tornano. Il prodotto $A\omega$ si misura in metri al secondo.
 \end{esercizioteoria}
 
 

@@ -1,10 +1,10 @@
 \chapter{Vettori e rappresentazioni cartesiane}
 \label{c03:chapter}
 \section{Un esempio di calcolo con il tempo}
-Prima di introdurre le grandezze vettoriali, applichiamo gli strumenti del capitolo precedente a una funzione del tempo. Le notazioni $\dot x=\mathrm dx/\mathrm dt$ e $\ddot x=\mathrm d^2x/\mathrm dt^2$ rendono più compatta la scrittura delle leggi del moto.
+Prima di passare ai vettori, proviamo a derivare e a integrare la stessa funzione. Nella derivata usiamo la regola della catena, nell'integrale il cambio di variabile. Che fine fa, nei due calcoli, il fattore che viene dall'argomento dell'esponenziale?
 
 \begin{esercizioteoria}{Derivate e primitiva di un esponenziale}
-\textbf{Per allenarti.} Data la legge $x(t)=A\,e^{-t/\tau}$, calcola la derivata prima, la seconda e una primitiva. Sai riconoscere la regola per la derivata di ordine $n$?
+\textbf{Per allenarti.} Data la funzione $x(t)=A\,e^{-t/\tau}$, calcola la derivata prima, la seconda e una primitiva. Sai riconoscere la regola per la derivata di ordine $n$?
 
 \textbf{Soluzione per l'autoverifica.} Riprendiamo la funzione
 \begin{equation}
@@ -88,7 +88,7 @@ Torniamo alla telecamera e facciamo una scelta particolarmente comoda. Orientiam
 È un controllo utile ogni volta che cambiamo assi. Diciamo che il modulo è \textbf{invariante per rotazioni} degli assi attorno all'origine.
 
 \subsection{Scalari e omogeneità dimensionale}
-Distinguiamo gli \textbf{scalari} (numeri appartenenti a $\mathbb{R}$, invarianti per rotazione delle coordinate) dai \textbf{vettori}. Inoltre, dal punto di vista dell'analisi dimensionale, se una grandezza vettoriale possiede una certa unità di misura (ad esempio $\mathrm{m/s}$ per la velocità), tutte le sue componenti cartesiane e il suo modulo condividono obbligatoriamente la medesima unità di misura.
+La distanza $d$ della telecamera da $O$ è uno \textbf{scalare}. Basta un numero, fissata l'unità di misura, e quel numero rimane lo stesso quando ruotiamo gli assi. Per il \textbf{vettore} $\overrightarrow{OT}$ servono anche la direzione e il verso. Se misuriamo $d$ in metri, anche le tre componenti sono espresse in metri. In generale le componenti di un vettore hanno le stesse dimensioni del suo modulo.
 
 \section{Operazioni con i vettori}
 \label{reg:vector-operations}

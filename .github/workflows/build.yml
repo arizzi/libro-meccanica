@@ -19,6 +19,7 @@ jobs:
       - name: Scarica il sorgente
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Installa TeX Live
@@ -35,8 +36,22 @@ jobs:
       - name: Compila il libro e risolvi i riferimenti
         shell: bash
         run: |
+          tag=$(git tag --points-at HEAD --list 'v[0-9]*')
+          source=meccanica.tex
+          if [[ -n "$tag" ]]; then
+            if ! grep -Fxq "\\newcommand{\\versionelibro}{$tag}" meccanica.tex ||
+               ! grep -Fq "/tree/$tag)" README.md ||
+               ! grep -Fq "/download/$tag/meccanica.pdf)" README.md; then
+              echo "::error::Il tag $tag deve coincidere con la versione nel libro e nel README."
+              exit 1
+            fi
+          else
+            source="\\def\\suffissoversione{+${GITHUB_SHA:0:12}}\\def\\riferimentoGit{$GITHUB_SHA}\\input{meccanica.tex}"
+          fi
+          SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          export SOURCE_DATE_EPOCH
           for pass in 1 2 3; do
-            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error meccanica.tex
+            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error -jobname=meccanica "$source"
           done
           if grep -Eq 'There were undefined references|Label\(s\) may have changed' meccanica.log; then
             exit 1

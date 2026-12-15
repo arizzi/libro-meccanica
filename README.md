@@ -1,6 +1,6 @@
 # Meccanica. Dalle misure ai sistemi di punti
 
-**[Scarica il libro in PDF · Versione v0.1](https://github.com/arizzi/libro-meccanica/releases/download/v0.1/meccanica.pdf)** · [Sorgenti del tag v0.1](https://github.com/arizzi/libro-meccanica/tree/v0.1)
+**[Scarica il libro in PDF · Versione v0.2](https://github.com/arizzi/libro-meccanica/releases/download/v0.2/meccanica.pdf)** · [Sorgenti del tag v0.2](https://github.com/arizzi/libro-meccanica/tree/v0.2)
 
 È disponibile anche il [PDF dell’ultima compilazione riuscita di `main`](https://github.com/arizzi/libro-meccanica/releases/download/pdf/meccanica.pdf).
 Nelle versioni intermedie, il codice dopo il segno `+` in copertina identifica il commit.

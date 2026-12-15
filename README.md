@@ -20,9 +20,4 @@ In caso di dubbi, invitiamo gli studenti e gli altri lettori a rivolgersi ai
 docenti o ad [aprire una segnalazione (*issue*) su GitHub](https://github.com/arizzi/libro-meccanica/issues/new),
 indicando la versione riportata in copertina, la pagina e il passaggio da chiarire.
 
-## Versioni precedenti
 
-Per consultare una versione degli ultimi 30 giorni, accedi a GitHub e apri le
-[compilazioni riuscite di `main`](https://github.com/arizzi/libro-meccanica/actions/workflows/build.yml?query=branch%3Amain+is%3Asuccess).
-Scegli la compilazione che ti interessa e scarica **meccanica.pdf** dalla sezione
-**Artifacts**.

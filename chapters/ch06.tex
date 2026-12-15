@@ -7,12 +7,22 @@ Le definizioni di velocità e accelerazione si estendono allo spazio componente 
 \vec r(t)=x(t)\hat\imath+y(t)\hat\jmath+z(t)\hat k,\qquad
 \vec v=\frac{d\vec r}{dt},\qquad \vec a=\frac{d\vec v}{dt}.
 \end{equation}
-Le relazioni inverse, già introdotte per il moto rettilineo, valgono componente per componente:
+Come si integra un vettore? In un breve intervallo $\Delta t$ lo
+spostamento è approssimativamente $\vec v(t)\,\Delta t$. Mettiamo in
+fila questi piccoli spostamenti, la coda di ciascuno sulla punta del
+precedente. La spezzata segue la traiettoria, mentre la somma vettoriale
+unisce il punto di partenza al punto d'arrivo. Nel limite otteniamo
+l'integrale. Per calcolarlo basta sommare separatamente le componenti
+lungo ciascuno dei tre assi fissi. Lo stesso vale per le variazioni di
+velocità.
 \begin{equation}
 \vec v(t)=\vec v_0+\int_0^t\vec a(t')\,dt',\qquad
 \vec r(t)=\vec r_0+\int_0^t\vec v(t')\,dt'.
 \end{equation}
-La velocità è tangente alla traiettoria; l'accelerazione descrive sia la variazione del suo modulo sia quella della sua direzione. Pertanto un moto uniforme lungo una curva può avere accelerazione diversa da zero. Il moto circolare permette di calcolare esplicitamente questo secondo contributo.
+Se alla fine facciamo tre conti come quelli del moto rettilineo, a che
+cosa servono i vettori? Pensiamo a un moto uniforme su una circonferenza.
+La velocità scalare è costante. La direzione della tangente invece cambia
+e vogliamo calcolare l'accelerazione dovuta proprio a questo cambiamento.
 
 \section{Coordinate angolari e versori mobili}
 Consideriamo una circonferenza di raggio $R$, centrata nell'origine e contenuta nel piano $xy$. La posizione è descritta da un angolo continuo $\theta(t)$, misurato in radianti nel verso antiorario:
@@ -34,11 +44,77 @@ I versori polari sono
 \hat\rho=\cos\theta\,\hat\imath+\sin\theta\,\hat\jmath,\qquad
 \hat\theta=-\sin\theta\,\hat\imath+\cos\theta\,\hat\jmath.
 \end{equation}
-Hanno modulo uno e prodotto scalare nullo. Il vettore posizione e la velocità sono
+Per controllare il segno del seno in $\hat\theta$ basta guardare un
+punto del primo quadrante. La tangente nel verso degli angoli crescenti
+punta a sinistra e in alto. Possiamo anche verificare che entrambi i
+versori abbiano modulo uno e che il loro prodotto scalare sia nullo.
+Con questi versori scriviamo
 \begin{equation}
 \vec r=R\hat\rho,\qquad \vec v=R\omega\hat\theta=v_s\hat\theta.
 \end{equation}
-Pur essendo unitari, questi versori dipendono dal tempo. Derivando le componenti con la regola della catena,
+
+\section{Moto circolare uniforme e accelerazione centripeta}
+\label{reg:circular-theory}
+Per ricavare $\theta(t)$ da $\omega(t)$ stiamo cambiando lettera, ma
+stiamo facendo la stessa operazione che ci ha permesso di risalire
+da $v(t)$ a $x(t)$ nel moto rettilineo. Mettiamo a confronto le due
+relazioni.
+\[
+ x(t)=x_0+\int_0^t v(t')\,dt',\qquad
+ \theta(t)=\theta_0+\int_0^t\omega(t')\,dt'.
+\]
+Nel moto circolare uniforme $\omega=\omega_0$ è costante e quindi
+$\theta(t)=\theta_0+\omega_0t$. Per completare un giro occorre una
+variazione angolare di modulo $2\pi$. Se $\omega_0\ne0$, il periodo $T$
+e la frequenza $f$ valgono
+\begin{equation}
+T=\frac{2\pi}{|\omega_0|},\qquad f=\frac1T,\qquad |\omega_0|=2\pi f.
+\end{equation}
+Il valore assoluto rende positivo il periodo in entrambi i versi di
+rotazione. Per $\omega_0=0$ il punto resta fermo.
+
+\subsection{Il triangolo delle velocità}
+Prendiamo due istanti separati da un breve intervallo $\Delta t>0$.
+Le velocità $\vec v_1$ e $\vec v_2$ hanno lo stesso modulo $v$.
+Trasportiamole alla stessa origine. Quale freccia dobbiamo aggiungere
+alla prima per ottenere la seconda? Quella che va dalla punta di
+$\vec v_1$ alla punta di $\vec v_2$.
+
+\bookfigure{\input{figures/ch06_fig02}}{La base del triangolo isoscele rappresenta la variazione di velocità. L'angolo al vertice è quello di cui è ruotato il raggio.}
+
+\paragraph{Prima il verso.}
+La differenza $\Delta\vec v$ è la base del triangolo isoscele. Quando
+$\Delta t$ tende a zero, le due velocità diventano quasi parallele e gli
+angoli alla base tendono a $90^\circ$. Nel limite l'accelerazione
+$\lim_{\Delta t\to0}\Delta\vec v/\Delta t$ è dunque perpendicolare
+alla velocità, cioè radiale. Per scegliere fra i due versi,
+guardiamo la seconda tangente dal punto di partenza. La nuova velocità ha
+acquistato una componente verso il centro, sia che si percorra la
+circonferenza in senso orario, sia che la si percorra in senso antiorario.
+
+\paragraph{Poi il modulo.}
+Ciascuna velocità è perpendicolare al proprio raggio. L'angolo tra le due
+velocità coincide quindi con quello tra i raggi. La base del
+triangolo ha perciò lunghezza $2v\sin(|\Delta\theta|/2)$. Dividendo per
+$\Delta t$ e usando $\sin u/u\to 1$ per $u\to0$, otteniamo
+\begin{equation}
+ |\vec a|=\lim_{\Delta t\to0^+}
+ \frac{2v\sin(|\Delta\theta|/2)}{\Delta t}
+ =v|\omega_0|=\frac{v^2}{R}.
+\end{equation}
+Il versore $\hat\rho$ punta verso l'esterno. Ecco l'origine del segno
+meno nell'espressione dell'\textbf{accelerazione centripeta}.
+\[
+ \vec a=-\frac{v^2}{R}\hat\rho=-R\omega_0^2\hat\rho.
+\]
+Il nome indica il verso dell'accelerazione. Quale forza la produca
+dipenderà dal sistema fisico.
+
+\subsection{La stessa accelerazione derivando i versori}
+In $\vec v=R\omega_0\hat\theta$ i primi due fattori sono costanti.
+Il terzo ha lunghezza costante, ma ruota. Deriviamone le componenti
+cartesiane ricordando che anche l'argomento $\theta(t)$ va derivato.
+Calcoliamo insieme le derivate di entrambi i versori.
 \begin{align}
 \frac{d\hat\rho}{dt}
 &=-\omega\sin\theta\,\hat\imath+\omega\cos\theta\,\hat\jmath
@@ -47,35 +123,22 @@ Pur essendo unitari, questi versori dipendono dal tempo. Derivando le componenti
 &=-\omega\cos\theta\,\hat\imath-\omega\sin\theta\,\hat\jmath
 =-\omega\hat\rho.
 \end{align}
-Sono queste derivate a produrre l'accelerazione anche quando $\omega$ è costante.
-
-\section{Moto circolare uniforme e accelerazione centripeta}
-\label{reg:circular-theory}
-Per $\omega=\omega_0$ costante si ha
-\begin{equation}
-\theta(t)=\theta_0+\omega_0t,\qquad
-T=\frac{2\pi}{|\omega_0|},\qquad f=\frac1T,\qquad |\omega_0|=2\pi f.
-\end{equation}
-Il periodo $T$ è positivo; per $\omega_0=0$ il punto è fermo e non compie una rotazione periodica. Derivando la velocità,
+Nel moto uniforme ritroviamo così
 \begin{equation}
 \vec a=R\omega_0\frac{d\hat\theta}{dt}
-=-R\omega_0^2\hat\rho=-\frac{v^2}{R}\hat\rho,
-\qquad v=|\vec v|.
+=-R\omega_0^2\hat\rho.
 \end{equation}
-L'accelerazione è rivolta verso il centro, perpendicolare alla velocità. Il termine \emph{centripeta} ne indica la direzione, senza identificare una particolare forza.
-
-Lo stesso risultato si ottiene geometricamente. Per un intervallo $\Delta t$
-abbastanza breve, i vettori velocità ai due estremi hanno lo stesso modulo
-$v$ e formano un angolo $|\Delta\theta|$. Trasportandoli alla stessa origine,
-\begin{equation}
-|\Delta\vec v|=2v\sin\frac{|\Delta\theta|}{2}.
-\end{equation}
-Dividendo per $\Delta t$ e passando al limite, $|\vec a|=v|\omega_0|=v^2/R$. La direzione limite della differenza è radiale entrante.
-
-\bookfigure{\input{figures/ch06_fig02}}{Il triangolo delle velocità quantifica il cambiamento di direzione nel moto circolare uniforme.}
+In quale passaggio di questa verifica abbiamo usato la costanza di $\omega$? Soltanto
+nell'ultima derivazione, quando abbiamo portato $\omega_0$ fuori dalla
+derivata di $\vec v$. Le due relazioni per i versori valgono anche se
+$\omega$ varia nel tempo.
 
 \section{Moto circolare vario}
-Se $\omega$ varia, la derivata del prodotto fornisce
+Dire che il moto circolare è vario significa che cambia il modulo della
+velocità. Attenzione a non dare per scontato che l'accelerazione angolare
+sia costante. Anche questo sarebbe un caso particolare. Deriviamo
+quindi anche il fattore $\omega(t)$.
+La regola di derivazione del prodotto ci dà subito i due contributi.
 \begin{equation}
 \vec a=\frac{d}{dt}(R\omega\hat\theta)
 =R\alpha\hat\theta-R\omega^2\hat\rho
@@ -91,11 +154,16 @@ Dunque $a_s=0$ non implica $\vec a=\vec0$. Questa distinzione resta valida per t
 
 \section{Moto circolare con velocità assegnata in funzione dell'arco}
 \label{reg:circular-variable-speed}
-Un punto percorre una circonferenza di raggio $R$ con velocità scalare positiva
+Un punto percorre una circonferenza di raggio $R$ con legge
 \begin{equation}
 v_s(s)=k\sqrt s,\qquad k>0,\qquad s\ge0,
 \end{equation}
 dove $[k]=\mathrm{m}^{1/2}\mathrm{s}^{-1}$. Si vogliono ricavare la legge oraria e l'angolo $\beta$ fra velocità e accelerazione.
+
+L'argomento della radice è un arco, non un tempo. Non possiamo
+derivare $k\sqrt{s}$ rispetto a $s$ e chiamare il risultato accelerazione.
+Una strada consiste nel trovare prima $s(t)$, l'altra nell'usare la
+regola della catena.
 
 Per il ramo che comincia a muoversi immediatamente da $s(0)=0$,
 \begin{equation}
@@ -129,7 +197,9 @@ Per $v_s>0$, il prodotto scalare con $\vec v=v_s\hat\theta$ dà
 =\frac{a_T}{|\vec a|}
 =\frac1{\sqrt{1+4s^2/R^2}}.
 \end{equation}
-Equivalentemente, il triangolo delle componenti fornisce
+Il contributo centripeto è sparito dal numeratore perché è ortogonale
+alla velocità. È ancora presente nel modulo al denominatore. Lo si vede
+anche dal triangolo delle componenti, che dà
 \begin{equation}
 \tan\beta=\frac{a_c}{a_T}=\frac{2s}{R},\qquad
 \beta(s)=\arctan\frac{2s}{R}.
@@ -140,7 +210,15 @@ All'istante iniziale la velocità è nulla e il suo angolo con l'accelerazione n
 
 \section{Un raccordo circolare con accelerazione angolare costante}
 \label{reg:circular-exercises}
-Un punto entra in una curva di raggio $R$ con velocità angolare $\omega_0$ e accelerazione angolare costante $\alpha_0$. La variazione angolare da compiere è $\Delta\theta$.
+Un'auto imbocca una curva di raggio $R$ con velocità angolare $\omega_0$
+e accelerazione angolare costante $\alpha_0$. La variazione angolare da
+compiere è $\Delta\theta$. Cerchiamo l'angolo fra velocità e accelerazione
+appena prima che l'auto esca dalla curva.
+
+Da dove cominciare? Possiamo partire anche dal fondo. Per trovare
+l'angolo ci servono le due componenti dell'accelerazione. Quella
+tangenziale, $R\alpha_0$, è già nota. Quella centripeta richiede la
+velocità angolare all'uscita. Ora sappiamo quale dato procurarci.
 Per il caso di percorrenza nel verso positivo con $\omega_0\ge0$, $\alpha_0>0$ e $\Delta\theta>0$,
 \begin{equation}
 \theta(t)=\theta_0+\omega_0t+\frac12\alpha_0t^2,\qquad

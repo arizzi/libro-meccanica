@@ -182,13 +182,17 @@ potenza:
         =\int_{t_A}^{t_B}P\,\mathrm d t,
  \qquad P=\vec F\cdot\vec v.
 \]
-Ma l'uguaglianza
+Ripercorriamo il conto a ritroso. Per quale di tutti questi segni di
+uguale abbiamo avuto bisogno del secondo principio? Per nessuno di quelli
+qui sopra. Abbiamo usato le definizioni e scritto $\mathrm d\vec s=\vec v\,\mathrm dt$.
+La dinamica entra quando scriviamo
 \begin{equation}
- \boxed{\Delta K=\mathcal L_{\mathrm{tot}}}
+ \boxed{\Delta K=\mathcal L_{\mathrm{tot}}}.
  \label{c15:eq:teorema}
 \end{equation}
-non è un'ulteriore definizione: è il risultato fisico che abbiamo ricavato da
-$\vec F=m\vec a$. Si chiama \textbf{teorema delle forze vive}, o
+Per passare dal lavoro totale alla variazione di energia cinetica abbiamo
+sostituito alla risultante delle forze $m\vec a$. È questo il contenuto
+fisico del \textbf{teorema delle forze vive}, o
 \textbf{teorema dell'energia cinetica}. Fin qui $\vec F$ è la risultante,
 quindi il lavoro che compare nel teorema è quello totale.
 
@@ -374,16 +378,22 @@ chiedersi se lavoro ed energia permettano di risolverlo senza la legge oraria.
 
 \section{L'attrito fa sempre lavoro negativo?}\label{reg:c15-friction-work}
 
-Nell'esercizio precedente sì. Ma possiamo far accelerare un portafogli
-trascinandolo con la mano, oppure tirando un foglio su cui è appoggiato:
-l'attrito può essere la forza che lo mette in moto e ne aumenta l'energia
-cinetica. Quindi il lavoro dell'attrito su un corpo non è sempre negativo.
+Nell'esercizio precedente sì. Ora appoggiamo un portafogli su un foglio
+di carta e tiriamo il foglio verso destra abbastanza in fretta da farlo
+scorrere sotto il portafogli. Prima che il foglio sfugga, il portafogli
+ha già acquistato un po' di velocità verso destra. Chi lo ha accelerato?
+La mano ha tirato soltanto il foglio.
 
-Il punto da ricordare è che l'attrito dinamico non si oppone alla velocità
-del corpo in qualunque riferimento: si oppone al \emph{moto relativo fra le
-superfici a contatto}. Quando muoviamo la mano o il foglio, l'attrito si oppone
-allo scorrimento del portafogli rispetto alla superficie, non necessariamente
-al moto del portafogli rispetto al laboratorio.
+Seguiamo il portafogli dal laboratorio. Finché il foglio gli scorre sotto,
+il portafogli scivola verso sinistra rispetto alla carta. L'attrito lo
+spinge a destra e compie lavoro positivo. Appena il portafogli si trova a
+scivolare sul tavolo fermo, l'attrito lo frena e compie lavoro negativo.
+
+In entrambi i tratti c'è attrito \emph{dinamico}. È cambiato il verso
+dello scorrimento relativo fra le superfici a contatto. Per trovare il
+verso dell'attrito serve quello scorrimento. Per calcolarne il lavoro
+sul portafogli serve invece lo spostamento del portafogli nel riferimento
+scelto.
 
 Invertire il verso degli assi non cambia il segno del lavoro: cambiano insieme
 le componenti della forza e dello spostamento, e il loro prodotto scalare
@@ -405,10 +415,9 @@ tangenziale è diversa da zero. La potenza sul corpo è
  P_a=\vec F_a\cdot\vec v
  =-\mu_dN\,(\widehat{\vec v}_{\mathrm{rel}}\cdot\vec v).
 \]
-Il segno dipende dal prodotto scalare finale. Nel portafogli trascinato dal
-foglio, la velocità relativa può avere verso opposto alla velocità del
-portafogli e l'attrito può compiere lavoro positivo. Sul piano fermo, invece,
-$\vec v_{\mathrm{rel}}=\vec v$ e la potenza è negativa.
+Sul foglio $\widehat{\vec v}_{\mathrm{rel}}$ e $\vec v$ hanno versi
+opposti e dunque $P_a>0$ durante il trascinamento.
+Sul tavolo fermo $\vec v_{\mathrm{rel}}=\vec v$ e la potenza è negativa.
 
 L'ipotesi che il vincolo sia fermo conta anche per il lavoro della normale.
 Un piano che sale o scende può esercitare una normale che compie lavoro sul
@@ -511,7 +520,10 @@ per potenza positiva il modello è singolare esattamente all'arresto.
 
 \end{esempioteoria}
 
-Il kilowatt è un'unità di potenza; il kilowattora è invece un'unità di energia, perché è il prodotto di una potenza per un tempo. La conversione in joule sarà usata nell'\hyperref[reg:c16-auto]{esercizio dell'automobile elettrica}, insieme alla capacità della batteria.
+Il kilowatt misura una potenza. Per un'ora facciamo funzionare un
+apparecchio alla potenza costante di un kilowatt. Quanti joule di energia
+ha consumato? Provate a ricavare il fattore di conversione del kilowattora.
+Lo useremo per la \hyperref[c16:kwh-conversion]{batteria dell'automobile elettrica}.
 
 \section{Il piano inclinato e poi lo scivolo}\label{reg:c15-slide}
 

@@ -112,14 +112,14 @@ dove $m$ è il coefficiente ed $n$ l'esponente decimale. La potenza di dieci ind
 \end{equation}
 
 \subsection{Metodo dei fattori di conversione}
-Per convertire un valore espresso in unità non-SI nelle unità del Sistema Internazionale si moltiplica la grandezza per rapporti unitari (fattori di conversione il cui valore fisico al numeratore equivale esattamente a quello al denominatore):
+Per passare dai chilometri all'ora ai metri al secondo dobbiamo moltiplicare o dividere per $3{,}6$? Se ci viene il dubbio, lasciamo scritte le unità durante il calcolo. Moltiplichiamo per rapporti che valgono uno, scegliendone il verso in modo che le unità da eliminare si semplifichino.
 \begin{esempioteoria}{Cambiare unità senza cambiare grandezza}
 \begin{itemize}
     \item Conversione da $\text{km/h}$ a $\text{m/s}$:
     \begin{equation}
         v = 48\,\frac{\text{km}}{\text{h}} \cdot \left(\frac{1000\,\text{m}}{1\,\text{km}}\right) \cdot \left(\frac{1\,\text{h}}{3600\,\text{s}}\right) = \frac{48}{3{,}6}\,\frac{\text{m}}{\text{s}} \approx 13{,}33\,\frac{\text{m}}{\text{s}}.
     \end{equation}
-    La regola generale impone di \textbf{dividere per 3{,}6} per passare da $\text{km/h}$ a $\text{m/s}$, e di \textbf{moltiplicare per 3{,}6} per il verso opposto.
+Il chilometro al numeratore ci ha obbligato a mettere il chilometro al denominatore nel primo rapporto. Per l'ora abbiamo fatto il contrario. Ecco da dove viene la divisione per $3{,}6$. Per tornare ai chilometri all'ora invertiamo i due rapporti.
     \item Conversione da libbre ($\text{lb}$) a chilogrammi ($\text{kg}$), sapendo che $1\text{ lb} \approx 0{,}45\text{ kg}$:
     \begin{equation}
         m = 13\,\text{lb} \cdot \left(\frac{0{,}45\,\text{kg}}{1\,\text{lb}}\right) = 5{,}85\,\text{kg} \approx 5{,}9\,\text{kg}.
@@ -132,7 +132,9 @@ Per convertire un valore espresso in unità non-SI nelle unità del Sistema Inte
 \section{Cifre significative e regole di arrotondamento}
 \label{reg:precision}
 
-Le cifre significative indicano la precisione con cui si riporta un valore.
+Misuriamo con un metro a nastro il diametro di un tavolo rotondo. Leggiamo $1{,}200\,\mathrm m$ e calcoliamo l'area. La calcolatrice ci dà $1{,}130973\ldots\,\mathrm{m^2}$. Quante di queste cifre trascriviamo?
+
+Torniamo al metro a nastro. Se riusciamo ad apprezzare il millimetro, già sull'ultima cifra del diametro abbiamo qualche incertezza. Usare altre dieci cifre di $\pi$ nel calcolo non ci fa guadagnare nulla nella misura del diametro. Per decidere come scrivere il risultato cominciamo allora a contare le \textbf{cifre significative} dei dati.
 \begin{itemize}
     \item Gli zeri iniziali non sono significativi: $0032{,}27$ e $0{,}003227$ contano entrambi $4$ cifre significative.
     \item Gli zeri finali dopo la virgola sono significativi: $32{,}2700$ possiede $6$ cifre significative.
@@ -140,7 +142,7 @@ Le cifre significative indicano la precisione con cui si riporta un valore.
 \end{itemize}
 
 \subsection{Propagazione nelle operazioni algebriche}
-Nelle moltiplicazioni e divisioni, la regola pratica di presentazione richiede al risultato di conservare un numero di cifre significative pari a quello del dato d'ingresso che ne possiede di meno.
+Per prodotti e quozienti usiamo una regola pratica. Diamo al risultato tante cifre significative quante ne ha il dato misurato che ne ha meno. I fattori esatti, come il $2$ che divide il diametro per darci il raggio, non pongono alcun limite.
 \begin{esempioteoria}{Il volume di un cono}
 \textbf{Domanda.} Un cono ha raggio $r=1{,}42\,\mathrm m$ e altezza $H=6{,}013\,\mathrm m$. Quanto vale il suo volume e con quante cifre va presentato il risultato?
 
@@ -149,9 +151,13 @@ Nelle moltiplicazioni e divisioni, la regola pratica di presentazione richiede a
     V = \frac{1}{3}\pi (1{,}42)^2 (6{,}013) = 12{,}696865\ldots\text{ m}^3 \approx 12{,}7\,\text{m}^3.
 \end{equation}
 \end{esempioteoria}
+Proviamo a usare la stessa regola per una sottrazione. Prendiamo due misure espresse nella stessa unità, entrambe con quattro cifre significative.
+\begin{equation}
+    38{,}46 - 38{,}45 = 0{,}01.
+\end{equation}
+Dovremmo scrivere $0{,}01000$ per conservarne quattro? Vorrebbe dire conoscere i millesimi, i decimillesimi e i centomillesimi, quando di ciascuna misura conosciamo appena i centesimi. Nella differenza le cifre uguali si sono cancellate e ce n'è rimasta una sola significativa.
 
-
-Nelle somme e nelle differenze si conserva invece la posizione decimale meno precisa fra i dati. Si mantengono cifre di guardia nei passaggi intermedi e si arrotonda solo il risultato finale.
+Nelle somme e nelle differenze ci fermiamo alla posizione decimale meno precisa fra i dati. Nei passaggi intermedi manteniamo qualche cifra in più e arrotondiamo solo il risultato finale.
 
 \subsection{Arrotondamento}
 Si esamina la prima cifra scartata:
@@ -160,26 +166,17 @@ Si esamina la prima cifra scartata:
     \item Se è pari o superiore a 5 (es. 5, 6, 7, 8, 9), l'ultima cifra mantenuta viene incrementata di un'unità.
 \end{itemize}
 \begin{esempioteoria}{La superficie di un tavolo}
-\textbf{Domanda.} Calcola la superficie di un tavolo circolare di diametro $D = 1{,}200\text{ m}$ ($4$ cifre significative).
-
-\textbf{Svolgimento.}
+Riprendiamo il tavolo. Abbiamo scritto $D=1{,}200\,\mathrm m$ con due zeri dopo il $2$ proprio per indicare che siamo arrivati a leggere i millimetri. Teniamo quindi quattro cifre significative anche per l'area.
 \begin{equation}
     S = \pi \left(\frac{D}{2}\right)^2 = \pi \left(\frac{1{,}200}{2}\right)^2 = 1{,}130973\ldots\text{ m}^2 \doteq 1{,}131\,\text{m}^2.
 \end{equation}
 \end{esempioteoria}
 
-
-\paragraph{Attenzione alla cancellazione numerica:} La differenza tra due quantità sperimentali molto vicine comporta una drastica perdita di cifre significative:
-\begin{equation}
-    38{,}46 - 38{,}45 = 0{,}01 \quad (\text{si passa da 4 cifre significative a 1 sola cifra significativa}).
-\end{equation}
-
-
 \section{Richiami di matematica: dalla proporzionalità alla retta nel piano}
 \label{reg:proportions}
 
-\subsection{Struttura assiomatica vs fisica}
-In matematica le entità (insiemi, numeri, funzioni) sono definite a partire da assiomi; su di esse vengono dimostrati teoremi per via analitica.
+\subsection{Dai numeri alle relazioni fra grandezze}
+Per dare un significato allo zero, all'uno e al due possiamo pensare a un pastore che conta le pecore del gregge. Per definire i numeri naturali in matematica possiamo invece partire da assiomi e dimostrarne le proprietà senza ricorrere ad alcun gregge. Anche quando usiamo una retta in fisica conviene tenere distinti i due passaggi. La geometria ci dice quali proprietà hanno i punti di una retta. Per stabilire se due grandezze fisiche seguano proprio quella relazione dobbiamo misurarle.
 
 \begin{figure}[htbp]
 \centering
@@ -245,8 +242,7 @@ Un generico punto $P$ nel piano cartesiano può essere identificato da:
 dove $R$ indica la distanza radiale dall'origine ($R \ge 0$) e $\theta$ rappresenta l'angolo polare formato dal vettore posizione con il semiasse positivo delle $x$, misurato in senso antiorario.
 
 \subsection{Formule di trasformazione}
-\paragraph{Da Polari a Cartesiane:}
-Applicando le definizioni trigonometriche elementari sui triangoli rettangoli:
+Dalle coordinate polari alle cartesiane basta proiettare il raggio sui due assi.
 \begin{equation}
 \begin{cases}
     x_P = R \cos\theta \\
@@ -254,8 +250,7 @@ Applicando le definizioni trigonometriche elementari sui triangoli rettangoli:
 \end{cases}
 \end{equation}
 
-\paragraph{Da Cartesiane a Polari:}
-La coordinata radiale $R$ si ottiene direttamente tramite il teorema di Pitagora:
+Per tornare alle coordinate polari, dal teorema di Pitagora ricaviamo
 \begin{equation}
     R = \sqrt{x_P^2 + y_P^2}.
 \end{equation}
@@ -263,7 +258,9 @@ Per determinare l'angolo polare $\theta$, se $x_P\ne0$ si usa la relazione
 \begin{equation}
     \frac{y_P}{x_P} = \tan \theta.
 \end{equation}
-Tuttavia, la funzione trigonometrica inversa $\arctan(z)$ ha per codominio l'intervallo $(-\pi/2, +\pi/2)$, ed è una funzione monotona non periodica. È la tangente a essere periodica di periodo $\pi$: il solo rapporto $y_P/x_P$ non distingue punti opposti. Una scelta coerente per $\theta\in(-\pi,\pi]$ è:
+Viene spontaneo prendere l'arcotangente del rapporto e considerare finito il calcolo. Facciamo la prova con $P=(-1,1)$. Il punto è in alto a sinistra, mentre $\arctan(-1)=-\pi/4$ ci manda in basso a destra, dalla parte opposta. Dove abbiamo perso l'informazione? Nel fare il rapporto, che vale $-1$ anche per il punto $(1,-1)$.
+
+La tangente ha periodo $\pi$ e l'arcotangente restituisce un valore fra $-\pi/2$ e $\pi/2$ esclusi. Per ritrovare il quadrante dobbiamo tornare ai segni delle due coordinate. Nel nostro esempio aggiungiamo $\pi$ e otteniamo $3\pi/4$. In generale, scegliendo $\theta\in(-\pi,\pi]$, abbiamo
 \begin{equation}
 \theta =
 \begin{cases}
@@ -274,4 +271,4 @@ Tuttavia, la funzione trigonometrica inversa $\arctan(z)$ ha per codominio l'int
 -\pi/2 & x_P=0,\ y_P<0.
 \end{cases}
 \end{equation}
-All'origine, $R=0$, l'angolo non è definito. La funzione a due argomenti $\operatorname{atan2}(y_P,x_P)$ automatizza la scelta del quadrante. Angoli che differiscono di multipli interi di $2\pi$ individuano la stessa direzione.
+All'origine ($R=0$) l'angolo non è definito. Altrove $\operatorname{atan2}(y_P,x_P)$ automatizza la scelta del quadrante. Angoli che differiscono di multipli interi di $2\pi$ individuano la stessa direzione.

@@ -54,7 +54,7 @@ Il comportamento qualitativo della curva è determinato dai seguenti parametri:
 \label{c02:fig:parabola_lavagna}
 \end{figure}
 
-Questa curva riveste un ruolo primario in fisica classica: come si vedrà nello studio del \emph{moto dei proiettili} (o moto dei gravi), la traiettoria percorsa da una massa puntiforme soggetta all'accelerazione di gravità costante ha un profilo parabolico.
+Ritroveremo la parabola nella traiettoria di una palla lanciata obliquamente, se trascuriamo l'aria e consideriamo costante l'accelerazione di gravità. Facciamo già una distinzione. Se lanciamo la palla in verticale, anche in quel caso la quota è una funzione di secondo grado del tempo, ma nello spazio la palla percorre una retta.
 
 \subsection{Forme di rappresentazione di una curva piana}
 Una curva su un piano cartesiano può essere formalmente descritta in tre modalità distinte:
@@ -115,16 +115,19 @@ Proprietà cardinali del logaritmo:
     \item Cambio di base: $\log_c(x) = \dfrac{\log(x)}{\log(c)}$.
 \end{itemize}
 
-\subsection{Principio di omogeneità dimensionale per le funzioni trascendenti}
-In fisica generale è tassativo applicare l'analisi dimensionale:
-\begin{quote}
-    \emph{Gli argomenti di funzioni trascendenti (esponenziali, logaritmi, funzioni trigonometriche) devono necessariamente essere grandezze adimensionali (numeri puri).}
-\end{quote}
-Ad esempio, una scrittura del tipo $e^{-t}$, dove $t$ ha le dimensioni di un tempo $[T]$, è priva di consistenza fisica. L'espressione corretta prevede l'introduzione di una costante temporale caratteristica $\tau$ avente dimensione $[T]$:
+\subsection{Possiamo fare il logaritmo di una distanza?}
+Supponiamo che in una formula compaia il logaritmo di una distanza. Quella distanza è un chilometro. Se lavoriamo in chilometri otteniamo $\log 1=0$. Rifacciamo lo stesso calcolo in metri e otteniamo $\log 1000$, che di certo è diverso da zero. Eppure abbiamo soltanto cambiato unità di misura.
+
+Fissiamo una lunghezza di riferimento $x_*>0$ e calcoliamo $\log(x/x_*)$, con $x>0$. Ora, passando dai chilometri ai metri, moltiplichiamo per mille sia il numeratore sia il denominatore. Il risultato rimane lo stesso. Se poi ci interessa la differenza fra due logaritmi, sparisce anche la lunghezza di riferimento,
+\[
+   \log\left(\frac{x_2}{x_*}\right)-\log\left(\frac{x_1}{x_*}\right)
+   =\log\left(\frac{x_2}{x_1}\right).
+\]
+
+Prendiamo l'abitudine di controllare che l'argomento di un logaritmo, di un esponenziale o di una funzione trigonometrica sia un \textbf{numero puro}. Se $t$ è un tempo, nello scrivere $e^{-t}$ ci siamo dimenticati di precisare rispetto a quale tempo lo misuriamo. Introduciamo un tempo caratteristico $\tau>0$ e scriviamo
 \begin{equation}
     A(t) = A_0 \, e^{-t/\tau}, \quad \text{con } \left[\frac{t}{\tau}\right] = 1.
 \end{equation}
-Similmente, per il logaritmo ha significato fisico calcolare $\log\left(\frac{x_2}{x_1}\right)$, dove le dimensioni delle lunghezze si elidono, Per scrivere una differenza di logaritmi si introduce una lunghezza di riferimento $x_*>0$: $\log(x_2/x_*)-\log(x_1/x_*)=\log(x_2/x_1)$. I singoli logaritmi di quantità dimensionali non sono definiti in questa convenzione.
 
 \begin{figure}[htbp]
 \centering
@@ -134,6 +137,7 @@ Similmente, per il logaritmo ha significato fisico calcolare $\log\left(\frac{x_
 \end{figure}
 
 
+\Needspace{9\baselineskip}
 \section{Trigonometria fondamentale}
 \label{reg:trigonometry}
 
@@ -154,7 +158,7 @@ Nel triangolo rettangolo che ne deriva, per il teorema di Pitagora discende l'id
 \begin{equation}
     \cos^2(\theta) + \sin^2(\theta) = 1.
 \end{equation}
-Si definisce inoltre la tangente goniometrica:
+Dove $\cos\theta\ne0$, definiamo la tangente come
 \begin{equation}
     \tan(\theta) = \frac{\sin(\theta)}{\cos(\theta)}.
 \end{equation}
@@ -162,7 +166,7 @@ Si definisce inoltre la tangente goniometrica:
 \bookfigure{\input{figures/ch02_fig03}}{Le proiezioni del raggio esprimono seno e coseno.\label{c02:fig:circonferenza}}
 
 \subsection{Formule trigonometriche notevoli}
-Nelle applicazioni dinamiche e oscillatorie, le seguenti relazioni goniometriche sono di uso frequente:
+Useremo solo di tanto in tanto le formule di addizione e di duplicazione. Le raccogliamo qui per poterle ritrovare quando servono.
 \begin{align}
     \sin(\alpha \pm \beta) &= \sin(\alpha)\cos(\beta) \pm \cos(\alpha)\sin(\beta), \\
     \cos(\alpha \pm \beta) &= \cos(\alpha)\cos(\beta) \mp \sin(\alpha)\sin(\beta), \\
@@ -170,19 +174,18 @@ Nelle applicazioni dinamiche e oscillatorie, le seguenti relazioni goniometriche
     \cos(2\alpha) &= \cos^2(\alpha) - \sin^2(\alpha) = 1 - 2\sin^2(\alpha) = 2\cos^2(\alpha) - 1.
 \end{align}
 
+Ci servirà invece di continuo saper riconoscere una proiezione anche quando il triangolo è disegnato di traverso. Se ci abituiamo ad associare il coseno all'orizzontale, basta cambiare l'asse da cui misuriamo l'angolo per trovarci in difficoltà. Partiamo dall'angolo scelto. Nel triangolo rettangolo il cateto adiacente a quell'angolo si ottiene moltiplicando l'ipotenusa per il coseno, quello opposto per il seno.
+
 \begin{esercizioteoria}{Quanto si alza il pendolo?}
 \textbf{Prova tu.} Un pendolo ha un filo lungo $L$. Nella posizione più bassa il filo è verticale; ora spostiamo la pallina di un angolo $\theta$ senza cambiare la lunghezza del filo. Di quanto si è alzata? Disegna il triangolo e prova a trovare $h$ prima di leggere lo svolgimento.
 
-\textbf{Svolgimento.} Proiettiamo il filo lungo la verticale:
-\begin{itemize}
-    \item La distanza verticale dal perno, misurata positivamente verso il basso, è $y = L \cos(\theta)$;
-    \item La quota iniziale di minima altezza misurata dal perno è pari ad $L$;
-    \item Di conseguenza, l'innalzamento verticale $h$ subito dalla massa vale:
+\textbf{Svolgimento.} L'angolo $\theta$ è misurato dalla verticale. Questa volta, quindi, è la proiezione verticale del filo, positiva verso il basso, che vale $L\cos\theta$. È già questo il dislivello cercato?
+
+Proviamo a rimettere il pendolo in basso. Per $\theta=0$ la proiezione vale $L$, mentre l'innalzamento deve essere nullo. Abbiamo calcolato di quanto la pallina sta sotto il perno. Per sapere di quanto è salita dobbiamo fare la differenza fra le due distanze verticali dal perno.
     \begin{equation}
         h = L - L \cos(\theta) = L(1 - \cos(\theta)).
         \label{c02:eq:altezza_pendolo}
     \end{equation}
-\end{itemize}
 Questa geometria servirà per calcolare l'energia potenziale del pendolo.
 
 \par\noindent\begin{minipage}{\linewidth}\centering
@@ -194,6 +197,7 @@ Questa geometria servirà per calcolare l'energia potenziale del pendolo.
 
 
 
+\Needspace{9\baselineskip}
 \section{Calcolo differenziale}
 \label{reg:differentiation}
 
@@ -221,16 +225,18 @@ Passando al limite per $\Delta x \to 0$, si definisce la \textbf{derivata prima}
 \end{equation}
 
 \subsection{Notazione di Leibniz e notazione puntata di Newton}
-In fisica è fondamentale specificare la variabile rispetto alla quale si effettua l'operazione di derivazione. Per questa ragione, la \textbf{notazione differenziale di Leibniz} è ampiamente preferita rispetto alla notazione $f'(x)$:
+Siamo abituati a chiamare $x$ la variabile indipendente e a derivare $f(x)$ rispetto a $x$. Appena cominciamo a studiare il moto di un corpo lungo una retta, come chiamiamo la sua posizione? Proprio $x$. E siccome la posizione cambia nel tempo, scriviamo $x(t)$. La $x$ è passata a fare il lavoro che prima faceva la $f$.
+
+Conviene allora abituarsi a dire sia \emph{che cosa} deriviamo sia \emph{rispetto a che cosa}. Nella \textbf{notazione di Leibniz}, per la funzione di partenza scriviamo
 \begin{equation}
     \frac{\mathrm{d}f}{\mathrm{d}x}.
 \end{equation}
-Tale notazione esplicita immediatamente le dimensioni fisiche: $[\mathrm{d}f/\mathrm{d}x] = [f]/[x]$.
+Per la posizione scriveremo invece $\mathrm dx/\mathrm dt$. Possiamo già leggere le dimensioni della derivata, $[\mathrm dx/\mathrm dt]=[x]/[t]$, così come in generale $[\mathrm df/\mathrm dx]=[f]/[x]$.
 
 Quando la variabile indipendente è il \textbf{tempo} $t$, si adotta comunemente la convenzione di Newton ponendo un punto sovrapposto alla variabile dipendente:
 \begin{align}
-    \frac{\mathrm{d}x}{\mathrm{d}t} &= \dot{x} \quad (\text{velocità scalare}), \\
-    \frac{\mathrm{d}^2x}{\mathrm{d}t^2} &= \ddot{x} \quad (\text{accelerazione scalare}).
+\frac{\mathrm{d}x}{\mathrm{d}t} &= \dot{x} \quad (\text{componente della velocità lungo }x), \\
+    \frac{\mathrm{d}^2x}{\mathrm{d}t^2} &= \ddot{x} \quad (\text{componente dell'accelerazione lungo }x).
 \end{align}
 Per la derivata seconda rispetto a una variabile generica $x$, la notazione di Leibniz si scrive:
 \begin{equation}
@@ -262,23 +268,23 @@ Sia $f(x) = g(h(x))$ una funzione composta. Ponendo $y = h(x)$, la derivata prim
 \end{equation}
 
 \begin{esercizioteoria}{Derivare una legge oscillatoria}
-\textbf{Prova tu.} Una particella oscilla secondo la legge seguente. Trova la sua velocità applicando la regola della catena e controlla le unità.
-
-Si consideri la legge oraria di una particella in oscillazione armonica lungo l'asse $x$:
+\textbf{Prova tu.} Trova la velocità di una particella che oscilla lungo l'asse $x$ secondo la legge
 \begin{equation}
     x(t) = A \cos(\omega t),
 \end{equation}
-dove $A$ e $\omega$ sono costanti: $A$ è l'ampiezza (in metri), $t$ è il tempo (in secondi) e $\omega$ è la pulsazione angolare (in $\mathrm{rad/s}$ o $\mathrm{s^{-1}}$).
-\textbf{Svolgimento.} Per calcolare la derivata prima rispetto al tempo, poniamo $u = \omega t$:
+dove $A$ è l'ampiezza (in metri), $t$ è il tempo (in secondi) e $\omega$ è la pulsazione (in $\mathrm{rad/s}$ o $\mathrm{s^{-1}}$). Consideriamo $A$ e $\omega$ costanti.
+
+\textbf{Svolgimento.} Se ci fermiamo a $-A\sin(\omega t)$, abbiamo ancora una lunghezza. Eppure ricordiamo bene che la derivata del coseno è meno il seno. Rispetto a che cosa abbiamo derivato? Rispetto all'argomento del coseno, $u=\omega t$. Per ottenere la velocità ci manca la derivata di $u$ rispetto al tempo.
 \begin{align}
     \dot{x}(t) &= \frac{\mathrm{d}x}{\mathrm{d}t} = \frac{\mathrm{d}(A \cos(u))}{\mathrm{d}u} \cdot \frac{\mathrm{d}u}{\mathrm{d}t} = \big(-A \sin(u)\big) \cdot \omega \\
     &=-A \omega \sin(\omega t).
 \end{align}
-La coerenza dimensionale è garantita: se $[A] = [L]$ e $[\omega] = [T^{-1}]$, allora $[\dot{x}] = [L][T^{-1}]$, che è l'unità di misura della velocità.
+È proprio il fattore $\omega$ a trasformare i metri in metri al secondo.
 \end{esercizioteoria}
 
 
 
+\Needspace{9\baselineskip}
 \section{Calcolo integrale}
 \label{reg:integration}
 
@@ -329,7 +335,7 @@ Per $\omega\ne0$, si consideri l'integrazione di $\cos(\omega t)$ rispetto al te
 \begin{equation}
     I = \int_{t_A}^{t_B} \cos(\omega t) \, \mathrm{d}t.
 \end{equation}
-Introducendo la nuova variabile adimensionale $q = \omega t$, il differenziale risulta:
+Proviamo a derivare $\sin(\omega t)$ rispetto al tempo. Ritroviamo il coseno che ci interessa, moltiplicato però per $\omega$. Per questo, nel cercare una primitiva, ci aspettiamo di dover dividere per $\omega$. Vediamo come questa divisione compare cambiando variabile. Poniamo $q=\omega t$ e trasformiamo anche il differenziale.
 \begin{equation}
     \frac{\mathrm{d}q}{\mathrm{d}t} = \omega \implies \mathrm{d}t = \frac{1}{\omega} \, \mathrm{d}q.
 \end{equation}
@@ -346,7 +352,7 @@ Per $\omega=0$ l'integrando è costante e l'integrale vale $t_B-t_A$.
 
 
 \subsection{Integrale del differenziale esatto}
-L'integrale di un differenziale esatto restituisce la variazione della grandezza fra gli estremi. È un risultato ricorrente nei bilanci fisici:
+Nel caso $\omega=0$ abbiamo semplicemente integrato $\mathrm dt$ e trovato $\Delta t$. Conosciamo lo stesso risultato per $\mathrm dx$. La lettera non ha alcuna importanza. Ogni volta che integriamo il differenziale di una grandezza ritroviamo la variazione di quella grandezza fra i due estremi.
 \begin{align}
 \int_{x_A}^{x_B}\mathrm dx&=[x]_{x_A}^{x_B}=x_B-x_A=\Delta x,\\
 \int_A^B\mathrm du&=u_B-u_A=\Delta u.

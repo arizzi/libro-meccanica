@@ -1,19 +1,17 @@
 \chapter{I principi di Newton e le forze}\label{c09}
 \section{Dalla cinematica alla dinamica}
 
-La cinematica descrive il moto senza occuparsi delle sue cause. Per esempio, attraverso le grandezze cinematiche è possibile rappresentare il moto rettilineo uniforme, il moto uniformemente accelerato, il moto circolare e il moto parabolico.
+In cinematica abbiamo imparato a descrivere il moto di un corpo. Per esempio, assegnata l'accelerazione di gravità, sappiamo calcolare la traiettoria di una palla. Ma perché, una volta lasciata la mano, la palla accelera proprio in quel modo? La \emph{dinamica} risale alle cause del moto, ossia alle interazioni fra i corpi, che descriviamo per mezzo delle forze.
 
-La dinamica affronta una domanda ulteriore: quali cause producono o modificano il moto? Nella meccanica classica tali cause sono descritte mediante le forze. I principi di Newton forniscono le leggi fondamentali che collegano le forze al moto dei corpi.
-
-Una teoria fisica è utile se permette di formulare previsioni confrontabili con misure sperimentali. È inoltre vantaggioso che un numero limitato di principi fondamentali consenta di descrivere molti fenomeni: la meccanica newtoniana è un esempio particolarmente efficace di questa costruzione teorica. Essa è ancora ampiamente utilizzata nelle situazioni ordinarie, pur essendo approssimata e sostituita da teorie più generali quando le condizioni fisiche lo richiedono.
+Potremmo cercare una legge per ogni fenomeno. Con diecimila leggi avremmo qualcosa di simile a un codice penale. Il pregio della meccanica di Newton è che da appena tre principi, una volta note le forze, possiamo ricavare previsioni per moti diversissimi. La prova decisiva resta il confronto con le misure. Nell'ambito in cui le sue previsioni sono in accordo con gli esperimenti, la meccanica newtoniana continua a essere utile anche se oggi disponiamo di teorie più generali.
 
 \section{Il punto materiale e le forze}
 
 \subsection{Il modello di punto materiale}
 
-Un punto materiale è un modello ideale di un corpo dotato di massa, le cui dimensioni possono essere trascurate rispetto alle lunghezze rilevanti nel problema. Non si tratta di un oggetto realmente privo di estensione o di massa: si assume che la sua massa sia finita, mentre la geometria del corpo non è necessaria per descriverne il moto.
+Per stabilire dove cadrà la palla possiamo spesso trascurarne le dimensioni. Se vogliamo sapere come ruota durante il volo o come si deforma al rimbalzo, la sua estensione diventa essenziale. La scelta del modello dipende dalla domanda che ci poniamo.
 
-Il modello è appropriato, per esempio, quando le dimensioni di un oggetto sono molto piccole rispetto alla scala del moto considerato. In altri problemi, come quelli che coinvolgono rotazioni o deformazioni, occorre invece tener conto dell'estensione del corpo.
+Quando le dimensioni del corpo sono trascurabili sulla scala del problema e ci interessa solo il suo moto d'insieme, lo rappresentiamo con un \textbf{punto materiale}. Al punto attribuiamo tutta la massa del corpo.
 
 \subsection{Le forze come vettori}
 
@@ -25,16 +23,14 @@ Se su un punto materiale agiscono più forze, la forza risultante è la somma ve
   =\vec{F}_1+\vec{F}_2+\cdots+\vec{F}_n.
   \label{c09:eq:risultante}
 \end{equation}
-È la risultante, non una singola forza presa isolatamente, a determinare l'accelerazione secondo il secondo principio di Newton.
+Nel determinare l'accelerazione dovremo tener conto di questa somma, anche quando una sola delle forze attira la nostra attenzione.
 
 \section{I principi di Newton}
 \label{reg:newton}
 
 \subsection{Primo principio: principio d'inerzia}
 
-Il primo principio di Newton afferma che, in un sistema di riferimento inerziale, un corpo sul quale la forza risultante è nulla permane nel proprio stato di moto: se è fermo resta fermo; se si muove, continua di moto rettilineo uniforme.
-
-In termini vettoriali:
+Il primo principio afferma che esistono sistemi di riferimento, detti \textbf{inerziali}, nei quali un corpo soggetto a risultante nulla conserva la propria velocità. Se è fermo resta fermo, se si muove prosegue di moto rettilineo uniforme. In formule,
 \begin{equation}
   \vec{F}_{\mathrm{r}}=\vec{0}
   \quad\Longrightarrow\quad
@@ -44,28 +40,6 @@ In termini vettoriali:
   \label{c09:eq:inerzia}
 \end{equation}
 La quiete è quindi un caso particolare di moto rettilineo uniforme, corrispondente a velocità nulla.
-
-\subsection{Sistemi di riferimento inerziali}
-
-Il primo principio non è una semplice ripetizione del secondo. Esso identifica i sistemi di riferimento nei quali valgono le leggi della dinamica newtoniana: tali sistemi sono detti inerziali. In un sistema inerziale, un corpo isolato, ovvero privo di interazioni rilevanti, non presenta accelerazione.
-
-Un sistema di riferimento accelerato rispetto a un sistema inerziale è invece non inerziale. In esso, un corpo può apparire accelerato anche quando le interazioni reali non spiegano tale accelerazione. Per formulare le equazioni del moto in un sistema non inerziale occorre introdurre, secondo il caso, forze apparenti.
-
-Alcuni esempi aiutano a distinguere i due casi:
-\begin{itemize}
-  \item un'automobile che procede in linea retta a velocità costante può essere approssimata come sistema inerziale;
-  \item un'automobile che curva è un sistema non inerziale: rispetto all'abitacolo i passeggeri sembrano spinti verso l'esterno della curva. In un sistema inerziale, invece, il corpo tende a proseguire lungo la propria direzione e sono le forze di contatto con il sedile a modificarne il moto;
-  \item un aereo che procede regolarmente può essere trattato, in prima approssimazione, come sistema inerziale; accelerazioni e turbolenze rendono invece inadeguata tale approssimazione.
-\end{itemize}
-
-In questo corso le equazioni di Newton saranno applicate direttamente in sistemi di riferimento inerziali. Per i fenomeni ordinari sulla superficie terrestre, un sistema solidale con il suolo è spesso un'approssimazione sufficientemente buona.
-
-
-\bookfigure{
-\input{figures/ch09_fig01}
-}{Nel riferimento inerziale il corpo libero ha velocità costante $v_0$.
-Il secondo riferimento è inizialmente fermo rispetto al primo e accelera
-con componente costante $A$ lungo $x$.\label{c09:fig-inerzia}}
 
 \subsection{Secondo principio: legge fondamentale della dinamica}
 
@@ -90,7 +64,21 @@ La forza si misura in newton (\(\mathrm{N}\)); dalla relazione \eqref{c09:eq:sec
   1\,\mathrm{N}=1\,\mathrm{kg}\,\mathrm{m}\,\mathrm{s}^{-2}.
 \end{equation}
 
-Se la risultante è nulla, il secondo principio implica accelerazione nulla. Il primo principio conserva tuttavia un ruolo essenziale: stabilisce quali sistemi di riferimento possono essere considerati inerziali e nei quali si applicano direttamente le equazioni di Newton.
+\subsection{Come riconoscere un riferimento inerziale}
+
+Poniamo $\vec F_{\mathrm r}=\vec 0$ nella legge appena scritta. Per $m>0$ otteniamo $\vec a=\vec 0$ e ritroviamo il primo principio. Potevamo allora fare a meno di enunciarlo? Rileggiamo l'inizio del secondo principio. Abbiamo già supposto di trovarci in un riferimento inerziale.
+
+Immaginiamo di fissare un tavolo orizzontale perfettamente liscio a un carrello. Sul tavolo un oggetto scivola a velocità costante $v_0$ rispetto al suolo, che assumiamo inerziale. Il carrello, inizialmente fermo, prende ad accelerare lungo $x$ con accelerazione costante $A$. Finché l'oggetto rimane sul tavolo, quale forza orizzontale gli comunica il moto del carrello?
+
+Nessuna. Rispetto al suolo l'oggetto conserva la velocità $v_0$. Rispetto al carrello, però, la sua velocità è $v'_x=v_0-At$, come segue dalla composizione delle velocità. Chi viaggia sul carrello misura dunque un'accelerazione $-A$ anche se la risultante delle forze reali è nulla.
+
+\bookfigure{
+\input{figures/ch09_fig01}
+}{La velocità dello stesso oggetto vista dal suolo e dal carrello che accelera lungo $x$.\label{c09:fig-inerzia}}
+
+Il primo principio ci dà così un criterio per scartare un riferimento. Se anche un solo corpo libero accelera rispetto a esso, quel riferimento non è inerziale. Per usare in quel riferimento la forma $\sum_i\vec F_i=m\vec a$ occorre includere anche le \emph{forze apparenti}.
+
+L'abitacolo di un'automobile in moto rettilineo uniforme rispetto al suolo è con buona approssimazione inerziale. In curva i passeggeri si sentono spinti verso l'esterno. Visti dal suolo, sono invece il sedile e le altre superfici di contatto a deviarli dalla traiettoria rettilinea. Anche in aereo la differenza si manifesta appena una turbolenza disturba il volo rettilineo uniforme.
 
 Il terzo principio, che descrive la reciprocità delle interazioni tra corpi diversi, sarà sviluppato nel capitolo seguente.
 
@@ -129,19 +117,19 @@ Il simbolo \(g\) indica qui il modulo dell'accelerazione di gravità; non va con
 
 \subsection{Forze di contatto: normale e attrito}
 
-Quando due corpi sono a contatto, possono esercitare l'uno sull'altro una forza di contatto. Rispetto alla superficie, tale forza si può scomporre in due componenti:
+Appoggiamo un blocchetto su un tavolo orizzontale ruvido. Premiamolo con un dito verso il basso e verso sinistra, a $45^\circ$ rispetto al piano, senza farlo scivolare. Una forza del tavolo diretta solo verso l'alto basterebbe a tenerlo fermo? Resterebbe senza compensazione la spinta orizzontale del dito.
+
+La forza esercitata dal tavolo è dunque obliqua. Conviene scomporla rispetto alla superficie di contatto. Distinguiamo
 \begin{itemize}
   \item la componente perpendicolare alla superficie, detta forza normale e indicata con \(\vec{N}\);
   \item la componente parallela alla superficie, associata all'attrito e indicata con \(\vec{F}_{\mathrm{A}}\).
 \end{itemize}
-Il termine \emph{normale} significa perpendicolare alla superficie di contatto. La forza di contatto complessiva può essere obliqua e la sua scomposizione nelle direzioni normale e tangenziale è spesso più comoda per impostare il problema.
+Con una spinta di modulo $F$ inclinata di $45^\circ$, le due componenti della spinta hanno uguale modulo $F/\sqrt{2}$. L'attrito deve quindi valere $F/\sqrt{2}$ verso destra. In verticale il tavolo deve sostenere anche il peso del blocchetto, perciò $N=mg+F/\sqrt{2}$.
 
-La normale non ha, in generale, un valore assegnabile prima di conoscere le altre forze e le condizioni del moto. Per esempio, se un corpo è fermo su un piano orizzontale e non agiscono altre forze verticali oltre al peso e alla normale, l'equilibrio verticale dà \(N=mg\). Se si applica un'ulteriore forza, il valore di \(N\) può cambiare. Anche la forza d'attrito dipende dalle condizioni del contatto e dalle altre forze presenti; la sua trattazione quantitativa richiede un modello specifico.
-
-
+\emph{Non cediamo alla tentazione di scrivere subito $N=mg$.} Ritroviamo questo risultato quando togliamo il dito, perché a quel punto il peso e la normale sono le sole forze verticali e l'accelerazione verticale è nulla. È il bilancio delle forze a determinare $N$.
 \bookfigure{
 \input{figures/ch09_fig02}
-}{La forza di contatto si scompone in normale e componente tangenziale; il verso dell’attrito dipende dalla tendenza allo scorrimento.\label{c09:fig-contatto}}
+}{Scomposizione della forza $\vec F_c$ del tavolo sul blocchetto. Lo schema mostra anche il peso e omette la spinta del dito. Le lunghezze delle frecce non sono in scala.\label{c09:fig-contatto}}
 
 \subsection{Forza elastica e legge di Hooke}
 
@@ -163,9 +151,7 @@ Il segno meno indica che la forza elastica è diretta in senso opposto alla defo
 \end{itemize}
 Un valore maggiore di \(k\) corrisponde a una molla più rigida: a parità di deformazione, la forza è maggiore.
 
-La legge di Hooke è un'approssimazione valida entro un intervallo limitato di deformazioni. Per allungamenti o compressioni eccessivi la relazione non è più lineare e la molla può deformarsi in modo permanente o rompersi.
-
-
+Il grafico di $F_{\mathrm{E},x}$ in funzione di $x$ è una retta di pendenza $-k$. Fino a dove possiamo prolungarla? Una deformazione $\Delta x$ negativa è perfettamente ammissibile, una lunghezza $x$ negativa è impossibile. Ancor prima di arrivare a $x=0$ le spire di una molla reale possono toccarsi. Anche in trazione, oltre un certo allungamento la legge lineare cessa di valere e la molla può deformarsi in modo permanente o rompersi.
 \bookfigure{
 \input{figures/ch09_fig03}
 }{Una molla richiama la massa verso la lunghezza naturale; il tratteggio indica l’elastico ideale, che esercita forza solo in trazione.\label{c09:fig-molla}}
@@ -187,7 +173,7 @@ Una fune può trasmettere una forza tra corpi collegati. La forza esercitata dal
 
 La tensione è generalmente un'incognita del problema, determinata applicando le leggi di Newton ai corpi coinvolti. In una fune ideale di massa trascurabile, la tensione ha lo stesso modulo lungo tutta la fune, purché non siano presenti condizioni aggiuntive che introducano forze distribuite o effetti non ideali.
 
-\newpage % Destinazione PDF sulla pagina del titolo.
+\Needspace{9\baselineskip}
 \section{Equilibrio e corda ideale}
 
 Se un corpo rimane in quiete in un sistema inerziale, la sua accelerazione
@@ -208,9 +194,7 @@ Di conseguenza, i moduli delle due forze sono uguali:
 \begin{equation}
   T=mg.
 \end{equation}
-È importante distinguere la relazione vettoriale da quella tra i moduli: i vettori \(\vec{T}\) e \(\vec{F}_{\mathrm{g}}\) sono opposti, mentre i moduli \(T\) e \(mg\) sono quantità positive.
-
-
+Sarebbe un errore aggiungere due frecce a quest'ultima uguaglianza e scrivere $\vec T=\vec F_{\mathrm g}$. La relazione fra vettori è $\vec T=-\vec F_{\mathrm g}$. I due moduli sono uguali, i versi opposti.
 \bookfigure{
 \input{figures/ch09_fig04}
 }{Una massa appesa in quiete è soggetta a due forze opposte applicate sullo stesso corpo.\label{c09:fig-fune}}
@@ -221,4 +205,4 @@ Una fune di massa trascurabile costituisce un caso utile di idealizzazione. Appl
   \quad\Longrightarrow\quad
   \vec{F}_{\mathrm{r}}=\vec{0}.
 \end{equation}
-Per un tratto rettilineo privo di altre forze ciò comporta l'uguaglianza delle tensioni ai due estremi. La stessa uguaglianza dei moduli si mantiene nei rinvii su carrucole ideali senza attrito e di massa trascurabile. La massa nulla non descrive un oggetto fisico ordinario: è un'approssimazione che semplifica il problema e trasforma il bilancio dinamico del tratto di fune in una condizione algebrica di equilibrio.
+Per un tratto rettilineo privo di altre forze ciò comporta l'uguaglianza dei moduli delle tensioni ai due estremi. La stessa uguaglianza si mantiene nei rinvii su carrucole ideali senza attrito e di massa trascurabile. La massa nulla è un'idealizzazione. Se l'accelerazione rimane finita mentre la massa tende a zero, è la \emph{risultante} a tendere a zero. La fune può benissimo accelerare.

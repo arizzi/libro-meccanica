@@ -14,13 +14,19 @@ l'orientamento del corpo resta costante. In una rotazione cambia
 l'orientamento, come accade a un libro che viene girato o a una ruota
 attorno al suo asse.
 
-Due traslazioni successive si compongono sommando i loro vettori, perciò
-l'ordine è irrilevante. Per due rotazioni finite attorno ad assi diversi
-l'ordine conta in generale. Si può verificarlo ruotando un libro di $90^\circ$
-attorno all'asse $x$ e poi di $90^\circ$ attorno all'asse $y$, entrambi fissi
-nello spazio. Ripartendo dalla stessa posa e invertendo l'ordine, si ottiene
-un orientamento diverso. Nel linguaggio delle matrici questo significa che
-i prodotti $R_yR_x$ e $R_xR_y$ possono essere diversi.
+Se spostiamo un libro sul tavolo prima lungo $x$ e poi lungo $y$, possiamo
+scambiare l'ordine dei due spostamenti senza cambiare il risultato.
+Proviamo a fare lo stesso con due rotazioni. Fissiamo nello spazio due
+assi ortogonali $x$ e $y$ passanti per il centro del libro e seguiamo la
+costa, inizialmente parallela a $y$.
+
+Ruotiamo il libro di $90^\circ$ attorno a $x$ e poi di $90^\circ$ attorno
+a $y$. La costa si dispone prima parallelamente a $z$ e infine a $x$.
+Rimettiamo il libro nella posizione iniziale. Questa volta cominciamo con
+la rotazione attorno a $y$. La costa resta parallela a $y$, perciò dopo
+la rotazione attorno a $x$ finisce parallela a $z$. Per due rotazioni
+finite attorno ad assi diversi l'ordine in generale conta. In termini
+di matrici, i prodotti $R_yR_x$ e $R_xR_y$ possono essere diversi.
 
 Studiamo la rotazione attorno a un asse $z$ immobile nel riferimento inerziale
 scelto. Il modello descrive, per esempio, un cilindro che gira attorno al
@@ -46,7 +52,6 @@ vettori $\vec\omega=\omega\hat e_z$ e $\vec\alpha=\alpha\hat e_z$.
 Il segno della velocità angolare individua il verso istantaneo della
 rotazione.
 
-\newpage
 \subsection{Leggi orarie}
 La corrispondenza $x\leftrightarrow\theta$, $v_x\leftrightarrow\omega$,
 $a_x\leftrightarrow\alpha$ permette di riutilizzare le integrazioni della
@@ -58,6 +63,10 @@ costante,
  \theta(t)=\theta_0+\omega_0t+\frac12\alpha t^2.
  \label{c21:angular-motion}
 \end{equation}
+Ritroviamo le formule del moto uniformemente accelerato, con la stessa
+limitazione. Se $\alpha$ varia nel tempo, sostituire $\alpha(t)$ al posto
+di $\alpha$ nella~\eqref{c21:angular-motion} è in generale sbagliato.
+Occorre tornare alle definizioni~\eqref{c21:angular-rates} e integrare.
 
 \subsection{Velocità e accelerazione di un punto}
 Un punto $P$ a distanza $r>0$ dall'asse percorre una circonferenza di raggio
@@ -83,9 +92,15 @@ rimane la componente centripeta. I punti sull'asse restano fermi.
 
 \section{Energia cinetica e momento d'inerzia}\label{reg:c21-inertia}
 
+Se volessimo scrivere l'energia cinetica della ruota nella forma
+$\tfrac12 Mv^2$, quale velocità prenderemmo? Un punto sul bordo si muove
+più velocemente di uno vicino all'asse, il centro è addirittura fermo.
+La~\eqref{c21:linear-rates} ci dà la velocità di \emph{un punto} della
+ruota. Usiamola allora punto per punto.
+
 Suddividiamo il corpo in elementi di massa $m_i$ a distanza $r_i$ dall'asse.
-Tutti condividono la stessa $\omega$, mentre il modulo della velocità varia
-con $r_i$. Sommando le energie cinetiche dei singoli elementi si ottiene
+Nel sommare le energie cinetiche possiamo portare fuori dalla somma
+$\omega^2$, perché la velocità angolare è comune a tutto il corpo.
 \begin{equation}
  K=\frac12\sum_i m_i|\vec v_i|^2
    =\frac12\left(\sum_i m_i r_i^2\right)\omega^2
@@ -141,8 +156,15 @@ In un anello sottile di massa $M$ e raggio $R$, tutti i punti distano $R$
 dall'asse perpendicolare al piano dell'anello e passante per il centro.
 Si ottiene direttamente $I_z=R^2\int dm=MR^2$.
 
-Per un cilindro pieno omogeneo di massa $M$ e raggio $R$ si usa come asse
-quello di simmetria. Ogni guscio cilindrico di raggio $r$ e spessore $dr$
+Passiamo a un cilindro pieno omogeneo di massa $M$ e raggio $R$ che ruota
+attorno al suo asse di simmetria. Come conviene suddividerlo per riusare
+il risultato dell'anello? Se tagliamo il cilindro a fette parallele alla
+base, in ogni fetta troviamo ancora tutte le distanze da zero a $R$.
+Separiamo invece i gusci concentrici, come gli strati di una cipolla.
+In ciascun guscio, a meno dello spessore, tutti i punti si trovano alla
+stessa distanza dall'asse. Possiamo quindi scrivere $dI_z=r^2\,dm$.
+
+Ogni guscio cilindrico di raggio $r$ e spessore $dr$
 ha massa proporzionale all'area $dS=2\pi r\,dr$ della corona corrispondente
 sulla base. Tutti i gusci hanno la stessa altezza. Con l'area della base
 pari a $\pi R^2$ si ha $dm=(2M/R^2)r\,dr$.
@@ -174,8 +196,13 @@ Rispetto all'asse di simmetria si trova
     &=\frac12M(R_{\mathrm e}^2+R_{\mathrm i}^2).
  \label{c21:hollow-cylinder}
 \end{align}
-La differenza delle quarte potenze equivale a sottrarre il contributo
-del cilindro interno, usando la stessa densità per entrambi i cilindri.
+Attenzione al segno \emph{più}. Abbiamo tolto il cilindro interno, quindi
+verrebbe spontaneo sottrarre $\tfrac12 MR_{\mathrm i}^2$ da
+$\tfrac12 MR_{\mathrm e}^2$. Ma il cilindro iniziale e quello asportato
+hanno la stessa densità e masse diverse. La massa $M$ è quella rimasta.
+Scomponendo la differenza delle quarte potenze, il fattore
+$R_{\mathrm e}^2-R_{\mathrm i}^2$ si semplifica con il denominatore di
+$\sigma$ e rimane la somma dei quadrati.
 Per $R_{\mathrm i}=0$ si ritrova il cilindro pieno e, al limite di parete
 sottile con $R_{\mathrm i}\to R_{\mathrm e}$, si ottiene $MR_{\mathrm e}^2$.
 
@@ -195,7 +222,6 @@ centro di massa.
 \end{tabularx}
 \end{center}
 
-\newpage
 \subsection{Teorema di Huygens--Steiner}
 Siano $A$ un asse e $\mathrm{CM}$ l'asse a esso parallelo e passante per il
 centro di massa. Se $d$ è la distanza perpendicolare fra i due assi,
@@ -238,19 +264,23 @@ la componente radiale $-m\omega^2r$ per mantenere la traiettoria circolare.
 La componente tangenziale soddisfa $F_\theta=m\alpha r$. Moltiplicando
 quest'ultima relazione per $r$ si ottiene $rF_\theta=(mr^2)\alpha$.
 
-Per una forza $\vec F$ applicata in $P$, preso un punto $O$ sull'asse,
+Al secondo membro riconosciamo il momento d'inerzia del punto moltiplicato
+per l'accelerazione angolare. Al primo membro compare la quantità da
+associare a ogni forza $\vec F$ applicata in $P$, il suo
+\textbf{momento rispetto all'asse} $z$,
 \begin{equation}
- \vec\tau_O=\overrightarrow{OP}\times\vec F,\qquad
- \tau_z=\vec\tau_O\cdot\hat e_z=rF_\theta.
+ \tau_z=rF_\theta.
  \label{c21:torque}
 \end{equation}
-$\tau_z$ è il \textbf{momento della forza rispetto all'asse} e si misura in
-$\mathrm{N\,m}$. La componente tangenziale della forza è presa con segno.
+Per ora ci basta un numero con segno, che si misura in $\mathrm{N\,m}$.
+Il segno è quello della componente tangenziale della forza.
 Le componenti radiale e parallela all'asse hanno momento assiale nullo.
-Per esempio, una forza applicata perpendicolarmente al manico di una
-chiave produce un momento assiale di modulo $r|\vec F|$, dove $r$ è la
-distanza dal centro del dado. Se la forza giace nel piano della rotazione
-e forma un angolo $\phi$ con il manico, il modulo è $r|\vec F||\sin\phi|$.
+Pensiamo a una chiave e applichiamo una forza nel piano della rotazione,
+a distanza $r$ dal centro del dado. Tirando lungo il manico il momento
+è nullo. Tirando perpendicolarmente al manico otteniamo, a parità di
+forza e di distanza, il massimo momento in modulo, $r|\vec F|$.
+In generale, se la forza forma un angolo $\phi$ con il manico, il modulo
+è $r|\vec F||\sin\phi|$.
 
 \bookfigure{%
 \input{figures/ch21_fig03}}%
@@ -260,23 +290,45 @@ momento con braccio $r$.}
 Per passare dal singolo punto al corpo rigido, sommiamo le equazioni
 tangenziali moltiplicate per i rispettivi raggi $r_i$. Se le forze
 interne agiscono in coppie opposte lungo la congiungente dei due punti,
-ogni coppia ha momento totale nullo. Infatti, indicando con $\vec F_{ij}$
-la forza esercitata da $j$ su $i$, il suo contributo insieme a
-$\vec F_{ji}=-\vec F_{ij}$ è
-$(\vec r_i-\vec r_j)\times\vec F_{ij}=\vec 0$.
+ogni coppia ha momento totale nullo.
 Poiché $\alpha$ è la stessa per tutto il corpo, otteniamo
 \begin{equation}
  \boxed{\sum_{\mathrm{ext}}\tau_z=I_z\alpha}.
  \label{c21:rotation-dynamics}
 \end{equation}
+Rileggiamo il secondo principio per il moto lungo una retta,
+$\sum F_x=Ma_x$. Per passare alla rotazione attorno a un asse fisso
+sostituiamo alla forza il suo momento, alla massa il momento d'inerzia,
+all'accelerazione lineare quella angolare.
 La somma comprende anche l'eventuale momento assiale delle forze di vincolo.
 Una volta fissato il verso positivo, i momenti che tendono a far ruotare il
 corpo in quel verso si sommano con segno positivo, gli altri con segno
 negativo. A parità di momento esterno, un momento d'inerzia maggiore dà
 un'accelerazione angolare minore in modulo.
 
-L'equazione riguarda la componente lungo l'asse. Il momento vettoriale
-può avere anche componenti trasversali. Un corpo privo di simmetria attorno
+\Needspace{8\baselineskip}
+\paragraph{Approfondimento sul momento vettoriale.}
+Prendiamo un punto $O$ sull'asse. Il momento di una forza rispetto a $O$
+è un vettore, di cui fin qui ci è servita la sola componente lungo $z$.
+\[
+ \vec\tau_O=\overrightarrow{OP}\times\vec F,\qquad
+ \vec\tau_O\cdot\hat e_z=rF_\theta=\tau_z.
+\]
+Con questa definizione possiamo verificare la cancellazione dei momenti
+interni. Indichiamo con $\vec r_i$ e $\vec r_j$ le posizioni rispetto a
+$O$ e con $\vec F_{ij}$ la forza esercitata da $j$ su $i$.
+Poiché $\vec F_{ji}=-\vec F_{ij}$, la somma dei due momenti vale
+\[
+ \vec r_i\times\vec F_{ij}+\vec r_j\times\vec F_{ji}
+ =(\vec r_i-\vec r_j)\times\vec F_{ij}.
+\]
+È qui che usiamo l'ipotesi che la forza sia lungo la congiungente.
+I due vettori del prodotto vettoriale sono allora paralleli e il prodotto
+si annulla.
+
+La~\eqref{c21:rotation-dynamics} riguarda la componente lungo l'asse.
+Il momento vettoriale può avere anche componenti trasversali.
+Un corpo privo di simmetria attorno
 all'asse può richiedere reazioni vincolari che mantengano fissa la direzione
 dell'asse, anche quando il bilancio assiale ha questa forma semplice.
 

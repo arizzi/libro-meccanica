@@ -6,11 +6,11 @@
 \setlength{\abovedisplayshortskip}{3pt plus 1pt}
 \setlength{\belowdisplayshortskip}{5pt plus 1pt minus 1pt}
 
-L'energia descrive con un numero lo stato di moto di un sistema. La quantità
-di moto aggiunge un'informazione essenziale: la direzione del moto. Il suo
-bilancio permette di collegare lo stato precedente e quello successivo a
-un'interazione anche quando non conosciamo l'andamento delle forze durante
-l'interazione stessa. Questo è particolarmente utile nello studio degli urti.
+Due corpi si urtano. Per prevedere come si muoveranno subito dopo potremmo
+scrivere le equazioni del moto di ciascuno e integrarle per tutta la durata
+dell'urto. Ci mancherebbe però proprio la forza che i due corpi si scambiano
+istante per istante. Vediamo che cosa possiamo dire prendendoli in esame
+insieme.
 
 \section{Dal punto materiale al sistema}\label{reg:c19-momentum}
 Per un punto materiale di massa costante $m$, la \textbf{quantità di moto} è
@@ -84,12 +84,16 @@ $F_{\mathrm{ext},x}=0$, allora $P_x$ è costante anche se la risultante esterna
 ha una componente verticale non nulla. È sempre necessario specificare la
 direzione lungo la quale si applica la conservazione.
 
-Questo distingue il bilancio della quantità di moto dai bilanci energetici.
-L'energia è scalare: ogni bilancio energetico fornisce un'equazione scalare.
-Le relazioni $\Delta K=\mathcal L_{\mathrm{tot}}$,
-$\Delta U=-\mathcal L_{\mathrm{cons}}$ e
-$\Delta E=\mathcal L_{\mathrm{non\ cons}}$ non sono, in generale, leggi di
-conservazione dell'energia meccanica. Quest'ultima si conserva quando
+Proviamo a fare lo stesso ragionamento per l'energia. Se l'energia cinetica
+di un sistema vale $3000\,\mathrm J$, avrebbe senso chiedere lungo quale
+asse? L'energia è uno scalare. Da un bilancio energetico ricaviamo una
+sola equazione, anche se il moto si svolge in tre dimensioni.
+Prima di scriverlo decidiamo di quale energia vogliamo calcolare la
+variazione. Per l'energia cinetica prendiamo il lavoro di tutte le forze,
+$\Delta K=\mathcal L_{\mathrm{tot}}$. Per l'energia potenziale ci serve
+il lavoro delle forze conservative, cambiato di segno,
+$\Delta U=-\mathcal L_{\mathrm{cons}}$. Sommando resta
+$\Delta E=\mathcal L_{\mathrm{non\ cons}}$. L'energia meccanica si conserva quando
 $\mathcal L_{\mathrm{non\ cons}}=0$. La conservazione di $\vec P$ e quella
 di $E$ richiedono condizioni diverse e vanno verificate separatamente.
 
@@ -126,23 +130,30 @@ Questa condizione riguarda il bilancio fra gli estremi: non richiede che la
 forza esterna sia nulla in ogni istante intermedio.
 
 \section{Urti e forze impulsive}\label{reg:c19-collisions}
-Un urto è un'interazione concentrata in un intervallo breve rispetto ai tempi
-del moto che vogliamo descrivere. Distinguiamo lo stato immediatamente prima
-dell'interazione, l'interazione stessa e lo stato immediatamente dopo.
-Nel caso di due corpi che aderiscono, dopo l'urto essi possono continuare il
-moto insieme: non è necessario che si separino.
+Dire che un urto è un'interazione che dura poco lascia aperta una domanda.
+\emph{Poco rispetto a che cosa?} Pensiamo allo scontro fra due automobili.
+Ci interessa come si muovevano subito prima dello scontro e come si muovono
+subito dopo. La deformazione delle carrozzerie avviene in una piccola frazione
+di secondo. Pensiamo ora a un corpo proveniente dallo spazio interstellare
+che passa vicino al Sole e viene deviato. La parte del viaggio in cui cambia
+apprezzabilmente direzione può durare molto più a lungo ed essere ancora
+brevissima rispetto alla durata del viaggio. Anche qui può convenire
+confrontare direttamente il moto prima e dopo l'interazione.
 
-La brevità è relativa alle scale del problema. Un contatto fra corpi può
-durare una piccola frazione di secondo; nello studio di una deviazione
-gravitazionale, l'interazione significativa può durare molto più a lungo,
-pur occupando una porzione limitata del viaggio complessivo. Nel modello di
-urto breve usato qui, le forze del contatto producono variazioni apprezzabili
-di quantità di moto in un intervallo $\Delta t=t_f-t_i$ molto piccolo.
+Torniamo a un urto per contatto. Nel grafico confrontiamo gli impulsi
+di tre forze sullo stesso corpo. Anche se peso e tensione agiscono già
+prima dell'urto e continuano ad agire dopo, per tutte e tre le aree
+dobbiamo prendere gli \emph{stessi} estremi $t_i$ e $t_f$.
 
-Una \textbf{forza impulsiva} è molto intensa nell'intervallo dell'urto e
-produce un impulso finito e non trascurabile. Una forza non impulsiva rimane
-invece limitata. Se $|\vec F_{\mathrm{non\ imp}}|\leq F_*$, il suo impulso
-soddisfa
+\bookfigure{\input{figures/ch19_fig01}}%
+{L'area colorata rappresenta l'impulso della forza d'urto lungo $x$.
+Nell'esempio la tensione dà un contributo positivo e il peso uno negativo.}
+
+La forza d'urto è una \textbf{forza impulsiva}. Nell'intervallo brevissimo
+$\Delta t=t_f-t_i$ raggiunge intensità tali da produrre un impulso finito
+e apprezzabile. Per una forza che rimane limitata, come il peso, possiamo
+invece stimare l'impulso anche senza calcolarlo. Se
+$|\vec F_{\mathrm{non\ imp}}|\leq F_*$, abbiamo
 \begin{equation}
 |\vec I_{\mathrm{non\ imp}}|
 \leq\int_{t_i}^{t_f}|\vec F_{\mathrm{non\ imp}}|\,dt
@@ -152,11 +163,6 @@ L'approssimazione consiste nel trascurare quest'ultimo contributo rispetto
 alla scala degli impulsi rilevanti per il problema. Una forza molto grande
 ma di durata ancora più breve non produce necessariamente un impulso grande:
 conta l'area nel grafico forza-tempo.
-
-\bookfigure{\input{figures/ch19_fig01}}%
-{L'area colorata rappresenta l'impulso della forza d'urto lungo la direzione
-$x$ del grafico. Peso e tensione restano limitati, quindi i loro impulsi
-si riducono per urti più brevi.}
 
 Per il sistema complessivo il teorema rimane esattamente
 \begin{equation}
@@ -194,9 +200,19 @@ La conservazione della quantità di moto fornisce
 \begin{equation}
 m_1v_{0x}=m_1v_{1x}+m_2v_{2x}.\label{c19:momentum-1d}
 \end{equation}
-Abbiamo un'equazione e due incognite. Per determinare lo stato finale occorre
-un'altra informazione fisica sull'urto. Il solo fatto che la quantità di moto
-si conservi non impone che si conservi anche l'energia cinetica.
+Abbiamo un'equazione e due incognite. Neppure prendere le masse uguali
+risolve il problema. In questo caso $v_{1x}+v_{2x}=v_{0x}$. Se il primo
+corpo si ferma e il secondo acquista velocità $v_{0x}$, il conto torna.
+Torna altrettanto bene se proseguono insieme a $v_{0x}/2$. Quale dei due
+esiti dobbiamo aspettarci? E sono gli unici possibili?
+
+Lasciamo cadere sul pavimento prima una pallina di gomma e poi una di
+stucco della stessa massa. Una rimbalza, l'altra può restare attaccata al
+pavimento. Qui il pavimento esercita sulla pallina un impulso esterno.
+L'esempio ci suggerisce quale informazione manca anche per i nostri due
+corpi isolati. Dobbiamo sapere \emph{come} avviene l'urto. Aggiungere
+automaticamente la conservazione dell'energia cinetica significherebbe
+aver già scelto un particolare comportamento dei due corpi.
 
 Nel modello di due punti materiali si distinguono:
 \begin{itemize}
@@ -207,10 +223,12 @@ di energia cinetica è massima;
 \item \textbf{urto parzialmente anelastico}: si perde una parte dell'energia
 cinetica, ma i corpi conservano un moto relativo dopo l'urto.
 \end{itemize}
-Una pallina di gomma che rimbalza con perdite trascurabili suggerisce il
-modello elastico. Una pallina di stucco che aderisce al corpo colpito
-suggerisce invece il modello totalmente anelastico: i materiali aiutano a
-scegliere il modello, ma è il comportamento osservato a giustificarlo.
+Il solo fatto che la pallina di gomma rimbalzi non basta quindi a dire
+che l'urto sia elastico. Guardiamo a quale altezza risale. Se trascuriamo
+la resistenza dell'aria e la pallina non ruota, ritrovare la quota di
+partenza significa ritrovare subito dopo l'urto la stessa energia cinetica
+che aveva subito prima.
+
 L'energia cinetica persa può trasformarsi in energia interna, deformazioni
 e altre forme di energia. L'energia totale continua a conservarsi nel sistema
 isolato che include tali forme. Negli urti brevi qui considerati la variazione
@@ -263,13 +281,17 @@ m_1v_{0x}=m_1v_{1x}+m_2v_{2x},\\[3pt]
 \dfrac12m_1v_{0x}^2=\dfrac12m_1v_{1x}^2+\dfrac12m_2v_{2x}^2.
 \end{cases}\label{c19:elastic-system}
 \end{equation}
-Portiamo a sinistra i termini relativi a $m_2$ e a destra quelli relativi
-a $m_1$, eliminando il fattore $1/2$ nell'equazione energetica:
+Potremmo ricavare $v_{2x}$ dalla prima equazione, sostituirla nella seconda
+e risolvere un'equazione di secondo grado. Prima di fare i conti osserviamo
+che, raccogliendo i termini in $m_1$ dalla stessa parte, nella seconda
+equazione compare una differenza di quadrati. Eliminiamo il fattore $1/2$
+e scomponiamo la differenza in prodotto.
 \begin{align}
 m_2v_{2x}&=m_1(v_{0x}-v_{1x}),\label{c19:divide1}\\
 m_2v_{2x}^2&=m_1(v_{0x}^2-v_{1x}^2)
 =m_1(v_{0x}-v_{1x})(v_{0x}+v_{1x}).\label{c19:divide2}
 \end{align}
+\Needspace{19\baselineskip}
 Il sistema ammette formalmente anche $v_{1x}=v_{0x}$, $v_{2x}=0$:
 nessun trasferimento di quantità di moto. Per descrivere l'urto effettivo
 consideriamo il ramo non banale, con $v_{2x}\ne0$ e $v_{1x}\ne v_{0x}$.
@@ -291,10 +313,11 @@ m_1v_{0x}=m_1v_{1x}+m_2v_{2x},\\[3pt]
 v_{2x}-v_{1x}=v_{0x}.
 \end{cases}\label{c19:linear-system}
 \end{equation}
-\begin{esercizioteoria}{Velocità finali nell'urto elastico: esercizio proposto}
+\begin{esercizioteoria}{Velocità finali nell'urto elastico}
 Risolvere il sistema~\eqref{c19:linear-system} per ricavare $v_{1x}$ e
 $v_{2x}$ in funzione di $m_1$, $m_2$ e $v_{0x}$. Controllare le dimensioni,
 la conservazione di quantità di moto ed energia cinetica e il caso di masse
-uguali.
+uguali. Riprenderemo il calcolo nel capitolo~\ref{c23} per studiare
+\hyperref[reg:c23-collisions]{due urti consecutivi}.
 \end{esercizioteoria}
 \par\endgroup

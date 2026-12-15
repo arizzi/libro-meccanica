@@ -3,7 +3,9 @@
 
 \section{Il moto dei gravi nel piano}
 \label{reg:projectile-theory}
-Trascurando la resistenza dell'aria e le variazioni locali del campo gravitazionale, un corpo libero ha accelerazione $\vec a=\vec g$, indipendente dalla sua massa. Scegliamo $x$ orizzontale e $y$ verticale verso l'alto, con $g\simeq9{,}81\,\mathrm{m/s^2}$. La velocità iniziale ha modulo $v_0$ e alzo $\theta$:
+Lanciamo una palla obliquamente verso l'alto e vogliamo sapere a quale distanza orizzontale dal punto di lancio tornerà alla quota di partenza. Per rispondere cominciamo dalle leggi del moto che già conosciamo.
+
+Trascuriamo la resistenza dell'aria e consideriamo costante l'accelerazione di gravità $\vec g$, indipendente dalla massa della palla. Scegliamo $x$ orizzontale e $y$ verticale verso l'alto, con $g\simeq9{,}81\,\mathrm{m/s^2}$. All'istante $t=0$ la velocità ha modulo $v_0$ e forma un angolo $\theta$ con il semiasse positivo delle $x$, con $0<\theta<\pi/2$. Abbiamo dunque
 \begin{equation}
 \vec r_0=(x_0,y_0),\qquad
 \vec v_0=(v_0\cos\theta,v_0\sin\theta),\qquad
@@ -14,10 +16,30 @@ L'integrazione separata lungo i due assi dà
 v_x(t)&=v_0\cos\theta,&v_y(t)&=v_0\sin\theta-gt,\\
 x(t)&=x_0+v_0\cos\theta\,t,&y(t)&=y_0+v_0\sin\theta\,t-\frac12gt^2.
 \end{align}
-La componente orizzontale è uniforme, quella verticale uniformemente accelerata: sono due aspetti simultanei dello stesso moto.
+Lungo $x$ ritroviamo il moto rettilineo uniforme e lungo $y$ il moto uniformemente accelerato. Il tempo che compare nelle due equazioni è lo stesso. È proprio questo che ci permette di passare dall'una all'altra.
 
-\subsection{Dalle equazioni parametriche alla parabola}
-Se $v_{0x}\ne0$, dalla prima equazione si ricava $t=(x-x_0)/v_{0x}$. Sostituendo nella seconda,
+\subsection{Tempo di volo e gittata}
+Cerchiamo una distanza orizzontale $D$, la \textbf{gittata}. Se conoscessimo l'istante $t_f$ in cui la palla torna alla quota di partenza, avremmo già finito. Basterebbe calcolare $D=x(t_f)-x_0=v_0\cos\theta\,t_f$. Ma per trovare quell'istante quale delle due coordinate ci serve?
+
+È la quota a dirci quando fermare il calcolo. Scriviamo $y(t_f)=y_0$. Il termine $y_0$ si semplifica e rimane
+\begin{equation}
+t_f\left(v_0\sin\theta-\frac12gt_f\right)=0.
+\end{equation}
+L'equazione ha due soluzioni ed entrambe hanno un significato fisico. La palla si trova alla quota $y_0$ già al momento del lancio, $t_f=0$. Ci interessa il momento in cui vi \emph{ritorna}. Prendiamo la seconda soluzione e usiamola per calcolare lo spostamento orizzontale,
+\begin{equation}
+t_f=\frac{2v_0\sin\theta}{g},\qquad
+D=v_0\cos\theta\,t_f=\frac{v_0^2}{g}\sin(2\theta).
+\end{equation}
+Nell'ultimo passaggio abbiamo usato la formula di duplicazione del seno. A parità di $v_0$ la gittata è massima quando il seno vale uno. È l'angolo \emph{doppio} che deve valere $90^\circ$, quindi
+\begin{equation}
+\theta_{\mathrm{ott}}=45^\circ,\qquad D_{\max}=\frac{v_0^2}{g}.
+\end{equation}
+Ritroviamo il ben noto risultato dei $45^\circ$. Prima di farne una regola generale, torniamo al passaggio in cui abbiamo imposto $y(t_f)=y_0$. Se lanciamo una palla da un balcone e ci interessa dove arriva in giardino, possiamo benissimo scegliere l'origine sul balcone. In questo modo abbiamo posto a zero la quota di partenza. La quota del giardino sarà allora negativa. Dobbiamo risolvere di nuovo l'equazione per il tempo di volo con la quota di arrivo corretta. In generale cambierà anche l'angolo che dà la massima gittata.
+
+Conviene ricordare come abbiamo risolto l'esercizio. Una coordinata ci ha permesso di determinare l'istante che ci interessava e a quell'istante abbiamo calcolato l'altra.
+
+\subsection{Traiettoria e altezza massima}
+Se vogliamo invece disegnare la traiettoria, ci interessa esprimere $y$ direttamente in funzione di $x$. Eliminiamo allora il tempo. Per $v_{0x}\ne0$ ricaviamo $t=(x-x_0)/v_{0x}$ dalla legge oraria lungo $x$ e lo sostituiamo in quella lungo $y$. Otteniamo
 \begin{equation}
 y(x)=y_0+\frac{v_{0y}}{v_{0x}}(x-x_0)
 -\frac{g}{2v_{0x}^2}(x-x_0)^2.
@@ -31,23 +53,7 @@ y(x)=x\tan\theta-\frac{g}{2v_0^2\cos^2\theta}\,x^2.
 
 \bookfigure{\input{figures/ch07_fig01}}{La traiettoria parabolica è simmetrica rispetto alla verticale passante per il vertice quando partenza e arrivo sono alla stessa quota.}
 
-\subsection{Tempo di volo, gittata e altezza massima}
-Per un lancio verso l'alto con ritorno alla quota di partenza, $0<\theta<\pi/2$, la condizione $y(t_f)=y_0$ fornisce
-\begin{equation}
-t_f\left(v_0\sin\theta-\frac12gt_f\right)=0.
-\end{equation}
-Scartata la radice iniziale $t_f=0$,
-\begin{equation}
-t_f=\frac{2v_0\sin\theta}{g},\qquad
-D=v_0\cos\theta\,t_f=\frac{v_0^2}{g}\sin(2\theta).
-\end{equation}
-A velocità iniziale fissata, $\sin(2\theta)\le1$, perciò
-\begin{equation}
-\theta_{\mathrm{ott}}=45^\circ,\qquad D_{\max}=\frac{v_0^2}{g}.
-\end{equation}
-Questa formula richiede quote iniziale e finale uguali. Con un dislivello, il tempo di impatto cambia e l'alzo di massima gittata non è in generale $45^\circ$.
-
-Al vertice si annulla soltanto $v_y$, mentre $v_x$ resta invariata:
+Torniamo al lancio obliquo. Nel punto più alto la palla smette di salire. Sarebbe un errore imporre che si fermi. Si annulla soltanto $v_y$, mentre $v_x$ resta invariata. Per il lancio con ritorno alla quota di partenza troviamo
 \begin{equation}
 t_{\mathrm{apice}}=\frac{v_{0y}}g=\frac{t_f}2,\qquad
 h_{\max}-y_0=\frac{v_{0y}^2}{2g}
@@ -140,7 +146,7 @@ A $500\,\mathrm m$ le gittate verso il bersaglio sono uguali; per avere un vanta
 \section[Un tiro veloce: calcio e pallavolo]{Un tiro veloce: calcio e pallavolo}
 \label{reg:two-heights}
 \label{reg:projectile-obstacles}
-Una punizione viene battuta a $30\,\mathrm m$ dalla porta, con la barriera a metà strada. La barriera è alta $1{,}80\,\mathrm m$ e la traversa $2{,}40\,\mathrm m$. Come scegliere il calcio perché il pallone oltrepassi gli uomini in barriera ed entri in porta nel minor tempo possibile? Il tiro limite sfiora la sommità della barriera e arriva subito sotto la traversa: non gli chiediamo di scendere fino al terreno sulla linea di porta, perché ciò richiederebbe più tempo.
+Una punizione viene battuta a $30\,\mathrm m$ dalla porta, con la barriera a metà strada. La barriera è alta $1{,}80\,\mathrm m$ e la traversa $2{,}40\,\mathrm m$. Come dobbiamo calciare il pallone perché superi la barriera ed entri in porta nel minor tempo possibile?
 
 Mettiamo l'origine nel punto di battuta e traduciamo la scena in geometria. La barriera si trova in $(D,h_1)$, la traversa in $(2D,h_2)$; i dati del calcio sono $D=15\,\mathrm m$, $h_1=1{,}80\,\mathrm m$ e $h_2=2{,}40\,\mathrm m$. Svolgiamo il conto con questi simboli, così sarà semplice cambiare le altezze.
 La stessa domanda si può raccontare con una battuta nella pallavolo: il pallone parte dalla mano del giocatore a $2{,}5\,\mathrm m$, deve superare una rete alta $2{,}4\,\mathrm m$ e ricadere nel campo avversario. Cambiano le quote di partenza e di arrivo; il ragionamento è lo stesso. Svolgiamo una sola volta il problema, nell'ambientazione calcistica.
@@ -152,7 +158,9 @@ x(t)=v_{0x}t,\qquad y(t)=v_{0y}t-\frac12gt^2.
 
 \bookfigure{\input{figures/ch07_fig04}}{Due ambientazioni dello stesso problema, con il vincolo intermedio a metà del percorso: barriera e traversa nel calcio, rete e punto di caduta nella pallavolo.}
 
-Le quattro condizioni sono
+Il pallone può passare anche un metro sopra la barriera e può entrare in porta rasoterra. Abbiamo quindi molte traiettorie possibili. Proviamo a farlo passare appena sopra la barriera e appena sotto la traversa. Calcoliamo il tempo per questo caso limite e poi verifichiamo se è davvero il più breve.
+
+Indichiamo con $t_1$ l'istante in cui il pallone supera la barriera e con $t_2$ quello in cui arriva in porta. Per ciascun istante conosciamo sia l'ascissa sia la quota, quindi possiamo scrivere quattro equazioni,
 \begin{equation}
 \begin{cases}
 v_{0x}t_1=D,\\
@@ -161,18 +169,20 @@ v_{0y}t_1-\frac12gt_1^2=h_1,\\
 v_{0y}t_2-\frac12gt_2^2=h_2.
 \end{cases}
 \end{equation}
-Le prime due implicano $t_2=2t_1$. Sostituendo nelle ultime,
+Le incognite sono quattro, $t_1$, $t_2$, $v_{0x}$ e $v_{0y}$. Prima di cominciare a sostituire un'espressione nell'altra, decidiamo quale incognita vogliamo trovare. Ci interessa il tempo di arrivo in porta. Se eliminiamo subito $t_2$, ci toccherà poi rifare i conti a ritroso per recuperarlo. Teniamolo e cerchiamo di eliminare le altre tre incognite.
+
+Dividendo membro a membro la prima equazione per la seconda scompare $v_{0x}$ e troviamo $t_1=t_2/2$. A metà strada è trascorsa metà del tempo perché la velocità \emph{orizzontale} è costante. Sostituiamo $t_1$ nelle due equazioni verticali,
 \begin{equation}
 h_1=\frac12v_{0y}t_2-\frac18gt_2^2,\qquad
 h_2=v_{0y}t_2-\frac12gt_2^2.
 \end{equation}
-Moltiplicando la prima per due e sottraendo la seconda si elimina $v_{0y}$:
+Resta da eliminare $v_{0y}$. Basta osservare i coefficienti di $v_{0y}t_2$ per evitare un'altra sostituzione. Raddoppiamo la prima equazione e sottraiamo la seconda. Prendendo la radice positiva otteniamo
 \begin{equation}
 2h_1-h_2=\frac14gt_2^2,
 \qquad
  t_2=2\sqrt{\frac{2h_1-h_2}{g}},\qquad t_1=\frac{t_2}{2}.
 \end{equation}
-Occorre $2h_1>h_2$ per un tempo finito e positivo. Questa è davvero la soglia di tempo minimo: per un tiro qualsiasi che superi la barriera e resti sotto la traversa, le quote effettive $Y_1\ge h_1$ e $Y_2\le h_2$ soddisfano
+Per questo passaggio esatto ai bordi occorre $2h_1>h_2$ perché il tempo sia positivo. Rimane da verificare che nessun altro tiro impieghi meno tempo. Ripetiamo il conto con le quote effettive $Y_1\ge h_1$ alla barriera e $Y_2\le h_2$ in porta. Troviamo
 \begin{equation}
 \frac{g t_2^2}{4}=2Y_1-Y_2\ge 2h_1-h_2.
 \end{equation}
@@ -185,12 +195,12 @@ v_{0x}=\frac{2D}{t_2},\qquad
 v_{0y}=\frac{4h_1-h_2}{t_2},\qquad
 \tan\alpha=\frac{4h_1-h_2}{2D}.
 \end{equation}
-Questi ultimi passaggi completano la determinazione dei dati iniziali a partire dai due vincoli. Se si richiede che il colpo sia discendente al secondo punto, bisogna controllare anche
+Abbiamo richiesto che il pallone entri in porta. Abbiamo anche imposto che ci arrivi in discesa? Perché questo avvenga deve essere
 \begin{equation}
 v_y(t_2)=v_{0y}-gt_2=\frac{3h_2-4h_1}{t_2}<0,
 \quad\text{ossia}\quad 3h_2<4h_1.
 \end{equation}
-Il caso di passaggio esatto ai bordi non va confuso con un insieme di disuguaglianze: per superare una barriera e rimanere sotto una traversa occorre verificare separatamente i relativi margini e le dimensioni del proiettile, qui idealizzato come punto materiale.
+Con i dati del calcio troviamo proprio $3h_2=4h_1$. Il tiro limite raggiunge il punto più alto sulla linea di porta. Per passare davvero sopra la barriera e sotto la traversa dobbiamo lasciare un margine e tenere conto delle dimensioni del pallone, che fin qui abbiamo trattato come un punto.
 
 Nell'ambientazione pallavolistica si misurano le quote dal punto di battuta: la rete è a $h_1=2{,}4-2{,}5=-0{,}1\,\mathrm m$, il punto di caduta a $h_2=0-2{,}5=-2{,}5\,\mathrm m$. Se la rete è a metà del percorso, le formule appena trovate si riusano direttamente. Per distanze $d_1$ e $d_2$ diverse cambia soltanto il rapporto fra i due tempi nelle equazioni orizzontali: il metodo resta lo stesso.
 

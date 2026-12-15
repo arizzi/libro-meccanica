@@ -12,11 +12,11 @@
 \coordinate (O) at (7,0);\coordinate (L) at ({7+2*cos(110)},{2*sin(110)});\coordinate (P) at (7,2);\coordinate (R) at ({7+2*cos(70)},{2*sin(70)});
 \draw[booknavy!35] (7,0) circle (2);\draw[line width=2.3pt,bookteal] (R) arc (70:110:2);
 \draw[dashed,booknavy!50] (O)--(L) (O)--(R);
-\draw[booknavy] ({7+.65*cos(70)},{.65*sin(70)}) arc (70:110:.65);\node[below] at (7,.55) {$d\theta$};
+\draw[booknavy] ({7+.65*cos(70)},{.65*sin(70)}) arc (70:110:.65);\node[below] at (7,0) {$d\theta$};
 \draw[->,very thick,bookteal] (L)--++({1.2*cos(200)},{1.2*sin(200)}) node[left] {$T$};
 \draw[->,very thick,bookteal] (R)--++({1.2*cos(-20)},{1.2*sin(-20)}) node[right] {$T$};
 \draw[->,thick,bookterra] (P)--(7,3.25) node[right] {$dN+dF_c$};
-\draw[->,thick,booknavy] (P)--(7,.95) node[pos=.35,right] {$T\,d\theta$};
+\draw[->,thick,booknavy] (P)--(7,.95) node[pos=.75,right,xshift=5mm] {$T\,d\theta$};
 \node[below] at (7,-2.2) {elemento nel riferimento rotante};
 \end{tikzpicture}%
 \end{document}

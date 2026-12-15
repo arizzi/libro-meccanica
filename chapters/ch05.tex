@@ -3,46 +3,81 @@
 \section{Integrare il moto rettilineo}
 \label{reg:rectilinear-theory}
 
-
-La cinematica ha lo scopo di descrivere quantitativamente il moto dei corpi indipendentemente dalle cause (forze) che lo generano. Considerando un punto materiale vincolato a muoversi lungo una retta, la sua posizione è univocamente individuata dall'ascissa scalare $x(t)$ in funzione del tempo.
+Conoscere l'accelerazione basta per ricostruire il moto? Prima di fare un
+conto conviene precisare \emph{in funzione di che cosa} è data l'accelerazione.
+Cominciamo dal caso in cui, scelto un istante qualunque, sappiamo dire
+quanto vale $a$ a quell'istante.
 
 \subsection{Problema diretto e problema inverso}
 Nel problema cinematico diretto, nota la legge oraria $x(t)$, si deducono per derivazione la velocità istantanea $v(t)$ e l'accelerazione istantanea $a(t)$:
 \begin{equation}
     v(t) = \frac{dx(t)}{dt}, \qquad a(t) = \frac{dv(t)}{dt} = \frac{d^2x(t)}{dt^2}.
 \end{equation}
-Nel problema inverso, nota l'accelerazione $a(t)$ e le condizioni iniziali all'istante $t_0 = 0$, ovvero la posizione iniziale $x(0) = x_0$ e la velocità iniziale $v(0) = v_0$, si risale alla legge oraria per quadratura:
+Percorriamo ora la strada inversa. Scegliamo come zero dei tempi l'istante
+in cui conosciamo $x_0$ e $v_0$. Il primo integrale ci dà la variazione
+della velocità. Aggiungiamo $v_0$ \emph{prima} di integrare una seconda
+volta, perché anche la velocità iniziale contribuisce allo spostamento.
 \begin{align}
     v(t) &= v_0 + \int_{0}^{t} a(t')\, dt', \\
     x(t) &= x_0 + \int_{0}^{t} v(t')\, dt' = x_0 + \int_{0}^{t} \left( v_0 + \int_{0}^{t'} a(t'')\, dt'' \right) dt'.
 \end{align}
 
+Nell'integrale più interno l'estremo superiore è $t'$. Infatti, per
+calcolare lo spostamento in un piccolo intervallo attorno a $t'$, ci
+occorre la velocità raggiunta \emph{fino a quel momento}. Possiamo cambiare
+nome alla variabile d'integrazione $t''$ senza cambiare il risultato.
+
 \subsection{Accelerazione assegnata in funzione del tempo}
 
-\paragraph{1. Moto Rettilineo Uniforme ($a(t) = 0$).}
+\paragraph{1. Moto rettilineo uniforme ($a(t) = 0$).}
 Se l'accelerazione è identicamente nulla, la velocità si mantiene costante:
 \begin{equation}
     v(t) = v_0, \qquad x(t) = x_0 + \int_{0}^{t} v_0\, dt' = x_0 + v_0 t.
 \end{equation}
 
-\paragraph{2. Moto Uniformemente Accelerato ($a(t) = a_0 = \text{costante}$).}
-L'integrazione immediata fornisce:
+\paragraph{2. Moto uniformemente accelerato ($a(t) = a_0 = \text{costante}$).}
+Seguiamo il fattore $a_0$ nelle due integrazioni.
 \begin{align}
     v(t) &= v_0 + a_0 \int_{0}^{t} dt' = v_0 + a_0 t, \\
     x(t) &= x_0 + \int_{0}^{t} (v_0 + a_0 t')\, dt' = x_0 + v_0 t + \frac{1}{2} a_0 t^2.
 \end{align}
 
-\paragraph{3. Accelerazione Monomia di Grado Superiore ($a(t) = k t^3$).}
-Considerando una dipendenza temporale non costante, per esempio $a(t) = k t^3$ con $k$ costante opportuna:
+Ritroviamo la legge oraria che conosciamo già. È un \emph{caso particolare}.
+In quale passaggio abbiamo usato l'ipotesi decisiva? Per portare $a_0$
+fuori dall'integrale occorreva che l'accelerazione fosse costante
+\emph{in tutto l'intervallo}.
+
+\paragraph{3. Possiamo ancora usare la stessa formula?}
+Supponiamo che $a(t)=kt^3$, con $k\ne0$. È forte la tentazione di sostituire
+$kt^3$ al posto di $a_0$ nella legge appena ricavata. L'ultimo termine
+diventerebbe $\tfrac12kt^5$. Le dimensioni tornano. Proviamo però a
+derivarlo due volte. Si ottiene $10kt^3$, dieci volte l'accelerazione
+assegnata!
+
+Dove abbiamo sbagliato? La velocità all'istante $t$ dipende anche dalle
+accelerazioni degli istanti precedenti. Ripartiamo dalle definizioni.
+Questa volta possiamo portare fuori dall'integrale soltanto $k$.
 \begin{align}
     v(t) &= v_0 + \int_{0}^{t} k {t'}^3\, dt' = v_0 + \frac{k}{4} t^4, \\
     x(t) &= x_0 + \int_{0}^{t} \left( v_0 + \frac{k}{4} {t'}^4 \right) dt' = x_0 + v_0 t + \frac{k}{20} t^5.
 \end{align}
 
+Ora il coefficiente è $1/20$. La doppia derivazione restituisce proprio
+$kt^3$. Quando si ha un dubbio sulla legge oraria, questo controllo costa
+molto meno che rifare l'intero calcolo.
+
 \section{Accelerazione dipendente dalla velocità}
 \label{reg:velocity-dependent-acceleration}
 
-In molti contesti fisici realistici (come la resistenza viscosa del mezzo o la propulsione a potenza costante), l'accelerazione è nota in funzione della velocità locale, $a = a(v)$. In tal caso, la relazione fondamentale $a = dv/dt$ costituisce un'equazione differenziale ordinaria a variabili separabili:
+Cambiamo una sola cosa. Ci viene detto che l'accelerazione è proporzionale
+alla velocità, $a=kv$. Se scriviamo $v(t)=v_0+\int_0^t k v(t')\,dt'$,
+la relazione è corretta, ma sotto il segno d'integrale ritroviamo proprio
+la funzione che cerchiamo. Come si procede?
+
+Usiamo la definizione di accelerazione. Quando $a$ dipende soltanto da
+$v$, possiamo raccogliere da una parte tutti i fattori che dipendono da
+$v$ e dall'altra il differenziale del tempo. Abbiamo un'equazione
+differenziale \emph{a variabili separabili}.
 \begin{equation}
     \frac{dv}{dt} = a(v) \implies \frac{dv}{a(v)} = dt \implies \int_{v_0}^{v(t)} \frac{dv'}{a(v')} = \int_{0}^{t} dt'.
 \end{equation}
@@ -54,11 +89,22 @@ Separando le variabili:
 \begin{equation}
     \frac{dv}{v} = k\, dt \implies \int_{v_0}^{v(t)} \frac{dv'}{v'} = \int_{0}^{t} k\, dt'.
 \end{equation}
-Per $v_0\ne0$, poiché $\int dv/v=\ln|v|$ e il segno di $v$ si conserva, si trova:
+A sinistra integriamo rispetto a $v'$. È lo stesso integrale che
+conosciamo come $\int dx/x$, con un altro nome per la variabile. Per
+$v_0\ne0$ la velocità conserva il segno e il rapporto $v(t)/v_0$ è
+positivo e adimensionale. Otteniamo
 \begin{equation}
     \ln\left( \frac{v(t)}{v_0} \right) = kt \implies v(t) = v_0 e^{kt}.
 \end{equation}
-La soluzione vale anche per $v_0=0$, caso in cui il corpo resta fermo. La velocità varia esponenzialmente: cresce in modulo per $k>0$, si smorza per $k<0$. La posizione è $x(t)=x_0+v_0(e^{kt}-1)/k$ per $k\ne0$, mentre per $k=0$ si torna al moto uniforme. Dimensionalmente $[k]=\mathrm{s}^{-1}$.
+Resta da recuperare il caso escluso dividendo per $v$. Se $v_0=0$ il
+corpo resta fermo, in accordo con la soluzione trovata. Se parte in
+moto, il modulo della velocità cresce per $k>0$. Per $k<0$ si smorza,
+come accade con una resistenza viscosa lineare. Le dimensioni di $k$
+sono quelle di un inverso di tempo.
+
+\emph{Per esercizio,} ricavare $x(t)$ e controllare il caso $k=0$.
+Per $k\ne0$ si deve ottenere $x_0+v_0(e^{kt}-1)/k$. Per $k=0$ si torna
+direttamente al moto uniforme.
 
 \subsection{Accelerazione inversamente proporzionale alla velocità}
 Assumiamo $v_0>0$ e $k\ne0$; la legge $a=k/v$ è definita soltanto per $v\ne0$. Separando le variabili:
@@ -73,7 +119,10 @@ da cui si ottiene esplicitamente il profilo di velocità:
 \begin{equation}
     v(t) = \sqrt{v_0^2 + 2kt}.
 \end{equation}
-Si sceglie qui il ramo positivo, valido finché $v_0^2+2kt>0$. Se $v_0<0$, la soluzione conserva invece il segno negativo. La posizione sul ramo positivo si determina integrando $v(t)$:
+Si sceglie qui il ramo positivo, valido finché $v_0^2+2kt>0$. Se $v_0<0$, la soluzione conserva invece il segno negativo.
+Proviamo a completare il calcolo della posizione sul ramo positivo.
+Prima di leggere il risultato, scegliamo come nuova variabile proprio
+l'espressione sotto radice. Il suo differenziale è $2k\,dt'$.
 \begin{equation}
     x(t) = x_0 + \int_{0}^{t} \sqrt{v_0^2 + 2kt'}\, dt' = x_0 + \frac{1}{3k}\left[ (v_0^2 + 2kt)^{3/2} - v_0^3 \right].
 \end{equation}
@@ -110,7 +159,9 @@ Per $bt\ll1$, l'espansione dell'esponenziale restituisce $v_y\simeq gt$ e $y\sim
 
 \subsection{Frenata e arresto}
 Un veicolo viaggia a velocità iniziale $v_0 = 72\text{ km/h} = 20\text{ m/s}$ e frena con decelerazione costante $a_0 = -10\text{ m/s}^2$.
-Il tempo di arresto $t^*$ si ottiene imponendo $v(t^*) = 0$:
+Quanto spazio percorre prima di fermarsi? La legge $x(t)$ da sola ci
+lascia con un'incognita, il tempo. Traduciamo la parola \emph{arresto}
+nella condizione che ci manca, $v(t^*)=0$.
 \begin{equation}
     v_0 + a_0 t^* = 0 \implies t^* = -\frac{v_0}{a_0} = -\frac{20}{-10} = 2\text{ s}.
 \end{equation}
@@ -120,13 +171,24 @@ La distanza di arresto percorsa prima di fermarsi è:
 \end{equation}
 
 \subsection{Inseguimento e distanza di sicurezza}
-Un veicolo $A$, che viaggia a velocità iniziale $v_0$, inizia a frenare con accelerazione $a_0 < 0$ a partire dall'origine $x_A(0) = 0$. Davanti a esso, a distanza $x_G^0 > 0$, si muove a velocità costante $v_G$ un ostacolo mobile (ad esempio un gatto $G$).
-Le leggi orarie dei due corpi sono:
+Ora davanti all'auto c'è un gatto che si allontana lungo la strada a
+velocità costante $v_G$. Basterà controllare che il gatto sia più avanti
+dell'auto quando questa si ferma? Immaginiamo di prolungare i due moti
+come se i due corpi potessero attraversarsi. Prima dell'arresto l'auto
+potrebbe aver già raggiunto il gatto e poi, rallentando, essersi lasciata
+superare.
+
+Facciamo partire il cronometro all'inizio della frenata. L'auto parte da
+$x_A(0)=0$ con velocità $v_0$ e accelerazione $a_0<0$. Il gatto si trova
+in $x_G^0>0$. Le due leggi orarie sono
 \begin{align}
     x_A(t) &= v_0 t + \frac{1}{2} a_0 t^2, \\
     x_G(t) &= x_G^0 + v_G t.
 \end{align}
-L'eventuale collisione all'istante $t$ implica la coincidenza delle posizioni, $x_A(t) = x_G(t)$:
+Sul grafico posizione-tempo la retta del gatto va confrontata con un
+arco di parabola. Fermiamo l'arco al vertice. Continuare oltre vorrebbe
+dire che, tenendo premuto il freno, l'auto cominci a tornare indietro.
+Cerchiamo l'incontro imponendo $x_A(t)=x_G(t)$ nell'intervallo di frenata.
 \begin{equation}
     \frac{1}{2} a_0 t^2 + (v_0 - v_G)t - x_G^0 = 0.
     \label{c05:eq:collisione}
@@ -135,28 +197,46 @@ Supponiamo $v_0>v_G\ge0$ e che il modello di frenata valga fino all'arresto. Il 
 \begin{equation}
 d(t)=x_G(t)-x_A(t)=x_G^0-(v_0-v_G)t+\frac{|a_0|}{2}t^2.
 \end{equation}
-Il suo minimo si verifica quando le velocità diventano uguali. La condizione di separazione strettamente positiva è
+Finché l'auto è più veloce del gatto il distacco diminuisce. Quando è
+più lenta il distacco aumenta. Il minimo cade dunque all'istante $t^*$
+in cui le due velocità sono uguali.
 \begin{equation}
- d_{\min}=x_G^0-\frac{(v_0-v_G)^2}{2|a_0|}>0,
- \qquad x_G^0>\frac{(v_0-v_G)^2}{2|a_0|}.
+    v_A(t^*) = v_G \implies v_0 + a_0 t^* = v_G
+    \implies t^* = \frac{v_0-v_G}{|a_0|}.
 \end{equation}
-L'uguaglianza descrive il contatto limite, senza velocità relativa all'istante del contatto: è la soglia matematica, da distinguere da un margine di sicurezza. Equivalentemente il discriminante dell'equazione di incontro è $\Delta<0$ per separazione stretta e $\Delta=0$ al limite. Se $v_0\le v_G$, il distacco non diminuisce durante la frenata e ogni $x_G^0>0$ è sufficiente in questo modello.
-
-Dal punto di vista cinematico, il punto di minimo distacco $t^*$ si ha all'istante in cui la velocità del veicolo frenante eguaglia quella del veicolo inseguito:
+È proprio l'uguaglianza delle pendenze che, al limite del contatto,
+rende tangenti i due grafici. Sostituendo $t^*$ in $d(t)$ si ottiene
 \begin{equation}
-    v_A(t^*) = v_G \implies v_0 + a_0 t^* = v_G \implies t^* = \frac{v_G - v_0}{a_0} = \frac{v_0 - v_G}{|a_0|}.
+ d_{\min}=x_G^0-\frac{(v_0-v_G)^2}{2|a_0|}>0
+ \quad\Longleftrightarrow\quad
+ x_G^0>\frac{(v_0-v_G)^2}{2|a_0|}.
 \end{equation}
+La disuguaglianza stretta garantisce la separazione. L'uguaglianza
+descrive il contatto limite, a velocità relativa nulla. Si può arrivare
+alla stessa conclusione con il discriminante dell'equazione
+\eqref{c05:eq:collisione}, negativo per la separazione e nullo alla
+tangenza. Se invece $v_0\le v_G$, il distacco non diminuisce durante
+la frenata e basta $x_G^0>0$.
 
 \bookfigure{\input{figures/ch05_fig02}}{Nel caso limite, la retta del corpo davanti è tangente alla parabola del corpo che frena.\label{c05:fig:collisione}}
 
-\section{Esercizio: tempo minimo di percorrenza tra due punti con velocità diverse}
+\section{Dove conviene lasciare la strada?}
 \label{reg:fermat}
 
-Consideriamo un problema di minimizzazione del tempo di percorrenza tra due punti situati in mezzi con diverse velocità di propagazione o transito. Un corpo si sposta da un punto $A$ a un punto $B$. Il primo tratto (lungo una retta/strada) è percorso con velocità $v_s$, mentre il secondo tratto (fuori strada) è percorso con velocità inferiore:
+Dobbiamo raggiungere in auto un cantiere $B$ in mezzo a un campo.
+Partiamo da $A$ su una strada asfaltata e rettilinea. Possiamo puntare
+subito sul cantiere, percorrendo la distanza più breve, oppure restare
+sull'asfalto fino al punto $D$ più vicino a $B$, riducendo al minimo
+il tratto sullo sterrato. Quale percorso richiede meno \emph{tempo}?
+
+In strada viaggiamo a velocità $v_s$. Nel campo procediamo più lentamente,
+a velocità $v_c$, con
 \begin{equation}
     v_c = \frac{v_s}{\mu}, \qquad \mu > 1.
 \end{equation}
-Indichiamo con $D$ la proiezione ortogonale di $B$ sulla retta d'azione di $A$, con $\overline{DA}$ la distanza fissa lungo la retta, e con $z = \overline{DC}$ la distanza del punto di svolta $C$ dal punto di proiezione $D$.
+Lasciamo aperta anche la possibilità di svoltare in un punto $C$
+intermedio. Chiamiamo $z=\overline{DC}$. I due percorsi estremi si
+ritrovano per $z=\overline{DA}$ e $z=0$, rispettivamente. Variando $z$ cerchiamo il minimo del tempo totale.
 
 \bookfigure{\input{figures/ch05_fig03}}{Un tratto veloce sulla strada precede il tratto più lento verso $B$; la scelta di $C$ determina il tempo totale.\label{c05:fig:fermat}}
 
@@ -183,7 +263,8 @@ da cui si ricava la posizione ottimale:
     z = \frac{\overline{DB}}{\sqrt{\mu^2 - 1}}.
 \end{equation}
 
-La soluzione è un minimo perché
+Uno zero della derivata individua soltanto un candidato. Verifichiamo
+che la derivata seconda sia positiva.
 \begin{equation}
 \frac{d^2t^{\mathrm{tot}}}{dz^2}=
 \frac{\mu\,\overline{DB}^{\,2}}{v_s(z^2+\overline{DB}^{\,2})^{3/2}}>0.
@@ -193,7 +274,7 @@ Occorre anche imporre $0\le z\le\overline{DA}$. Se $\overline{DB}/\sqrt{\mu^2-1}
 \section{Esercizi svolti}
 \label{reg:rectilinear-exercises}
 \subsection{Un vaso davanti a una finestra}
-Una signora affacciata alla finestra del primo piano vede passare dall'alto un vaso di fiori di terracotta. Il vaso compare al bordo superiore della finestra e scompare sotto quello inferiore appena $0{,}20\,\mathrm s$ dopo. La finestra è alta $2{,}0\,\mathrm m$: da quanto più in alto è caduto il vaso, se è partito da fermo?
+Una signora affacciata alla finestra del primo piano vede passare dall'alto un vaso di fiori di terracotta. Il vaso compare al bordo superiore della finestra e scompare sotto quello inferiore appena $0{,}20\,\mathrm s$ dopo. La finestra è alta $2{,}0\,\mathrm m$: quanto è già caduto il vaso quando compare e quanto è caduto in tutto quando scompare, se è partito da fermo?
 
 L'osservatrice conosce soltanto il breve tratto di caduta che ha visto passare. Cerchiamo la distanza dal rilascio al bordo inferiore, che indichiamo con $H$. Poniamo $h=2\,\mathrm m$, $\tau=0{,}2\,\mathrm s$; trascuriamo l'aria e scegliamo $y$ verso il basso con origine nel punto di rilascio:
 \begin{equation}
@@ -214,12 +295,24 @@ La distanza cercata è quindi
 H=\frac12g\left(\frac{h}{g\tau}+\frac\tau2\right)^2
 \simeq6{,}15\,\mathrm m.
 \end{equation}
-Con $g=9{,}81\,\mathrm{m/s^2}$, $t_2\simeq1{,}119\,\mathrm s$; il bordo superiore è circa $4{,}15\,\mathrm m$ sotto il rilascio. La soluzione richiede $t_1\ge0$, cioè $h\ge g\tau^2/2$: qui la condizione è soddisfatta. Come controllo, la velocità dopo una caduta da fermo per un dislivello $Y$ è $v=\sqrt{2gY}$.
+Con $g=9{,}81\,\mathrm{m/s^2}$, $t_2\simeq1{,}119\,\mathrm s$; il bordo superiore è circa $4{,}15\,\mathrm m$ sotto il rilascio. La soluzione richiede $t_1\ge0$, cioè $h\ge g\tau^2/2$: qui la condizione è soddisfatta.
+
+\emph{Una seconda strada.} Proviamo a risolvere il problema senza
+calcolare $t_1$ e $t_2$. Durante il passaggio davanti alla finestra
+la velocità media $h/\tau$ è la semisomma delle velocità ai due bordi,
+perché l'accelerazione è costante. La loro differenza è $g\tau$.
+Ricavata la velocità al bordo inferiore, si può risalire ad $H$ mediante
+$v_2=\sqrt{2gH}$.
 
 \bookfigure{\input{figures/ch05_fig04}}{Il tempo noto riguarda soltanto il passaggio attraverso la finestra, mentre $H$ comprende l'intera caduta.}
 
 \subsection{Due convogli: arresto e partenza}
 Un treno comincia a frenare: con la decelerazione disponibile gli servirebbero $750\,\mathrm m$ per fermarsi. Davanti a lui, però, a soli $500\,\mathrm m$, c'è un secondo convoglio ancora fermo. Quest'ultimo inizia a partire nello stesso verso: quanto deve accelerare per non essere raggiunto?
+
+Nel problema dell'auto e del gatto cercavamo la tangenza fra una retta e
+una parabola. Ora anche il secondo convoglio accelera. Che cosa rimane
+valido quando i grafici sono due parabole? Nel punto di tangenza devono
+ancora coincidere le posizioni e le velocità.
 
 Risolviamo prima il problema con distanza iniziale $d$ e spazio d'arresto $D$ generici, con $d<D$. Il secondo treno ha accelerazione costante $a_2$; indichiamo con $v_0$ la velocità iniziale del primo e con $b>0$ il modulo della sua decelerazione:
 \begin{equation}
@@ -242,15 +335,35 @@ Per esempio, con $v_0=108\,\mathrm{km/h}=30\,\mathrm{m/s}$ e $d=500\,\mathrm m$,
 \bookfigure{\input{figures/ch05_fig05}}{Alla soglia di contatto il treno che parte e quello che frena hanno posizione e velocità uguali nello stesso istante.}
 
 \subsection{Lo spazzaneve}
-Alle 6:00 comincia a nevicare e la neve continua ad accumularsi con ritmo costante. Alle 7:00 entra in azione uno spazzaneve: più lo strato si fa spesso, più lentamente avanza. Nella prima ora libera $20\,\mathrm{km}$ di strada. Quanti chilometri riuscirà a liberare fra le 8:00 e le 9:00?
+Alle 6:00 comincia a nevicare. Lo spessore della neve aumenta con ritmo
+costante. Alle 7:00 parte uno spazzaneve, la cui velocità è inversamente
+proporzionale allo spessore della neve. Nella prima ora libera
+$20\,\mathrm{km}$ di strada. Quanti chilometri riuscirà a liberare fra
+le 8:00 e le 9:00?
 
-Il modello assegna una velocità inversamente proporzionale allo spessore. Ponendo $t=0$ alle 6:00, abbiamo $h(t)=k_1t$ e $v(t)=k_2/h(t)=K/t$, con $K=k_2/k_1$ di dimensioni di una lunghezza. Il lavoro comincia a $t=1\,\mathrm h$, lontano dalla singolarità. Integrando nei due intervalli:
+Facciamo partire l'orologio alle 6:00. Allora $h(t)=k_1t$. Scrivere
+che la velocità è inversamente proporzionale all'altezza significa
+$v(t)=k_2/h(t)$. La costante $k_2$ è indispensabile anche solo per
+avere le dimensioni di una velocità. Occorre conoscere le due costanti
+separatamente? Sostituendo $h(t)$ otteniamo $v(t)=K/t$, dove
+$K=k_2/k_1$ ha le dimensioni di una lunghezza. Il mezzo comincia a
+muoversi a $t=1\,\mathrm h$, quando c'è già un'ora di neve sulla strada.
+
+Dividendo $20\,\mathrm{km}$ per un'ora abbiamo trovato la velocità
+\emph{media}. È la velocità che segna il tachimetro alle 7:00 oppure
+alle 8:00? In nessuno dei due istanti. Mentre il mezzo avanza continua
+a nevicare e la velocità diminuisce.
+Sommiamo allora gli spostamenti nei piccoli intervalli di tempo. Il
+primo integrale ci serve a trovare $K$, il secondo a prevedere la
+distanza cercata.
 \begin{align}
 \Delta x_{1,2}&=\int_{1\,\mathrm h}^{2\,\mathrm h}\frac Kt\,dt=K\ln2=20\,\mathrm{km},\\
 \Delta x_{2,3}&=\int_{2\,\mathrm h}^{3\,\mathrm h}\frac Kt\,dt
 =20\,\mathrm{km}\,\frac{\ln(3/2)}{\ln2}\simeq11{,}7\,\mathrm{km}.
 \end{align}
-I logaritmi contengono rapporti fra tempi e hanno argomenti adimensionali.
+Il secondo tratto è più breve del primo, come ci aspettavamo. Nei
+logaritmi compaiono rapporti di tempi. Rifacendo il conto in secondi
+si ritrovano gli stessi numeri $2$ e $3/2$.
 
 \section{L'ascissa curvilinea}
 \label{reg:curvilinear-abscissa}
@@ -270,7 +383,7 @@ La funzione $s(t)$ prende il nome di \textbf{legge oraria scalare}.
 
 \subsection{Velocità e accelerazione scalari}
 
-Poiché il moto lungo la curva è ricondotto a un problema unidimensionale analogo a quello rettilineo, si definiscono in modo naturale le derivate temporali rispetto a $s$:
+Poiché il moto lungo la curva è ricondotto a un problema unidimensionale analogo a quello rettilineo, si studiano le derivate di $s$ rispetto al tempo.
 
 \paragraph{1. Velocità Scalare ($v_s$).}
 Rappresenta il tasso di variazione temporale dell'arco percorso:
@@ -352,17 +465,25 @@ L'accelerazione misura la variazione del vettore velocità per unità di tempo:
 \bookfigure{\input{figures/ch05_fig08}}{La differenza fra due velocità si costruisce trasportandole alla stessa origine. Anche a modulo costante, il cambiamento di direzione produce accelerazione.\label{c05:fig:accelerazione}}
 
 \subsection{Accelerazione vettoriale e scalare}
-Il modulo $|\vec a|$ non coincide in generale con l'accelerazione scalare
+Per la velocità abbiamo appena trovato $|\vec v|=|v_s|$. Si potrebbe
+essere tentati di scrivere la stessa uguaglianza per le accelerazioni.
+Proviamo a percorrere una curva tenendo il tachimetro fermo sullo stesso
+valore. La lunghezza della freccia che rappresenta la velocità rimane
+costante, ma dove punta la freccia all'uscita della curva?
+
+Il modulo $|\vec a|$ non coincide in generale neppure con il valore assoluto
+dell'accelerazione scalare
 $a_s=\mathrm dv_s/\mathrm dt$. Se il corpo percorre un tratto di curvatura
 non nulla con velocità di modulo costante e positivo, $a_s=0$ e resta
 l'accelerazione dovuta al cambiamento di direzione di $\vec v$.
 
+\Needspace{17\baselineskip}
 \subsection{Accelerazione nulla e moto rettilineo uniforme}
 Quando $\vec{a}(t) = \vec{0}$ su tutto un intervallo, il vettore velocità è costante nel tempo, $\vec{v}(t) = \vec{v}$.
 
 Integrando $\mathrm d\vec r/\mathrm dt=\vec v$ e scegliendo $t_0=0$, si ottiene:
 \begin{equation}
-    \vec{r}(t) = \vec{r}_0 + \vec{v} t,
+    \vec{r}(t) = \vec{r}_0 + \vec{v} t.
 \end{equation}
 
 Per $\vec v\ne\vec0$ la traiettoria è una retta passante per $\vec r_0$ e parallela a $\vec v$; se $\vec v=\vec0$, il punto resta in quiete.

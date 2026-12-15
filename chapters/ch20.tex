@@ -15,12 +15,15 @@ utili e l'intervallo di tempo su cui scrivere il bilancio.
 
 \section{Urti nel piano}\label{reg:c20-2d}
 
-Se i due corpi si muovono lungo una stessa retta, anche quando il secondo
-ha già una velocità iniziale, si possono scrivere i bilanci lungo quell'asse.
-Un urto decentrato fra due biglie su un piano, invece, può deviare entrambe.
-Consideriamo due masse $m_1$ e $m_2$. Nel laboratorio la prima arriva con
-velocità $v_0\hat x$ e la seconda è inizialmente ferma. Supponendo
-trascurabile l'impulso esterno, si ha
+Sul tavolo da biliardo mandiamo una biglia contro un'altra ferma.
+Ripetiamo il tiro con la stessa velocità, spostando di poco la traiettoria
+di partenza. La prima volta prendiamo la biglia in pieno, la seconda la
+colpiamo di taglio. Ci aspettiamo che le biglie escano dall'urto in
+direzioni diverse. Dove entra questa differenza nelle nostre equazioni?
+
+Consideriamo soltanto il moto traslatorio delle due biglie, di masse
+$m_1$ e $m_2$. Nel laboratorio la prima arriva con velocità $v_0\hat x$.
+Supponendo trascurabile l'impulso esterno, si ha
 \begin{align}
 m_1v_{1x}+m_2v_{2x}&=m_1v_0,\\
 m_1v_{1y}+m_2v_{2y}&=0.
@@ -40,11 +43,12 @@ Nell'\textbf{urto elastico} si conserva anche l'energia cinetica, da cui
 \frac12 m_1v_0^2
 =\frac12m_1(v_{1x}^2+v_{1y}^2)+\frac12m_2(v_{2x}^2+v_{2y}^2).
 \end{equation}
-Le due equazioni della quantità di moto e quella dell'energia lasciano
-in generale un grado di libertà. Una direzione di uscita assegnata o un
-modello del contatto con una geometria nota può fornire l'informazione
-mancante. Nelle biglie, per esempio, la deviazione dipende dal fatto che
-l'urto sia centrale o decentrato.
+Contiamo le equazioni. Ne abbiamo due per la quantità di moto e una per
+l'energia, in tutto tre per quattro incognite. E sono esattamente le stesse
+per i due tiri. In nessuna abbiamo detto \emph{dove} una biglia colpisce
+l'altra. La geometria dell'urto, insieme a un modello del contatto, può
+darci l'informazione che manca. In un esercizio potremmo anche conoscere
+direttamente una delle direzioni di uscita.
 
 Con un corpo inizialmente fermo, il piano delle velocità si può individuare
 anche a posteriori. Dalla relazione
@@ -78,11 +82,24 @@ teorema di König il termine dovuto alla traslazione del centro di massa
 ha lo stesso valore negli stati iniziale e finale. Per masse individuali
 invariate segue $p'_i=p'_f$, anche con $m_1\ne m_2$. In ciascuno stato
 le velocità hanno versi opposti e moduli inversamente proporzionali alle
-masse. La direzione comune in uscita resta da determinare.
+masse.
+
+Disegniamo le due quantità di moto in uscita come frecce che partono dal
+centro del quadrante di un orologio. Se una punta alle tre, l'altra punta
+alle nove. Se la prima punta alle quattro, la seconda punta alle dieci.
+In entrambi i disegni la somma è nulla e l'energia cinetica è la stessa.
+Cambiare riferimento ci ha permesso di vedere subito che manca la direzione
+comune, ma non ci ha fornito una quarta equazione.
 Nel caso non collineare le direzioni iniziale e finale individuano il piano
 delle velocità nel riferimento del centro di massa.
 
 \section{Sistemi che scambiano massa}\label{reg:c20-mass}
+
+Un corpo espelle materia all'indietro e riceve una spinta in avanti.
+Una parete ferma un getto d'acqua nella direzione perpendicolare alla sua
+superficie e riceve una spinta nel verso di arrivo dell'acqua. In un caso
+la materia esce, nell'altro arriva. Proviamo a ritrovare entrambi i versi
+con un unico bilancio della quantità di moto.
 
 In un riferimento inerziale sia $m$ la massa istantanea del sistema aperto
 e sia $\vec v=\vec P/m$ la velocità media pesata sulla massa. Nel modello
@@ -92,17 +109,7 @@ geometrica del centro di massa può contenere anche termini di flusso.
 
 Consideriamo un solo passaggio di materia, con velocità inerziale $\vec u$
 all'attraversamento del confine. Adottiamo $\dot m>0$ per l'ingresso e
-$\dot m<0$ per l'uscita. Su un intervallo breve $dt$, l'impulso delle forze
-esterne è $\vec F_{\mathrm{ext}}\,dt$ al primo ordine. Il confronto con un
-sistema chiuso, che comprende anche la piccola porzione di materia coinvolta
-nel passaggio, dà il bilancio
-\begin{equation}
-d(m\vec v)=\vec F_{\mathrm{ext}}\,dt+\vec u\,dm.
-\label{c20:open-momentum}
-\end{equation}
-In ingresso la porzione $dm$ possiede già la quantità di moto
-$\vec u\,dm$ prima di entrare. In uscita porta via la quantità di moto
-$\vec u\,|dm|$. Sviluppando il differenziale e dividendo per $dt$ si ottiene
+$\dot m<0$ per l'uscita. Con questa convenzione l'equazione del moto è
 \begin{equation}
 \boxed{m\frac{d\vec v}{dt}
 =\vec F_{\mathrm{ext}}+\dot m(\vec u-\vec v).}
@@ -129,6 +136,21 @@ $\SI{50}{\kilo\metre\per\hour}\simeq\SI{13.9}{\metre\per\second}$
 la spinta normale è di circa $\SI{139}{\newton}$. La verifica delle unità
 dà $(\mathrm{kg/s})(\mathrm{m/s})=\mathrm N$.
 
+\paragraph{Approfondimento sul bilancio di quantità di moto.}
+Per ricavare la~\eqref{c20:mass-flux} torniamo per un istante a un sistema
+chiuso. Seguiamo anche la piccola porzione di materia che attraversa il
+confine nel tempo $dt$. Se entra, possiede già la quantità di moto
+$\vec u\,dm$ prima di entrare. Se esce, porta via $\vec u\,|dm|$.
+Nei due casi la variazione della quantità di moto del sistema aperto,
+al primo ordine in $dt$, vale
+\begin{equation}
+d(m\vec v)=\vec F_{\mathrm{ext}}\,dt+\vec u\,dm.
+\label{c20:open-momentum}
+\end{equation}
+Nel primo membro compare anche $\vec v\,dm$. Portandolo a destra e
+dividendo per $dt$ si vede perché nella~\eqref{c20:mass-flux} entra
+proprio la velocità relativa $\vec u-\vec v$.
+
 \section{Esercizi sulla quantità di moto}\label{reg:c20-exercises}
 
 \subsection{Separazione impulsiva e frenamento viscoso}\label{reg:c20-separation}
@@ -141,6 +163,13 @@ la velocità del corpo $m$ relativa al carrello ha componenti assegnate
 $w_x>0$ e $w_y>0$. Sul carrello agisce uno smorzatore che esercita la
 forza orizzontale $F_{b,x}=-bv_x$, con $b>0$. Determinare la distanza
 percorsa dal carrello nella fase di frenamento.
+
+Prima di scrivere le equazioni, distinguiamo uno smorzatore da una molla.
+Se teniamo fermo il carrello in una posizione diversa da quella iniziale,
+una molla deformata continua a tirare o a spingere. Lo smorzatore a
+velocità nulla non esercita alcuna forza. Appena il carrello comincia
+a muoversi, però, lo smorzatore agisce. Possiamo davvero conservare la
+quantità di moto orizzontale durante la separazione?
 
 \paragraph{Separazione.}
 Sia $-U$ la componente orizzontale della velocità del carrello rispetto al
@@ -165,8 +194,11 @@ U=\frac{m}{M+m}w_x.
 \]
 
 \paragraph{Frenamento.}
-Da questo istante il sistema è soltanto il carrello. Poniamo $t=0$ subito
-dopo la separazione. Per il teorema dell'impulso, a un tempo $t$ vale
+Adesso seguiamo il solo carrello. La legge della forza è la stessa, ma
+è cambiato l'intervallo su cui calcoliamo l'impulso. In tutto il tempo
+del frenamento lo spostamento $\Delta x$ può essere apprezzabile.
+Poniamo $t=0$ subito dopo la separazione. Per il teorema dell'impulso,
+a un tempo $t$ vale
 \begin{equation}
 M[v_x(t)+U]=-b[x(t)-x(0)].
 \end{equation}
@@ -177,9 +209,8 @@ asintoticamente. Prendendo il limite nel bilancio dell'impulso si ottiene
 \begin{equation}
 \boxed{|x(\infty)-x(0)|=\frac{MU}{b}.}
 \end{equation}
-Il fattore $M/b$ è un tempo. Lo smorzatore dissipa energia e la sua forza
-tende a zero con la velocità. Una molla, invece, esercita una forza
-dipendente dalla deformazione e può rimettere in moto il carrello.
+Il fattore $M/b$ è un tempo. L'impulso dello smorzatore, trascurabile
+durante la separazione, vale ora complessivamente $MU$ lungo $x$.
 
 \subsection{Urto obliquo e variazione dell'energia cinetica}\label{reg:c20-oblique}
 
@@ -188,6 +219,11 @@ Una massa $m$ con velocità $v_0\hat x$ urta una massa $M=5m$
 inizialmente ferma. Dopo l'urto, $m$ è deviata di $90^\circ$ e $M$ di
 $30^\circ$ rispetto alla direzione incidente. Determinare la variazione
 relativa dell'energia cinetica. L'impulso esterno è trascurabile.
+
+Non conosciamo il valore di $v_0$. Ci serve? La variazione richiesta
+è un rapporto fra energie e $v_0$ è l'unica velocità data. Non abbiamo
+una seconda velocità con cui formare un rapporto adimensionale.
+Teniamo $v_0$ nei conti e verifichiamo che si semplifichi.
 
 Orientiamo $y$ in modo che la velocità finale di $M$ abbia componente
 positiva lungo $y$. Per conservare $P_y=0$ la massa $m$ deve muoversi
@@ -221,16 +257,25 @@ ideale assumendo che ogni tratto arrivato sul piatto si fermi senza rimbalzi
 e che la porzione ancora sospesa cada liberamente.
 
 \bookfigure{\input{figures/ch20_fig02}}%
-{La parte depositata esercita il proprio peso. La parte ancora in caduta
-trasferisce quantità di moto al piatto.}
+{Durante la caduta lo spostamento $x$ dell'estremo superiore misura
+anche la lunghezza di corda già arrivata sul piatto.}
 
 Sia $x$ lo spostamento verso il basso della porzione ancora in caduta.
 Fino all'arrivo dell'estremo superiore si ha $x=\frac12gt^2$ e la
 velocità d'arrivo è $u=gt$. Con densità lineare $\lambda=m/L$, la massa
-depositata vale $m_1=\lambda x$, e la portata in ingresso è
-$\dot m_1=\lambda u$. La parte depositata è ferma. Nel bilancio verticale,
-orientato verso il basso, il suo peso $m_1g$ e il flusso di quantità di
-moto $\dot m_1u$ sono bilanciati dalla forza $N$ del piatto.
+depositata vale $m_1=\lambda x$.
+
+Saremmo tentati di fermarci qui. Sul piatto c'è una massa $m_1$, dunque
+la bilancia segnerà $m_1$. Sarebbe così se sul piatto ci fosse soltanto
+il tratto di corda già fermo. Invece in un tempo $dt$ arriva
+un altro tratto di lunghezza $u\,dt$ e il piatto deve anche fermarlo.
+È lo stesso problema del getto d'acqua contro la parete.
+
+Prendiamo come sistema la corda ferma sul piatto. La sua massa aumenta
+al ritmo $\dot m_1=\lambda u$, ma la sua quantità di moto rimane nulla.
+Orientiamo l'asse verticale verso il basso. Al peso $m_1g$ si aggiunge
+nel bilancio il flusso di quantità di moto $\dot m_1u$. La forza $N$
+verso l'alto esercitata dal piatto deve bilanciarli entrambi.
 \begin{equation}
 N=m_1g+\dot m_1u
 =\frac12\lambda g^2t^2+\lambda g^2t^2

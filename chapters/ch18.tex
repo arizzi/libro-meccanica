@@ -72,8 +72,11 @@ $Mv_{CM}^2/2$. Si tratta sempre del primo termine di K\"onig, non dell'intera
 energia cinetica.
 
 \section{Una molla, due estremi mobili}\label{reg:c18-spring-interaction}
-L'energia elastica è una proprietà dell'interazione fra i due estremi.
-Non va raddoppiata quando entrambi si muovono.
+Finora potevamo tenere fermo un estremo della molla. Liberiamolo e
+attacchiamoci un secondo corpo. Abbiamo due forze elastiche, ciascuna
+delle quali può compiere lavoro. Dobbiamo allora scrivere due volte
+$\tfrac12 k(\ell-\ell_0)^2$? Calcoliamo separatamente i due lavori.
+
 Consideriamo una molla ideale di costante $k$, lunghezza a riposo $\ell_0$ e
 massa trascurabile, che collega due punti lungo un asse, con $x_2>x_1$.
 La lunghezza è $\ell=x_2-x_1$, per cui
@@ -117,19 +120,28 @@ le masse, sia per masse generiche sia per $m_1=m_2=m$.
 
 \subsection{Condizione cinematica per gli estremi della distanza}
 
-Indichiamo con $x_1(t)$ e $x_2(t)$ le posizioni delle due masse in funzione del tempo nel sistema di riferimento del laboratorio. La distanza istantanea tra le due masse \`e:
+Quando la distanza è massima si annulla una velocità. Quale?
+Se la seconda massa si fermasse e la prima le corresse incontro,
+la distanza starebbe già diminuendo. Scriviamo la funzione di cui
+cerchiamo gli estremi, usando le posizioni nel laboratorio,
 \begin{equation}
-d(t) = x_2(t) - x_1(t).
+ d(t)=x_2(t)-x_1(t).
 \end{equation}
-Negli istanti in cui la distanza $d(t)$ raggiunge un valore stazionario (minimo o massimo), deve annullarsi la sua derivata prima rispetto al tempo:
+In un massimo o minimo interno si annulla la derivata di \emph{questa}
+funzione,
 \begin{equation}
-\frac{dd}{dt} = \frac{dx_2}{dt} - \frac{dx_1}{dt} = v_2 - v_1 = v_{\text{rel}} = 0,
+ \dot d=v_2-v_1=v_{\text{rel}}=0.
 \end{equation}
-dove $v_{\text{rel}}$ \`e la velocit\`a relativa di $m_2$ rispetto a $m_1$. Quando $v_{\text{rel}} = 0$, le due masse hanno la medesima velocit\`a istantanea: $v_1 = v_2$. Poich\'e la velocit\`a del centro di massa $v_{CM} = \frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$ \`e la media pesata di $v_1$ e $v_2$, segue immediatamente che:
+Le due masse possono benissimo muoversi entrambe verso destra.
+
+Che cosa si annulla, allora, nella formula di König? Se le due velocità
+sono uguali, anche la loro media pesata $v_{CM}$ ha quello stesso valore.
+Perciò
 \begin{equation}
 v_1 = v_2 = v_{CM} \implies v_1' = v_1 - v_{CM} = 0, \quad v_2' = v_2 - v_{CM} = 0.
 \end{equation}
-Di conseguenza, negli istanti di massima e minima distanza, l'energia cinetica relativa al centro di massa $K'$ si annulla ($K' = 0$) e l'energia cinetica totale del sistema si riduce al solo termine associato al centro di massa:
+Scompare tutta l'energia cinetica $K'$ del moto rispetto al centro di
+massa. Agli estremi della distanza resta
 \begin{equation}
 K = \frac{1}{2} M v_{CM}^2, \qquad \text{con } M = m_1 + m_2.
 \end{equation}
@@ -138,7 +150,11 @@ K = \frac{1}{2} M v_{CM}^2, \qquad \text{con } M = m_1 + m_2.
 
 \subsection{Bilancio energetico e relazione geometrica con il centro di massa}
 
-Applichiamo il bilancio dell'energia meccanica tra l'istante iniziale (sistema fermo, $K_i = 0$, molla a riposo $d = \ell_0$, $U_{\text{el},i} = 0$) e l'istante in cui la distanza assume un valore estremale $d$. L'unica forza esterna che compie lavoro \`e la forza $\vec{F}$ applicata alla massa $m_2$, il cui punto di applicazione compie uno spostamento $\Delta x_2$:
+Quale lavoro mettiamo al secondo membro, $F\Delta x_2$ oppure
+$F\Delta x_{CM}$? Seguiamo il punto di applicazione della forza.
+Stiamo facendo il bilancio energetico dell'intero sistema e la forza
+agisce su $m_2$. All'inizio entrambe le masse sono ferme e la molla
+è a riposo. Tra quell'istante e un estremo della distanza otteniamo
 \begin{equation}
 \frac{1}{2} M v_{CM}^2 + \frac{1}{2} k (d - \ell_0)^2 = F \Delta x_2.
 \end{equation}
@@ -236,10 +252,14 @@ dal suo superamento con velocità non nulla.
 
 
 \subsection{Due condizioni da verificare}
-Una fune può tirare, non spingere: per conservare la traiettoria circolare
-serve una tensione non negativa, $T\ge0$. Inoltre il corpo non deve fermarsi
-prima di completare il giro. Se si arrestasse, non basterebbe attendere una
-ripartenza spontanea: infatti
+Immaginiamo di aver dato alla massa abbastanza energia per percorrere
+una circonferenza. Siamo già sicuri che seguirà quella circonferenza?
+Il filo può allentarsi anche mentre il corpo è ancora in moto. Se per
+imporre la traiettoria trovassimo $T<0$, staremmo chiedendo al filo di
+spingere.
+
+L'altra possibilità è che la massa si fermi prima di completare il giro.
+Potrebbe ripartire da sola? In questo problema
 \[
  \mu_s\ge\frac2{\sqrt3}>\tan30^\circ=\frac1{\sqrt3},
 \]
@@ -310,11 +330,6 @@ La derivata rispetto a $\theta$ soddisfa
 La velocità al quadrato è strettamente decrescente; il suo minimo è
 $v^2(2\pi)=0$, quindi è positiva prima della fine. Non vi sono arresti
 anticipati.
-\bookfigure{\resizebox{.98\linewidth}{!}{%
-\input{figures/ch18_fig03}%
-}}{Alla soglia energetica la velocità si annulla soltanto alla fine del giro, mentre la tensione rimane positiva.}
-
-
 \subsection{La tensione resta positiva?}
 Prendiamo il versore radiale $\hat\rho$ \emph{verso il perno}.
 La componente del peso sul piano è diretta lungo la massima discesa e vale
@@ -344,6 +359,10 @@ Il minimo si trova alla fine del giro e vale
 La fune resta quindi tesa su tutto il percorso. Per velocità iniziali maggiori
 di $v_*$, $v^2$ aumenta ovunque della stessa costante $v_0^2-v_*^2$ e la
 tensione aumenta di $m(v_0^2-v_*^2)/L$: entrambe le verifiche restano valide.
+
+\bookfigure{\resizebox{.98\linewidth}{!}{%
+\input{figures/ch18_fig03}%
+}}{Alla soglia energetica la velocità si annulla soltanto alla fine del giro, mentre la tensione rimane positiva.}
 
 \subsection{Interpretare la velocità minima}
 Per \emph{raggiungere} il punto iniziale dopo un giro, con velocità finale
@@ -393,9 +412,15 @@ L = \frac54L_0,\qquad L-L_0=\frac14L_0,\qquad\cos\theta=\frac45,\quad\sin\theta=
 
 \subsection{Velocit\`a al distacco tramite la conservazione dell'energia}
 
-Poich\'e non vi sono attriti e la carrucola \`e ideale, l'energia meccanica totale del sistema formato dai due blocchi e dalla molla si conserva ($\Delta E_M = 0$). Calcoliamo le variazioni rispetto allo stato iniziale: il blocco $B$ scende, mentre $A$ mantiene quota invariata fino al distacco ($\Delta U_{G,A}=0$). Possiamo porre a zero il valore complessivo iniziale dell'energia potenziale.
+Prima di scrivere il bilancio, contiamo i corpi. Quanti perdono quota?
+Soltanto $B$, che scende di $L\sin\theta$ mentre $A$ avanza dello stesso
+tratto sul piano. Quanti acquistano energia cinetica? Entrambi, con la
+stessa velocità in modulo $v$ perché il filo è inestensibile. E la molla?
+Partiva a riposo e si è allungata, quindi ha assorbito parte dell'energia
+ceduta dal peso di $B$.
 
-Inizialmente il sistema \`e fermo e la molla \`e a riposo, sicch\'e $E_{M,i} = 0$. Poich\'e il filo \`e inestensibile, quando $A$ si sposta orizzontalmente di un tratto $L\sin\theta$, il blocco $B$ scende verticalmente della stessa quantit\`a ($h_B = -L\sin\theta$) ed entrambi i blocchi possiedono la medesima velocit\`a in modulo $v$. Imponendo $E_{M,f} = E_{M,i} = 0$:
+La carrucola è ideale e non ci sono attriti. Ponendo uguale a zero
+l'energia potenziale iniziale, la conservazione dell'energia dà
 \begin{equation}
 \frac{1}{2} (2m) v^2 - m g L \sin\theta + \frac{1}{2} k (L - L_0)^2 = 0.
 \end{equation}
@@ -446,22 +471,25 @@ Una catena omogenea, flessibile e inestensibile, di massa totale $m$ e
 lunghezza $\ell$, è appoggiata in parte su un tavolo orizzontale liscio e in
 parte pende verticalmente dal bordo. All'inizio il tratto pendente ha
 lunghezza $d_0$, con $0<d_0<\ell$, e la catena è ferma. Determinare la
-velocità in funzione della lunghezza pendente $d$ e la legge oraria
-$d(t)$ fino all'uscita dell'ultimo anello dal tavolo.
+velocità in funzione della lunghezza pendente $d$ fino all'uscita
+dell'ultimo anello dal tavolo.
 
 Una guida ideale liscia impone alla catena di seguire il bordo.
 Il raccordo ha raggio trascurabile e cambia la direzione del moto
 senza dissipare energia. Tutti gli elementi
 hanno lo stesso \emph{modulo} della velocità, mentre le direzioni sul tavolo
 e sul tratto verticale sono diverse.
+
+\subsection{Quale quota usare?}
+L'estremo inferiore della catena si trova alla quota $-d$. Viene
+spontaneo scrivere $U=-mgd$. Ma perché scegliere proprio l'ultimo anello?
+Potremmo altrettanto bene scegliere il primo, che è ancora sul tavolo.
+Per usare la massa dell'intera catena serve la quota del suo centro di massa.
 \bookfigure{\resizebox{.98\linewidth}{!}{%
 \input{figures/ch18_fig05}%
 }}{I due tratti scorrono in direzioni diverse con lo stesso modulo di
 velocità $v$. Le loro masse cambiano via via che cresce il tratto pendente.}
 
-
-\newpage
-\subsection{Il centro di massa di un sistema suddiviso in parti}
 Se si divide un sistema in sottosistemi di masse $M_a$ e centri di massa
 $\vec R_a$, il centro di massa totale è
 \begin{equation}
@@ -491,9 +519,9 @@ ha il centro a metà lunghezza, alla quota $-d/2$. Perciò
  =-\frac{d^2}{2\ell},
  \qquad U(d)=-\frac{mgd^2}{2\ell}.
 \end{equation}
-Non si può usare come quota del sistema quella dell'estremo inferiore:
-inoltre, mentre $d$ aumenta, crescono sia la lunghezza sia la massa del
-tratto pendente.
+La dipendenza da $d^2$ ha un'origine semplice. Se raddoppia il tratto
+pendente, raddoppiano sia la sua massa sia la profondità del suo centro
+di massa.
 
 \subsection{La velocità in funzione di $d$}
 L'energia cinetica è $K=mv^2/2$, perché tutti gli elementi hanno il medesimo
@@ -511,16 +539,52 @@ Dunque
 Il segno sotto radice è verificabile fisicamente: per $d>d_0$ il centro di
 massa è più basso, l'energia potenziale diminuisce e quella cinetica cresce.
 
-\subsection{Due metodi alternativi per la legge oraria}
-Poniamo $\omega=\sqrt{g/\ell}$, che ha dimensioni di un inverso del tempo.
-Per ricavare $d(t)$ si può integrare direttamente la relazione fra velocità
-e posizione, oppure risolvere un'equazione differenziale del secondo ordine.
-I due procedimenti descrivono lo stesso moto, con condizioni iniziali
-$d(0)=d_0$ e $\dot d(0)=0$.
-Poiché $d_0>0$, la parte pendente avvia immediatamente la discesa: cerchiamo
-il ramo fisico con $d(t)>d_0$ per $t>0$.
+Questo è il risultato essenziale dell'esercizio. Provate a ricavare
+$v(d)$ senza guardare i conti. La difficoltà è capire perché in $K$
+entra la massa dell'intera catena e nel calcolo di $U$ basta considerare
+il tratto pendente.
 
-\subsubsection{Primo metodo: separazione delle variabili}
+\subsection{Dalla velocità alla legge oraria}
+Possiamo fare un passo in più. Quanto tempo impiega la catena a scivolare?
+Poniamo $\omega=\sqrt{g/\ell}$. Poiché $d_0>0$, il peso della parte
+pendente mette in moto la catena. Per $t>0$, finché c'è catena sul tavolo,
+$d$ cresce.
+Derivando nel tempo
+$v^2=\omega^2(d^2-d_0^2)$ e usando $v=\dot d$,
+\[
+ 2\dot d\,\ddot d=2\omega^2d\dot d.
+\]
+Per $t>0$ la catena è in moto e $\dot d>0$, quindi
+\begin{equation}
+ \ddot d=\omega^2d=\frac g\ell d.
+ \label{c18:eq:chain-ode}
+\end{equation}
+Non si divide per la velocità nell'istante iniziale, quando è nulla:
+l'equazione si estende a $t=0$ per continuità sul moto avviato e dà
+$\ddot d(0)=gd_0/\ell>0$.
+
+Cerchiamo soluzioni proporzionali a $e^{rt}$. Sostituendo si trova
+$r^2=\omega^2$, quindi i due esponenti possibili sono $r=\omega$ e
+$r=-\omega$. La soluzione generale dell'equazione lineare del secondo
+ordine è pertanto
+\[
+ d(t)=Ae^{\omega t}+Be^{-\omega t}.
+\]
+Provate a determinare $A$ e $B$ sapendo che $d(0)=d_0$ e $\dot d(0)=0$.
+Ricordate di derivare anche il secondo esponenziale con il suo segno.
+
+\Needspace{11\baselineskip}
+\paragraph{Per controllare il risultato.}
+All'istante iniziale gli esponenziali valgono entrambi uno.
+Le loro derivate valgono rispettivamente $\omega$ e $-\omega$. Si ottiene
+\[
+ A+B=d_0,\qquad \omega(A-B)=0.
+\]
+Le due costanti sono dunque uguali e valgono $d_0/2$.
+
+\subsection{Approfondimento sulla legge oraria e sul tempo di uscita}
+\paragraph{La via dell'integrale.}
+Si può arrivare allo stesso risultato senza ricavare l'accelerazione.
 La velocità di scorrimento coincide con $\dot d$. Sul ramo discendente,
 la relazione energetica~\eqref{c18:eq:chain-speed} diventa
 \[
@@ -558,37 +622,6 @@ Il primo membro di~\eqref{c18:eq:chain-log} si indica anche con
 $\operatorname{arcosh}(d/d_0)$, l'inversa del coseno iperbolico sul ramo non
 negativo.
 
-\subsubsection{Secondo metodo: soluzione esponenziale}
-Possiamo evitare l'integrale separabile e ricavare un'equazione per
-l'accelerazione. Derivando nel tempo
-$v^2=\omega^2(d^2-d_0^2)$ e usando $v=\dot d$,
-\[
- 2\dot d\,\ddot d=2\omega^2d\dot d.
-\]
-Per $t>0$ la catena è in moto e $\dot d>0$, quindi
-\begin{equation}
- \ddot d=\omega^2d=\frac g\ell d.
- \label{c18:eq:chain-ode}
-\end{equation}
-Non si divide per la velocità nell'istante iniziale, quando è nulla:
-l'equazione si estende a $t=0$ per continuità sul moto avviato e dà
-$\ddot d(0)=gd_0/\ell>0$.
-
-Cerchiamo soluzioni proporzionali a $e^{rt}$. Sostituendo si trova
-$r^2=\omega^2$, quindi i due esponenti possibili sono $r=\omega$ e
-$r=-\omega$. La soluzione generale dell'equazione lineare del secondo
-ordine è pertanto
-\[
- d(t)=Ae^{\omega t}+Be^{-\omega t}.
-\]
-Le due condizioni iniziali determinano separatamente le due costanti:
-\[
- A+B=d_0,\qquad \omega(A-B)=0.
-\]
-Dalla seconda segue $A=B$; sostituendo nella prima,
-$A=B=d_0/2$. Si ritrova così la stessa espressione ottenuta con la
-separazione delle variabili.
-
 \paragraph{Forma compatta e controllo.}
 Definendo le funzioni iperboliche
 \[
@@ -611,7 +644,7 @@ L'accelerazione $\ddot d$ è quella \emph{scalare} di scorrimento:
 al raccordo cambia anche la direzione della velocità e compare una
 componente normale dell'accelerazione vettoriale.
 
-\subsection{Intervallo di validità}
+\paragraph{Intervallo di validità.}
 La descrizione con due tratti resta valida finché $d\le\ell$.
 L'ultimo anello lascia il tavolo al tempo
 \begin{equation}

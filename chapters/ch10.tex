@@ -24,9 +24,9 @@ Questa condizione sarà usata, più avanti, per determinare la relazione tra le 
 \section{I principi della dinamica}
 
 \subsection{Scelta del riferimento}
-La definizione è operativa: la natura inerziale di un sistema si verifica mediante esperimenti e dipende dalla precisione richiesta. La Terra non è rigorosamente un sistema inerziale, poiché ruota attorno al proprio asse e orbita attorno al Sole. Per molti esperimenti di laboratorio, tuttavia, gli effetti associati a tali moti sono trascurabili e il riferimento terrestre può essere trattato come approssimativamente inerziale.
+Possiamo trattare il laboratorio come un riferimento inerziale? La Terra ruota attorno al proprio asse e orbita attorno al Sole. In senso stretto, quindi, il laboratorio non è inerziale. Ma riusciremmo a rivelare gli effetti di questi moti misurando, per esempio, la caduta di un oggetto da un tavolo con un cronometro a mano?
 
-A scale molto grandi, come quelle meteorologiche, la rotazione terrestre diventa rilevante. In un riferimento rotante compaiono forze apparenti, tra cui la forza di Coriolis, che contribuisce alla deviazione dei moti atmosferici e al diverso verso di rotazione dei cicloni nei due emisferi. La scelta del sistema di riferimento va quindi valutata in relazione alla precisione e alla scala del problema.
+Per i comuni esperimenti di laboratorio tali effetti sono spesso inferiori all'incertezza della misura. Su scala meteorologica, invece, la rotazione terrestre diventa essenziale. Nel riferimento terrestre la forza apparente di Coriolis contribuisce alla deviazione dei moti atmosferici e al diverso verso di rotazione dei cicloni nei due emisferi. La bontà dell'approssimazione dipende sia dalla scala del fenomeno sia dalla precisione richiesta.
 
 \subsection{Terzo principio}
 
@@ -34,11 +34,9 @@ Se un corpo \(A\) esercita una forza su un corpo \(B\), allora \(B\) esercita su
 \begin{equation}
   \vec{F}_{A\to B}=-\vec{F}_{B\to A}.
 \end{equation}
-Le due forze agiscono su corpi diversi. Perciò non si annullano nel diagramma di corpo libero di uno stesso corpo. Il principio non assegna un significato fisico privilegiato alle parole «azione» e «reazione»: afferma la reciprocità delle interazioni.
+Per individuare la coppia basta scambiare i due corpi. Se la Terra attrae una persona, la persona attrae la Terra con una forza uguale e opposta. Le parole \emph{azione} e \emph{reazione} sono intercambiabili.
 
-Per esempio, la Terra esercita su una persona la forza gravitazionale che costituisce il suo peso; la persona esercita contemporaneamente sulla Terra una forza gravitazionale uguale e opposta.
-
-
+Torniamo alla massa appesa alla fune e in quiete. Il peso e la tensione sono uguali in modulo e opposti in verso. Formano una coppia di azione e reazione? Entrambi agiscono sulla massa, mentre le forze del terzo principio agiscono sempre su \emph{corpi diversi}. Alla trazione della fune sulla massa corrisponde la trazione della massa sulla fune. Al peso della massa corrisponde invece la sua attrazione sulla Terra.
 \bookfigure{
 \input{figures/ch10_fig01}
 }{Una coppia di forze di azione e reazione agisce su due corpi distinti.\label{c10:fig-reciprocita}}
@@ -53,7 +51,7 @@ Per affrontare sistematicamente un problema di dinamica è utile seguire quattro
   Si stabiliscono gli assi e i versi positivi. Le coordinate devono descrivere in modo conveniente la posizione dei corpi.
 
   \item \textbf{Disegnare un diagramma di corpo libero per ciascun corpo.}
-  Si isola il corpo dal resto del sistema e si rappresentano tutte e sole le forze che agiscono su di esso. Forze esercitate da corpi diversi vanno riportate nei diagrammi dei rispettivi corpi.
+  Si isola il corpo dal resto del sistema e si rappresentano tutte e sole le forze che agiscono su di esso. Le forze che esso esercita sugli altri corpi vanno nei diagrammi di questi ultimi.
 
   \item \textbf{Scrivere le equazioni della dinamica.}
   Si applica il secondo principio di Newton a ogni corpo, lungo le direzioni utili. In seguito, quando disponibili, si possono usare anche relazioni derivate dal secondo principio, quali equazioni dei momenti o leggi di conservazione.
@@ -77,9 +75,7 @@ e derivando una seconda volta,
 \begin{equation}
   \ddot{x}_2=\ddot{x}_1.
 \end{equation}
-Il vincolo geometrico tra posizioni implica dunque vincoli corrispondenti tra velocità e accelerazioni.
-
-
+Prima di usare il risultato per un'altra asta, ricordiamo l'ipotesi fatta. I due estremi si muovono lungo \emph{la stessa retta}. Se l'asta è libera di ruotare, la distanza fra gli estremi resta costante ma le loro velocità possono essere diverse.
 \bookfigure{
 \input{figures/ch10_fig02}
 }{Un’asta rigida in traslazione lungo una retta mantiene costante la distanza tra i due corpi.\label{c10:fig-asta}}
@@ -122,7 +118,7 @@ Anche la carrucola mobile \(C\) va considerata nel diagramma di corpo libero, pe
 
 \subsection{Equazioni del secondo principio}
 
-Per la massa \(m_1\), lungo la verticale essa non accelera. Con verso verticale positivo verso il basso, si ha
+La massa \(m_1\) non accelera lungo la verticale. Con verso positivo verso il basso si ha
 \begin{equation}
   m_1g-N=m_1a_{1y}=0,
 \end{equation}
@@ -152,11 +148,13 @@ ossia
   T_1=2T_2.
 \end{equation}
 
-Le equazioni dinamiche ottenute sono quattro. Le incognite sono le tre accelerazioni \(a_{1x}\), \(a_{2y}\), \(a_{3y}\) e le due tensioni \(T_1\), \(T_2\): occorre dunque un'ulteriore equazione, fornita dal vincolo cinematico.
+Mettiamo da parte la normale, che abbiamo già determinato, e contiamo. Tre accelerazioni \(a_{1x}\), \(a_{2y}\), \(a_{3y}\) e due tensioni \(T_1\), \(T_2\) fanno cinque incognite. Quattro equazioni ce le ha date Newton. Dove cerchiamo la quinta?
 
 \subsection{Vincolo cinematico imposto dai fili}
 
-Sia \(q_C\) la coordinata verticale del centro della carrucola mobile, positiva verso il basso. Per il primo filo, la somma della lunghezza del tratto orizzontale che raggiunge \(m_1\) e del tratto verticale che raggiunge la carrucola è costante. Con la scelta degli assi adottata, ciò implica
+Se \(m_2\) scende di un centimetro, \(m_3\) deve salire di un centimetro? È la regola che conosciamo per la carrucola fissa. Prima di applicarla qui chiediamoci \emph{rispetto a che cosa} misuriamo gli spostamenti. La regola vale rispetto al centro \(C\) della carrucola, che a sua volta si sposta rispetto al laboratorio.
+
+Indichiamo con \(q_C\) la coordinata verticale del centro, positiva verso il basso. Per il primo filo, la somma della lunghezza del tratto orizzontale che raggiunge \(m_1\) e del tratto verticale che raggiunge la carrucola è costante. Con la scelta degli assi adottata, ciò implica
 \begin{equation}
   x_1+q_C=\text{costante}.
 \end{equation}
@@ -173,11 +171,9 @@ Derivando due volte rispetto al tempo:
 \begin{equation}
   \boxed{a_{2y}+a_{3y}=-2a_{1x}.}
 \end{equation}
-Il segno dipende dalla scelta dei versi degli assi; la relazione qui scritta corrisponde a \(x_1\) positivo verso sinistra e \(y_2,y_3\) positivi verso il basso.
+Il fattore due si può prevedere anche senza derivare. Uno spostamento del centro $C$ modifica la lunghezza di \emph{entrambi} i tratti verticali del secondo filo, a parità di posizione delle masse. Il segno dipende invece dalla scelta dei versi degli assi.
 
-\subsection{Risoluzione del sistema}
-
-Le cinque equazioni indipendenti sono
+Raccogliamo le cinque equazioni indipendenti
 \begin{align}
   -T_1&=m_1a_{1x},\\
   m_2g-T_2&=m_2a_{2y},\\
@@ -185,6 +181,10 @@ Le cinque equazioni indipendenti sono
   T_1&=2T_2,\\
   a_{2y}+a_{3y}&=-2a_{1x}.
 \end{align}
+A questo punto il problema fisico è impostato. Prima di proseguire proviamo a ricavare le tre accelerazioni e le due tensioni. Un modo per ridurre il conto è esprimere tutte le accelerazioni in funzione della stessa tensione.
+
+\Needspace{11\baselineskip}
+\subsection{Soluzione per il controllo}
 Dalla prima e dalla quarta equazione,
 \begin{equation}
   a_{1x}=-\frac{2T_2}{m_1}.
@@ -217,15 +217,4 @@ Le accelerazioni si ricavano quindi da
   \qquad
   a_{3y}=g-\frac{T_2}{m_3}.
 \end{equation}
-Un valore negativo indica che l'accelerazione effettiva è opposta al verso positivo scelto per l'asse corrispondente. Il segno dell'accelerazione non determina da solo il verso del moto.
-
-\section{Osservazioni conclusive}
-
-La soluzione di un problema di dinamica si basa sulla combinazione di due tipi di informazioni:
-\begin{itemize}
-  \item le equazioni dinamiche, ottenute applicando il secondo principio a ciascun corpo;
-  \item le equazioni cinematiche, ottenute dai vincoli geometrici imposti da aste, fili e carrucole.
-\end{itemize}
-Nel sistema considerato, le equazioni dinamiche forniscono quattro relazioni, mentre il vincolo dei fili fornisce la quinta. Solo il sistema completo permette di determinare tutte le accelerazioni e le tensioni.
-
-La scelta degli assi, la costruzione dei diagrammi di corpo libero e la scrittura accurata dei vincoli sono quindi passaggi essenziali. I segni nelle equazioni non vanno memorizzati separatamente: si ottengono sempre confrontando la direzione di ogni forza con il verso positivo dell'asse scelto.
+Il segno negativo di $a_{1x}$ indica che $m_1$ accelera verso destra, come ci aspettiamo dal verso della tensione. Come ulteriore controllo, prendiamo $m_2=m_3$. Le due masse appese hanno la \emph{stessa} accelerazione verticale $-a_{1x}$, pari a quella del centro della carrucola. Rimangono quindi ferme rispetto a $C$ se partono da ferme. Imporre fin dal principio $a_{2y}=-a_{3y}$ avrebbe escluso proprio questo semplice moto d'insieme.

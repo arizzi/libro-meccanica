@@ -1,7 +1,7 @@
 \chapter{Attrito e riferimenti accelerati: esercizi}\label{c13}\label{reg:lecture13}
-Due problemi sul piano inclinato mostrano come ricavare informazioni sulle forze a partire dal moto osservato. Nel primo, il rapporto fra il tempo di salita e quello di discesa permette di determinare l'attrito senza conoscere massa, velocità iniziale o lunghezza del percorso. Nel secondo, un filo che resta verticale rivela l'assenza di accelerazione e consente di trovare il coefficiente d'attrito fra un blocco e una guida.
+In entrambi i problemi osserviamo un corpo che scende lungo un piano inclinato. Nel primo misuriamo due tempi, nel secondo osserviamo la direzione di un filo. Vediamo che cosa possiamo dedurne sulle forze fra il corpo e il piano.
 
-Si applica la procedura del capitolo sui vincoli: scelta del riferimento, diagrammi di corpo libero e proiezioni del secondo principio. Indichiamo con $\mu_d$ il coefficiente dinamico e con $\mu_s$ quello statico. La legge $F_A=\mu_d N$ collega i moduli delle forze; i segni delle componenti si determinano dopo aver scelto gli assi.
+Indichiamo con $\mu_d$ il coefficiente di attrito dinamico e con $\mu_s$ quello statico. Ricordiamo che $F_A=\mu_d N$ collega i moduli delle forze. Per stabilire il segno delle loro componenti dobbiamo prima scegliere gli assi.
 
 \section{Salita e discesa su un piano scabro}\label{reg:rough-incline}
 \subsection{Dati, incognita e scelta degli assi}
@@ -15,7 +15,7 @@ Il tempo di salita $t_S$ è la metà del tempo di discesa $t_D$.
 \begin{equation}\label{c13:eq:rapporto}
  t_S=\frac{t_D}{\eta},\qquad\eta=2.
 \end{equation}
-Si vuole trovare $\mu_d$. Non sono assegnati la massa $m$, la velocità iniziale $v_0$ e la distanza percorsa $L$ lungo il piano.
+Si vuole trovare $\mu_d$. Fra i dati manca perfino la massa del corpo. La chiamiamo $m$ e intanto ne ricaviamo un criterio di controllo. Se alla fine occorresse conoscere $m$ per calcolare il risultato numerico, dovremmo tornare sui nostri passi. Se $m$ si semplifica, avremo superato un primo controllo. Rimangono da fare gli altri.
 
 Conviene separare il moto in due fasi, perché l'attrito cambia verso quando cambia la velocità. Scegliamo un asse $u$ diretto verso monte durante la salita e un asse $v$ diretto verso valle durante la discesa. I simboli $a_u$ e $a_v$ indicano le componenti dell'accelerazione lungo questi due assi distinti. Il simbolo $v$ usato per il secondo asse non indica qui una velocità.
 
@@ -62,11 +62,11 @@ Per la discesa accelerata descritta dal problema, $a_v>0$. Il suo modulo è dunq
 \begin{equation}
  A_D=a_v=g(\sin\alpha-\mu_d\cos\alpha).
 \end{equation}
-A parità di inclinazione, l'attrito aumenta la decelerazione in salita e riduce l'accelerazione in discesa. Quindi, se l'attrito è presente, $A_S>A_D$.
+In entrambe le fasi $m$ si è semplificata. Possiamo fare anche una previsione sui tempi. L'attrito aiuta il peso a frenare il corpo in salita e lo ostacola in discesa, quindi $A_S>A_D$ per $\mu_d>0$. Sullo stesso tratto ci aspettiamo che la salita duri meno della discesa, come indica il testo.
 
 \subsection{La stessa distanza in tempi diversi}
 
-La distanza $L$ dal punto di lancio al punto più alto è anche la distanza del ritorno. Confrontiamo distanze positive, senza confonderle con spostamenti misurati su un unico asse orientato.
+Non conosciamo né la velocità di lancio $v_0$ né la distanza $L$ percorsa prima di fermarsi. Abbiamo però un'informazione su $L$. Al ritorno il corpo percorre esattamente la stessa distanza. Con gli assi scelti, ciascuno orientato nel verso del moto e con origine nel punto di partenza della rispettiva fase, i due spostamenti hanno entrambi componente $+L$. Con un unico asse avrebbero segni opposti.
 
 La legge generale del moto uniformemente accelerato è
 \begin{equation}\label{c13:eq:leggeoraria}
@@ -76,20 +76,24 @@ In discesa il corpo parte dal punto più alto con velocità nulla; ponendo lì l
 \begin{equation}\label{c13:eq:ld}
  L=\frac12 A_Dt_D^2.
 \end{equation}
-In salita, invece, \emph{la velocità iniziale non è nulla}. Si può tuttavia ottenere una formula della stessa forma perché la velocità finale è zero. Infatti,
+Viene voglia di scrivere subito $L=\tfrac12 A_St_S^2$ anche per la salita. Ma dove sarebbe finito il termine $v_0t_S$? Al lancio la velocità è diversa da zero. Scriviamo per esteso l'uguaglianza delle due distanze, conservando i segni delle accelerazioni,
+\begin{equation}\label{c13:eq:secondometodo}
+ v_0t_S+\frac12a_ut_S^2
+ =\frac12a_vt_D^2.
+\end{equation}
+L'incognita $v_0$ si può eliminare perché in salita conosciamo la velocità \emph{finale}. Il corpo si ferma proprio all'istante $t_S$, quindi
 \[
- 0=v_0-A_St_S
- \quad\Longrightarrow\quad v_0=A_St_S,
+ 0=v_0+a_ut_S
+ \quad\Longrightarrow\quad v_0=-a_ut_S.
 \]
-e la distanza percorsa vale
+Sostituendo nel primo membro della \eqref{c13:eq:secondometodo} troviamo
 \begin{align}
- L&=v_0t_S-\frac12A_St_S^2\\
-  &=A_St_S^2-\frac12A_St_S^2
-   =\frac12A_St_S^2.\label{c13:eq:ls}
+ L&=-a_ut_S^2+\frac12a_ut_S^2\\
+  &=-\frac12a_ut_S^2=\frac12A_St_S^2.\label{c13:eq:ls}
 \end{align}
-La formula $L=\tfrac12At^2$ può quindi descrivere la distanza di un moto con accelerazione costante che \emph{parte} da fermo oppure che \emph{termina} da fermo, usando il modulo dell'accelerazione e il tempo dell'intera fase. Le due situazioni hanno condizioni iniziali diverse e vanno motivate come sopra.
+Ecco perché la scorciatoia funziona. In discesa il termine lineare è nullo fin dall'inizio. In salita contribuisce al risultato e ne cambia il segno rispetto al solo termine quadratico. Se interrompessimo la salita prima dell'arresto, la formula abbreviata non varrebbe più.
 
-Uguagliando \eqref{c13:eq:ld} e \eqref{c13:eq:ls},
+Uguagliando \eqref{c13:eq:ld} e \eqref{c13:eq:ls} otteniamo
 \begin{equation}\label{c13:eq:distanzauguale}
  \frac12A_St_S^2=\frac12A_Dt_D^2.
 \end{equation}
@@ -144,38 +148,6 @@ coerentemente con $A_D>0$. Nel caso numerico $0{,}16077<\tan15^\circ\simeq0{,}26
 
 Il ritorno del corpo è un'ipotesi del problema. Il modello dinamico descrive le fasi in cui il corpo scivola; se al punto più alto l'attrito statico fosse sufficiente a trattenerlo, la discesa non inizierebbe. Per un riavvio spontaneo da fermo su questo piano occorrerebbe $mg\sin\alpha>\mu_s mg\cos\alpha$. Non è necessario assegnare $\mu_s$ per svolgere il problema, che specifica già l'esistenza del ritorno.
 
-\subsection{Secondo metodo: conservare le condizioni iniziali}
-
-Si può ottenere la stessa soluzione usando sempre la legge completa \eqref{c13:eq:leggeoraria}. È utile farlo per capire perché il termine $v_0t$ non debba essere semplicemente cancellato in salita.
-
-Poniamo l'origine dell'asse $u$, diretto verso monte, nel punto di lancio. Al termine della salita la coordinata è
-\begin{equation}
- u_S=v_0t_S+\frac12a_ut_S^2,
- \qquad a_u<0.
-\end{equation}
-Per la discesa scegliamo l'origine dell'asse $v$, diretto verso valle, nel punto più alto. La velocità iniziale di questa nuova fase è nulla. La coordinata finale, che denotiamo con $s_D$ per non confonderla con una velocità, è
-\begin{equation}
- s_D=\frac12a_vt_D^2,
- \qquad a_v>0.
-\end{equation}
-Entrambe le coordinate finali misurano la stessa distanza positiva $L$, ciascuna rispetto alla propria origine e al proprio verso. Quindi
-\begin{equation}\label{c13:eq:secondometodo}
- v_0t_S+\frac12a_ut_S^2
- =\frac12a_vt_D^2.
-\end{equation}
-La nuova incognita $v_0$ si elimina imponendo l'arresto al culmine:
-\[
- 0=v_0+a_ut_S
- \quad\Longrightarrow\quad v_0=-a_ut_S.
-\]
-Sostituendo in \eqref{c13:eq:secondometodo},
-\begin{align}
- -a_ut_S^2+\frac12a_ut_S^2
- &=\frac12a_vt_D^2,\\
- -\frac12a_ut_S^2&=\frac12a_vt_D^2.
-\end{align}
-Poiché $-a_u=|a_u|=A_S$ e $a_v=A_D$, si ritrova esattamente \eqref{c13:eq:distanzauguale}. I due metodi sono equivalenti: quello breve incorpora già la condizione di arresto; quello completo la usa esplicitamente per eliminare $v_0$.
-
 \section{Un filo verticale su una guida inclinata}\label{reg:vertical-thread}
 \subsection{Il problema e le tre conclusioni}
 
@@ -184,37 +156,19 @@ Un blocco di massa $M$ scende lungo una guida fissa inclinata di $\alpha=30^\cir
 \bookfigure{\input{figures/ch13_fig02}}{La pallina accompagna il blocco lungo la guida: il filo conserva la verticale durante tutta la discesa.\label{c13:fig:filo}}
 
 
-Tre studenti propongono conclusioni diverse:
+Consideriamo tre possibili conclusioni.
 \begin{enumerate}
  \item[A.] Fra blocco e guida c'è attrito e il coefficiente dinamico è calcolabile.
  \item[B.] C'è attrito, ma i dati non permettono di calcolarne il coefficiente.
  \item[C.] Fra blocco e guida non c'è attrito.
 \end{enumerate}
-La proprietà decisiva non è il solo fatto che il blocco scenda, ma che il filo \emph{resti} verticale durante il moto. Una velocità non nulla non implica un'accelerazione non nulla.
+Prima di iniziare i calcoli proviamo a scegliere fra A, B e C e a motivare la scelta. In particolare, che cosa sappiamo di più rispetto a un problema in cui ci dicessero soltanto che il blocco scende lungo la guida?
 
-\subsection{Che cosa rivela la verticalità del filo}
+\subsection{Il moto visto dal blocco}
 
-La pallina è a distanza fissa dal blocco e, poiché il filo conserva la direzione verticale, resta in quiete rispetto a esso. Le due masse hanno quindi la stessa velocità e la stessa accelerazione traslazionale. La guida è rettilinea e fissa: l'accelerazione del blocco, se presente, è parallela alla guida.
+Mettiamoci sul blocco, con assi che traslano senza ruotare. Da qui la pallina è ferma. Infatti la lunghezza del filo è costante e il filo \emph{resta} verticale per tutta la discesa. Sul moto del nostro riferimento, invece, abbiamo ancora un dubbio. Il blocco potrebbe prendere velocità, rallentare oppure scendere a velocità costante.
 
-Consideriamo prima il laboratorio, assunto inerziale. Sulla pallina agiscono soltanto il peso, verticale verso il basso, e la tensione del filo, verticale verso l'alto. Non c'è dunque una risultante orizzontale. Se $a$ è la componente dell'accelerazione del sistema lungo la guida, positiva verso valle, la sua componente orizzontale sarebbe $a\cos\alpha$. Il secondo principio applicato alla pallina dà
-\[
- 0=ma\cos\alpha.
-\]
-Poiché $m>0$ e $\cos30^\circ\ne0$, necessariamente
-\begin{equation}\label{c13:eq:anulla}
- \boxed{a=0.}
-\end{equation}
-Il blocco scende di moto rettilineo uniforme; la pallina lo accompagna con lo stesso moto. L'accelerazione verticale è anch'essa nulla e quindi
-\begin{equation}\label{c13:eq:tensione}
- T-mg=0
- \quad\Longrightarrow\quad
- \boxed{T=mg.}
-\end{equation}
-Non si deve supporre $T=mg$ soltanto perché il filo è verticale: l'uguaglianza deriva dall'accelerazione nulla, appena dimostrata.
-
-\subsection{Lo stesso ragionamento nel riferimento del blocco}
-
-Si può leggere il problema anche in un riferimento traslante, con assi non rotanti, solidale al blocco. La pallina è ferma rispetto a questo riferimento. Se esso avesse accelerazione $\vec a$, occorrerebbe aggiungere alle forze reali la forza apparente d'inerzia
+Indichiamo con $\vec a$ l'accelerazione del blocco rispetto al laboratorio. Se il riferimento accelera, per scrivere l'equilibrio della pallina dobbiamo aggiungere al peso e alla tensione la forza d'inerzia
 \begin{equation}
  \vec F_I=-m\vec a.
 \end{equation}
@@ -222,16 +176,33 @@ L'equazione di equilibrio relativo diventerebbe
 \begin{equation}
  \vec T+m\vec g-m\vec a=\vec 0.
 \end{equation}
-Con filo verticale, $\vec T$ e $m\vec g$ sono verticali; una forza apparente obliqua non potrebbe essere equilibrata nella direzione orizzontale. Se il blocco accelerasse verso valle, la forza apparente sarebbe rivolta verso monte e il filo si inclinerebbe. Anche un'accelerazione opposta produrrebbe un'inclinazione, con verso opposto. La verticalità persistente esclude entrambe le possibilità e conduce ancora ad $\vec a=\vec 0$.
+Supponiamo che il blocco acceleri verso valle. La forza d'inerzia sarebbe diretta verso monte. Quale delle altre due forze potrebbe compensarne la componente orizzontale? La tensione è verticale, il peso pure. Se il blocco frenasse, la componente orizzontale cambierebbe segno e rimarrebbe ancora senza compensazione.
 
 \bookfigure{\input{figures/ch13_fig03}}{Nel riferimento del blocco, un'accelerazione lungo la guida richiederebbe un filo inclinato per l'equilibrio relativo.\label{c13:fig:inerzia}}
 
+Pensiamo a un pendolo appeso in un'automobile. Quando l'auto accelera in avanti il pendolo tende a inclinarsi all'indietro, quando frena tende a inclinarsi in avanti. Un pendolo che oscilla può anche passare per la verticale in un certo istante. Qui la direzione verticale si conserva, perciò l'accelerazione lungo la guida, che indichiamo con $a$ e prendiamo positiva verso valle, deve essere nulla.
+\begin{equation}\label{c13:eq:anulla}
+ \boxed{a=0.}
+\end{equation}
+Il blocco e la pallina scendono di moto rettilineo uniforme. Possiamo ora scrivere l'equilibrio verticale della pallina,
+\begin{equation}\label{c13:eq:tensione}
+ T-mg=0
+ \quad\Longrightarrow\quad
+ \boxed{T=mg.}
+\end{equation}
+Se avessimo posto $T=mg$ all'inizio, avremmo già supposto nulla l'accelerazione verticale della pallina. Era proprio ciò che dovevamo ancora stabilire.
 
-È lo stesso effetto osservabile con un pendolo in un'automobile: durante l'accelerazione o la frenata il pendolo tende a inclinarsi rispetto alla verticale. Qui il filo conserva la verticale per tutta la discesa. Il semplice passaggio istantaneo di un pendolo oscillante dalla verticale non fornirebbe la stessa informazione.
+\subsection{Verifica nel laboratorio}
+
+Guardiamo ora la pallina da terra, assumendo il laboratorio inerziale. Poiché il filo rimane verticale e teso, la pallina ha la stessa accelerazione del blocco. La componente orizzontale di questa accelerazione, presa positiva nel verso della discesa proiettata sull'orizzontale, vale $a\cos\alpha$. Entrambe le forze reali che agiscono sulla pallina sono verticali. Il secondo principio lungo l'orizzontale dà quindi
+\[
+ 0=ma\cos\alpha.
+\]
+Poiché $m>0$ e $\cos30^\circ\ne0$, ritroviamo $a=0$.
 
 \subsection{Il diagramma di corpo libero del blocco}
 
-Una volta stabilito che l'accelerazione è nulla, usiamo nuovamente un riferimento inerziale. Sul blocco agiscono quattro forze:
+Conosciamo l'accelerazione del blocco e possiamo disegnare le quattro forze che agiscono su di esso.
 \begin{itemize}
  \item il peso $M\vec g$, verticale verso il basso;
  \item la tensione esercitata dal filo sul blocco, anch'essa verso il basso;
@@ -258,7 +229,7 @@ Dalla proiezione tangenziale \eqref{c13:eq:bloccox},
 \begin{equation}\label{c13:eq:attritotot}
  \boxed{F_A=(M+m)g\sin\alpha.}
 \end{equation}
-L'attrito è necessario: senza di esso la somma delle componenti tangenziali di peso e tensione sarebbe diretta verso valle e il moto sarebbe accelerato, in contrasto con la verticalità osservata.
+Possiamo già scartare C. Senza attrito la somma delle componenti tangenziali del peso e della tensione accelererebbe il blocco verso valle. Resta da decidere fra A e B. Nei risultati compaiono le due masse. Dobbiamo davvero conoscerle per calcolare il coefficiente?
 
 \subsection{Calcolare il coefficiente e scegliere la risposta}
 
@@ -279,11 +250,9 @@ Con l'angolo assegnato,
  &=\frac1{\sqrt3}=\frac{\sqrt3}{3}
   \simeq\boxed{0{,}577}.
 \end{align}
-È dunque corretta la \textbf{conclusione A}: l'attrito è presente e il suo coefficiente dinamico si può calcolare. Non occorrono i valori numerici delle due masse, perché entrano nello stesso fattore sia nella normale sia nell'attrito richiesto.
+La risposta è \textbf{A}. Il fattore $(M+m)g$ si è semplificato nel rapporto $F_A/N$.
 
-La condizione di scorrimento è essenziale. Se il sistema fosse fermo, l'attrito statico assumerebbe il valore richiesto dall'equilibrio entro il suo limite massimo: si potrebbe dedurre $\mu_s\geq\tan\alpha$, non l'uguaglianza per il coefficiente dinamico.
+Ritroviamo la tangente dell'angolo, come nel problema del piano che inclinavamo poco alla volta. Attenzione però alle condizioni dei due esperimenti. Qui il blocco scivola a velocità costante, perciò ricaviamo $\mu_d$. Se lo vedessimo fermo alla stessa inclinazione potremmo concludere soltanto che $\mu_s\geq\tan\alpha$. Dovremmo sapere che è proprio sul punto di scivolare per porre $\mu_s=\tan\alpha$.
 
 \paragraph{Un controllo sui vettori e sui segni.}
-La legge dell'attrito è $|\vec F_A|=\mu_d|\vec N|$, mentre $\vec F_A=\mu_d\vec N$ sarebbe falsa: attrito e normale sono perpendicolari. Nel secondo problema, con l'asse $x$ verso valle, $F_{A,x}=-\mu_dN$, pur essendo positivo il modulo $F_A$. Il segno deriva dalla proiezione, non da un coefficiente negativo. Nel primo problema è proprio l'inversione dello scorrimento a richiedere due diagrammi di corpo libero.
-
-Le forze determinano l'accelerazione, non direttamente la velocità. Il blocco col filo verticale scende con risultante nulla; il corpo lanciato verso monte ha invece accelerazione verso valle già durante la salita.
+Anche nel caso in cui conosciamo $\mu_d$, scrivere $\vec F_A=\mu_d\vec N$ sarebbe un errore. I due vettori sono perpendicolari! L'uguaglianza vale fra i moduli, $|\vec F_A|=\mu_d|\vec N|$. Con l'asse $x$ verso valle, la componente dell'attrito durante la discesa vale $F_{A,x}=-\mu_d N$. Nel primo esercizio, mantenendo lo stesso asse anche per la salita, avremmo trovato $F_{A,x}=+\mu_d N$.

@@ -31,10 +31,12 @@ punti possono avere lunghezze diverse e quindi dare lavori diversi.
 Per confrontare percorsi arbitrari consideriamo un \textbf{campo di forze
 stazionario} $\vec F(\vec r)$: una forza assegnata in ogni punto del dominio
 che dipende soltanto dalla posizione. La forza peso uniforme ne è un esempio.
-L'attrito dinamico, invece, dipende anche dalla direzione della velocità:
-passando per lo stesso punto in direzioni diverse si ottengono forze diverse.
-Anche una reazione vincolare dipende generalmente dal moto e dalle altre
-forze, e non si descrive con una funzione della sola posizione.
+Facciamo scivolare il microfono sulla cattedra, prima in un verso e poi
+nel verso opposto. Quando ripassa per lo stesso punto, il peso è rimasto
+lo stesso e l'attrito dinamico ha cambiato verso. Ora premiamo con la
+mano sulla cimosa ferma sul tavolo. Premiamo un po' di più. La cimosa
+è sempre lì, eppure la reazione del tavolo è aumentata. Per conoscere
+l'attrito o la reazione, in questi esempi la posizione da sola non basta.
 
 \subsection{Indipendenza dal percorso e circuitazione nulla}
 Un campo è \textbf{conservativo} se il lavoro tra due punti qualsiasi del suo
@@ -93,8 +95,10 @@ Nell'approssimazione di gravità uniforme,
  \qquad \boxed{U=mgh,}
 \]
 dove $h$ è la quota verticale rispetto al piano scelto come $h=0$ e $U=0$.
-Il piano di riferimento può essere il pavimento, un tavolo o qualunque altro
-livello utile: sotto quel piano $h<0$ e $U<0$.
+Se scegliamo lo zero sul tavolo e ci cade un gesso, quanto vale la sua
+energia potenziale sul pavimento? Se il tavolo è alto $H$, vale $-mgH$.
+Con lo zero sul pavimento passerebbe da $mgH$ a zero. In entrambi i casi
+il peso ha compiuto lo stesso lavoro $mgH$.
 I punti che hanno la stessa energia potenziale costituiscono una
 \textbf{superficie equipotenziale}; per il peso sono piani orizzontali.
 
@@ -180,7 +184,11 @@ dal massimo. Le frecce ai lati di $x_3$ mostrano la forza di richiamo verso
 il minimo. Nel tratto piatto ogni posizione è di equilibrio indifferente.}
 
 \subsection{Derivate parziali e gradiente}
-In tre dimensioni,
+In una dimensione conoscevamo una funzione $U(x)$ e ne ricavavamo una
+componente della forza. In tre dimensioni il potenziale ci assegna ancora
+\emph{un solo numero} in ogni punto. Come facciamo a ricavarne tre?
+Guardiamo come cambia quel numero passando ai punti vicini. Possiamo
+scegliere noi la direzione dello spostamento.
 \[
  \mathrm dU=-\vec F\cdot\mathrm d\vec r
  =-F_x\,\mathrm dx-F_y\,\mathrm dy-F_z\,\mathrm dz.
@@ -203,17 +211,22 @@ Il vettore delle tre derivate parziali si chiama \textbf{gradiente}:
 Questa espressione per le componenti vale in coordinate cartesiane ortonormali.
 Ogni componente ha dimensioni $\mathrm{J/m}=\mathrm N$.
 
-Non si deve prima sostituire una traiettoria $y=y(x)$ e poi chiamare
-$-\mathrm dU/\mathrm dx$ la componente $F_x$: lungo quella traiettoria,
-nel piano, la regola di derivazione dà invece
+Supponiamo ora di muoverci nel piano lungo la retta $y=kx+b$.
+Se sostituiamo $y$ in $U$ e deriviamo rispetto a $x$, ritroviamo $-F_x$?
 \[
- \frac{\mathrm d}{\mathrm dx}U(x,y(x))
+ \frac{\mathrm d}{\mathrm dx}U(x,kx+b)
  =\frac{\partial U}{\partial x}
-  +\frac{\partial U}{\partial y}\frac{\mathrm dy}{\mathrm dx}.
+  +k\frac{\partial U}{\partial y}=-F_x-kF_y.
 \]
-Si stanno facendo variare due coordinate, non una sola.
+Se $k\ne0$, mentre variamo $x$ varia anche $y$. Al lavoro contribuisce
+allora anche l'eventuale componente $F_y$. Per isolare $F_x$ dovevamo
+tenere fissa $y$.
 
 \subsection{Il significato geometrico}
+Su una carta topografica, in che direzione ci muoveremmo per salire il più
+rapidamente possibile? E per restare alla stessa quota? Leggiamo ora sulle
+curve della carta i valori di $U$ al posto delle quote.
+
 Su una curva di livello $U(x,y)=\text{costante}$, uno spostamento tangente
 produce $\mathrm dU=\nabla U\cdot\mathrm d\vec r=0$.
 Dove il gradiente è non nullo, esso è quindi perpendicolare alla curva;
@@ -276,19 +289,29 @@ su una traiettoria assegnata.
 \paragraph{Testo.} Una macchinina di massa $m$ viene lasciata partire da fermo da un'altezza $h$ lungo una pista priva di attrito che termina con un anello circolare verticale di raggio $R$ (giro della morte). Determinare l'altezza minima $h_{\min}$ affinché la macchinina riesca a completare l'intero giro senza staccarsi dalla guida.
 
 \paragraph{Svolgimento.}
-Le forze agenti sulla macchinina sono la forza peso $m\vec g$ (conservativa) e la reazione vincolare normale $\vec{N}$. Poiché la pista è fissa, $\vec{N}$ è in ogni istante ortogonale allo spostamento elementare $d\vec{l}$ e compie pertanto lavoro nullo ($\mathcal{L}_{\vec{N}} = 0$). L'energia meccanica si conserva: $\Delta E_M = 0$.
+Verrebbe da rispondere $h_{\min}=2R$. Quello è il dislivello da superare
+e la pista è liscia. Ma con $h=2R$ la macchinina arriverebbe in cima con
+velocità nulla, \emph{se} rimanesse sulla pista. Chi le farebbe seguire
+l'anello fin lassù?
 
-Il vincolo della pista è unilaterale: la guida può solo spingere la macchinina verso il centro dell'anello, ma non trattenerla. Orientando il versore radiale $\hat{\rho}$ verso il centro della circonferenza nel punto più alto della guida (a quota $2R$), la condizione di contatto impone $N_\rho \ge 0$. Il punto più alto è la posizione più critica del giro; al limite del distacco si ha $N = 0$.
+La pista può spingere la macchinina verso il centro, può anche smettere
+di spingerla, ma non può tirarla verso l'esterno. In cima scegliamo
+$\hat\rho$ diretto verso il centro e verifichiamo che $N\ge0$. L'energia
+ci permette di calcolare la velocità perché la normale alla pista fissa
+è perpendicolare allo spostamento e il peso è conservativo.
 
 Scriviamo la conservazione dell'energia meccanica tra il punto di partenza (a quota $h$, con $v_0 = 0$) e la sommità del giro (a quota $2R$, con velocità $v$):
 \begin{equation}
 mgh = \frac{1}{2}mv^2 + mg(2R) \qquad \Longrightarrow \qquad v^2 = 2gh - 4gR.
 \end{equation}
-Nel punto più alto, proiettando la seconda legge della dinamica $\sum \vec{F} = m\vec{a}$ lungo il versore radiale $\hat{\rho}$ diretto verso il centro (dove l'accelerazione è puramente centripeta, $a_c = v^2/R$), si ha:
+In cima sia il peso sia la normale puntano verso il centro. Lungo $\hat\rho$
+il secondo principio dà
 \begin{equation}
 N + mg = m\frac{v^2}{R}.
 \end{equation}
-Imponendo la condizione limite di distacco $N = 0$, si ricava:
+Con $v=0$ occorrerebbe $N=-mg$. Ecco perché $2R$ non basta.
+Al limite del distacco $N=0$ e resta il solo peso a fornire
+l'accelerazione centripeta. Perciò
 \begin{equation}
 v^2 = gR.
 \end{equation}
@@ -313,7 +336,12 @@ non comprende l'energia di rotazione di ruote o corpi che rotolano.
 
 \subsection{Scivolamento su una calotta emisferica}\label{reg:c17-dome}
 
-\paragraph{Testo.} Un punto materiale (un eschimese su un igloo di ghiaccio) si trova in cima a una calotta emisferica liscia di raggio $R$. Perturbato con velocità iniziale trascurabile, inizia a scivolare lungo la superficie senza attrito ($F_A = 0$). Determinare l'angolo $\theta$ rispetto alla verticale in corrispondenza del quale si verifica il distacco dalla calotta.
+\paragraph{Testo.} Immaginiamo di essere saliti in cima a un igloo per sistemare
+un'antenna. Basta una piccolissima spinta per cominciare a scivolare.
+Perché serve quella spinta? Schematizziamo l'igloo come una calotta
+emisferica liscia di raggio $R$ e la persona come un punto materiale.
+Nel limite di velocità iniziale trascurabile, determinare l'angolo
+$\theta$ rispetto alla verticale al quale si perde il contatto.
 
 \paragraph{Svolgimento.}
 Anche in questo caso la forza peso è conservativa e la reazione vincolare normale $\vec{N}$ compie lavoro nullo ($\mathcal{L}_{\vec{N}} = 0$), per cui $\Delta E_M = 0$. Scegliendo lo zero dell'energia potenziale gravitazionale alla base della semisfera ($h = 0$), la quota iniziale è $R$, mentre a un generico angolo $\theta$ la quota vale $R\cos\theta$. La conservazione dell'energia meccanica fornisce:
@@ -345,20 +373,29 @@ fermo nel modello ideale. Prima del distacco la reazione vale
 $N=mg(3\cos\theta-2)$, positiva fino al valore trovato.
 \bookfigure{\input{figures/ch17_fig05}}{Posizione precedente al distacco: la normale è positiva e diretta come il versore radiale uscente. Al distacco si annulla, mentre il peso resta verticale.}
 
-\section{Lavoro positivo dell\textquotesingle attrito statico}\label{reg:c17-sledge}
+\section{Il blocchetto sulla slitta}\label{reg:c17-sledge}
 
 \paragraph{Testo.} Un corpo di massa $m = 1\,\mathrm{kg}$ è appoggiato su una slitta orizzontale ed è collegato a un punto fisso $O$ del soffitto tramite una molla di lunghezza a riposo $\ell_0 = 40\,\mathrm{cm}$, inizialmente verticale e non tesa. Il coefficiente di attrito statico tra il corpo e la slitta è $\mu_s = 0{,}2$. La slitta viene tirata molto lentamente verso destra (moto quasi-statico) finché il corpo inizia a scivolare su di essa, evento che si verifica quando la molla forma un angolo $\tilde{\theta} = 30^\circ$ con la verticale. Calcolare il lavoro compiuto fino a quel momento dalla forza di attrito che agisce sul corpo di massa $m$.
 
 \paragraph{Svolgimento.}
-Analizziamo il solo blocchetto di massa $m$ come sistema fisico: su di esso agiscono la forza peso $m\vec g$, la forza elastica $\vec{F}_{\mathrm{el}}$, la reazione normale $\vec{N}$ della slitta e la forza di attrito statico $\vec{F}_A$ (diretta verso destra per opporsi al richiamo orizzontale della molla). La forza esterna $\vec{F}_{\mathrm{est}}$ applicata per muovere la slitta non agisce direttamente sul blocchetto.
+Chi tira la slitta fa lavoro. Dove lo mettiamo nel bilancio?
+Scegliamo come sistema il solo blocchetto. La mano tira la slitta,
+mentre sul blocchetto agiscono il peso, la molla, la normale e l'attrito.
+La molla lo richiama verso sinistra. Quale forza riesce allora a
+trascinarlo verso destra?
 
-Poiché il moto è quasi-statico, l'energia cinetica del blocchetto è trascurabile sia all'inizio sia al momento dello scivolamento ($K \approx 0$). L'unica forza non conservativa che compie lavoro sul blocchetto è la forza di attrito statico $\vec{F}_A$ (poiché $\vec{N}$ è ortogonale allo spostamento orizzontale del blocchetto). Applicando il teorema dell'energia meccanica al blocchetto tra lo stato iniziale ($U_{\mathrm{el}}^i = 0$) e l'istante di incipiente scivolamento ($U_{\mathrm{el}}^f = \frac{1}{2}k\,\Delta \ell_f^2$), si ottiene:
+È l'attrito statico. Possiamo già prevedere il segno del suo lavoro,
+perché anche lo spostamento del blocchetto è verso destra. Verifichiamolo
+con l'energia. Peso e normale non compiono lavoro, la variazione di
+energia cinetica è trascurabile nel moto quasi statico e la molla
+inizialmente è a riposo. Si ha quindi
 \begin{equation}
 \mathcal{L}_{F_A} = \Delta E_M = U_{\mathrm{el}}^f - 0 = \frac{1}{2}k\,\Delta \ell_f^2 > 0.
 \end{equation}
-La forza di attrito compie infatti un lavoro positivo, poiché è concorde allo spostamento del blocchetto verso destra.
-
-La costante elastica $k$ non è assegnata, ma può essere ricavata dalle condizioni di equilibrio limite all'angolo $\tilde{\theta} = 30^\circ$, in cui la forza di attrito raggiunge il suo valore massimo $F_A = F_{A,\max} = \mu_s N$. Proiettando la condizione di equilibrio lungo gli assi $\hat{y}$ (verticale verso l'alto) e $\hat{x}$ (orizzontale verso destra):
+Per trovare $k$ sfruttiamo l'istante in cui il blocchetto sta per
+scivolare e $F_A=\mu_s N$. Possiamo mettere $N=mg$?
+La slitta è orizzontale, ma la molla tira il blocchetto anche verso
+l'alto. Proiettiamo l'equilibrio lungo la verticale e l'orizzontale.
 \begin{equation}
 \begin{cases}
 \hat{y}: & N - mg + F_{\mathrm{el}}\cos\tilde{\theta} = 0, \\[4pt]
@@ -409,36 +446,38 @@ opposto dell'attrito sulla slitta non va aggiunto al bilancio del solo blocco.
 \end{equation}
 
 \paragraph{Svolgimento.}
-Analizziamo l'accelerazione nei due punti significativi:
-\begin{itemize}
-    \item \textbf{Nel punto estremo $A$} (di ampiezza $\theta$): la velocità è nulla ($v_A = 0$), quindi si annulla l'accelerazione centripeta ($a_c = v_A^2/\ell = 0$). L'accelerazione è puramente tangenziale; proiettando $\vec{T} + m\vec g = m\vec{a}$ lungo il versore tangenziale diretto verso $C$ si ha
-    \begin{equation}
-    mg\sin\theta = m a_T \qquad \Longrightarrow \qquad |\vec{a}_A| = a_T = g\sin\theta.
-    \end{equation}
-    \item \textbf{Nel punto più basso $C$} ($\theta = 0$): la forza peso e la tensione sono entrambe puramente radiali, sicché $a_T = 0$ e l'accelerazione coincide con la sola componente centripeta:
-    \begin{equation}
-    |\vec{a}_C| = a_c = \frac{v^2}{\ell}.
-    \end{equation}
-\end{itemize}
-
-Uguagliando i moduli $|\vec{a}_A| = |\vec{a}_C|$ si ottiene la condizione:
+Il pendolo si ferma per un istante in $A$. Quale accelerazione si
+annulla? Quella centripeta, perché $v_A=0$. Resta la componente
+tangenziale del peso a far ripartire la massa verso $C$.
 \begin{equation}
-g\sin\theta = \frac{v^2}{\ell}.
+ mg\sin\theta = m a_T \qquad \Longrightarrow \qquad |\vec a_A|=g\sin\theta.
 \end{equation}
-Per determinare $v^2$ applichiamo la conservazione dell'energia meccanica tra $A$ e $C$ (poiché la tensione $\vec{T}$ è sempre ortogonale allo spostamento e non compie lavoro). Fissato $h = 0$ nel punto $C$, la quota di $A$ è $h_0 = \ell(1 - \cos\theta)$, quindi:
+Al fondo accade l'inverso. Peso e tensione sono radiali, quindi si annulla
+l'accelerazione tangenziale. Indicando con $v$ la velocità in modulo in $C$,
+\begin{equation}
+ |\vec a_C|=a_c=\frac{v^2}{\ell}.
+\end{equation}
+Stiamo uguagliando i moduli di due accelerazioni di natura diversa,
+\begin{equation}
+ g\sin\theta = \frac{v^2}{\ell}.
+\end{equation}
+La tensione è perpendicolare allo spostamento e non compie lavoro.
+Il dislivello fra $A$ e $C$ è $h_0=\ell(1-\cos\theta)$. Perciò
 \begin{equation}
 mg\ell(1 - \cos\theta) = \frac{1}{2}mv^2 \qquad \Longrightarrow \qquad v^2 = 2g\ell(1 - \cos\theta).
 \end{equation}
-Sostituendo nella condizione sulle accelerazioni si ricava l'equazione trigonometrica:
+Sostituiamo nella condizione sulle accelerazioni.
 \begin{equation}
 g\sin\theta = 2g(1 - \cos\theta) \qquad \Longrightarrow \qquad \sin\theta = 2(1 - \cos\theta).
 \end{equation}
 
-Ponendo $c = \cos\theta$ (con $\sin\theta = \sqrt{1 - c^2} \ge 0$ per $\theta \in [0, \pi/2]$) ed elevando entrambi i membri al quadrato (il che è equivalente poiché entrambi i membri sono non negativi):
+Poniamo $c=\cos\theta$. Per $0\le\theta\le\pi/2$ i due membri sono
+non negativi e possiamo elevarli al quadrato.
 \begin{equation}
 1 - c^2 = 4(1 - c)^2 \qquad \Longrightarrow \qquad (1 - c)(1 + c) = 4(1 - c)^2.
 \end{equation}
-Oltre alla soluzione banale $c = 1$ ($\theta = 0$, corpo fermo nella posizione di equilibrio), per $c \neq 1$ possiamo dividere entrambi i membri per $(1 - c)$:
+Prima di dividere per $1-c$, osserviamo che $c=1$ è la soluzione
+col pendolo fermo. Per un'oscillazione $c\ne1$, perciò
 \begin{equation}
 1 + c = 4 - 4c \qquad \Longrightarrow \qquad 5c = 3 \qquad \Longrightarrow \qquad \cos\theta = \frac{3}{5}.
 \end{equation}
@@ -456,5 +495,11 @@ La soluzione è compatibile con un filo: agli estremi
 $T_A=mg\cos\theta=3mg/5>0$, e durante la discesa la tensione cresce.
 Più in generale, agli estremi di un'oscillazione da fermo occorre
 $T=mg\cos\theta\ge0$, perciò non si può assumere un'ampiezza superiore a
-$90^\circ$ mantenendo il filo teso. La soluzione $\theta=0$ corrisponde
-al pendolo sempre fermo e non all'oscillazione richiesta.
+$90^\circ$ mantenendo il filo teso.
+
+\paragraph{Due problemi da provare.}
+Prima di proseguire, leggete i due enunciati del capitolo successivo
+sul \hyperref[reg:c18-inclined-circle]{giro sul piano inclinato} e sulle
+\hyperref[reg:c18-two-masses]{due masse collegate da una molla}.
+Nel primo provate a elencare i motivi per cui il giro potrebbe fallire.
+Nel secondo chiedetevi quale velocità si annulla quando la distanza è massima.

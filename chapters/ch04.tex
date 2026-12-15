@@ -1,6 +1,6 @@
 \chapter{Prodotto scalare e cinematica del punto}
 \label{c04:chapter}
-Il calcolo per componenti permette di sommare e riscalare vettori. Il prodotto scalare aggiunge un legame fra algebra e geometria: consente di misurare angoli e proiezioni e prepara la descrizione del moto.
+Abbiamo visto come si sommano due vettori. Per moltiplicarli potremmo provare a moltiplicare fra loro le componenti corrispondenti. Prima di farlo, però, dobbiamo decidere che cosa vogliamo ottenere dal prodotto. Cominciamo con un problema geometrico. Conosciamo le componenti di due vettori e vogliamo sapere che angolo formano.
 
 \section{Il prodotto scalare}
 \label{reg:dot-product}
@@ -25,7 +25,62 @@ In termini di componenti cartesiane ortonormali, il prodotto scalare si esprime 
     \label{c04:eq:scalare_comp}
 \end{equation}
 
-\paragraph{Osservazione critica.} L'equivalenza tra la formula geometrica \eqref{c04:eq:scalare_geom} e l'espressione cartesiana \eqref{c04:eq:scalare_comp} non è banale: essa garantisce che la somma $\sum_i a_i b_i$ sia uno scalare invariante per rotazione degli assi. La terna dei prodotti componente per componente, $(a_xb_x,a_yb_y,a_zb_z)$, non definisce invece un vettore geometrico: al cambiare della base non segue in generale la legge di trasformazione delle componenti di un vettore.
+Se ci fossimo fermati alla terna $(a_xb_x,a_yb_y,a_zb_z)$ avremmo ottenuto tre numeri che, ruotando gli assi, in generale non si trasformano come le componenti di un vettore. Sommando i tre prodotti otteniamo invece uno scalare. La sua invarianza per rotazioni è evidente nella \eqref{c04:eq:scalare_geom}, perché ruotando gli assi non cambiano né le lunghezze né l'angolo. Nella \eqref{c04:eq:scalare_comp} è tutt'altro che evidente.
+
+\Needspace{10\baselineskip}
+\subsection{Come ricavare un angolo}
+\begin{esercizioteoria}{L’angolo fra due vettori}
+\textbf{Prova tu.} I vettori $\vec a=(4,3)$ e $\vec b=(2,2)$ sono quasi paralleli: quanto misura esattamente l'angolo fra loro?
+
+\textbf{Svolgimento.} Approfittiamo del fatto che possiamo calcolare la stessa quantità in due modi. Nella \eqref{c04:eq:scalare_geom} compare proprio l'angolo che cerchiamo, mentre nella \eqref{c04:eq:scalare_comp} conosciamo tutto. Partiamo da quest'ultima e calcoliamo anche i due moduli.
+\begin{align}
+    \vec{a} \cdot \vec{b} &= a_x b_x + a_y b_y = 4\cdot 2 + 3\cdot 2 = 8 + 6 = 14, \\
+    |\vec{a}| &= \sqrt{4^2 + 3^2} = \sqrt{25} = 5, \\
+    |\vec{b}| &= \sqrt{2^2 + 2^2} = \sqrt{8} = 2\sqrt{2}.
+\end{align}
+Dalla definizione geometrica:
+\begin{equation}
+    \cos\theta = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}| |\vec{b}|} = \frac{14}{5 \cdot 2\sqrt{2}} = \frac{14}{10\sqrt{2}} \approx 0{,}9899.
+\end{equation}
+Invertendo la funzione coseno:
+\begin{equation}
+    \theta = \arccos\!\left(\frac{7}{5\sqrt2}\right) \approx 0{,}142\text{ rad} \approx 8{,}13^\circ.
+\end{equation}
+\end{esercizioteoria}
+
+\begin{esercizioteoria}{Lo spigolo e la diagonale del cubo}
+\textbf{Prova tu.} In un cubo, che angolo forma la diagonale interna con uno spigolo che parte dallo stesso vertice? Scegli prima gli assi più comodi.
+
+\textbf{Svolgimento.} Se ci viene in mente $45^\circ$, disegniamo la diagonale a cui stiamo pensando. È la diagonale di una faccia quadrata del cubo. Qui invece dobbiamo arrivare al vertice opposto, che sta fuori dal piano della faccia.
+
+Nell'esercizio precedente i due vettori erano già dati. Adesso il lavoro da fare è proprio tradurre la domanda in una coppia di vettori. Una volta fatto questo, il problema lo sappiamo già risolvere. Mettiamo l'origine nel vertice comune e scegliamo i tre spigoli uscenti dal vertice come direzioni degli assi. Se lo spigolo misura $L$, otteniamo
+\begin{itemize}
+    \item $\vec L=(L,0,0)$ per lo spigolo lungo l'asse $x$,
+    \item $\vec d=(L,L,L)$ per la diagonale interna.
+\end{itemize}
+I rispettivi moduli valgono:
+\begin{equation}
+    |\vec{L}| = L, \qquad |\vec{d}| = \sqrt{L^2 + L^2 + L^2} = L\sqrt{3}.
+\end{equation}
+Il prodotto scalare calcolato con le coordinate cartesiane fornisce:
+\begin{equation}
+    \vec{L} \cdot \vec{d} = L\cdot L + 0\cdot L + 0\cdot L = L^2.
+\end{equation}
+Eguagliando con l'espressione geometrica:
+\begin{equation}
+    \vec{L} \cdot \vec{d} = |\vec{L}| |\vec{d}| \cos\theta \implies L^2 = L (L\sqrt{3}) \cos\theta = L^2 \sqrt{3} \cos\theta.
+\end{equation}
+Come potevamo prevedere, $L$ si semplifica. Ingrandire il cubo lascia invariato l'angolo. Infatti
+\begin{equation}
+    \cos\theta = \frac{1}{\sqrt{3}} \implies \theta = \arccos\left(\frac{1}{\sqrt{3}}\right) \approx 54{,}74^\circ.
+\end{equation}
+
+\par\noindent\begin{minipage}{\linewidth}\centering
+\input{figures/ch04_fig02}
+\captionof{figure}{La diagonale principale del cubo forma lo stesso angolo con ciascuno spigolo uscente dal vertice.}
+\label{c04:cube}
+\end{minipage}\par
+\end{esercizioteoria}
 
 \subsection{Proprietà e proiezioni ortogonali}
 Il prodotto scalare gode delle seguenti proprietà:
@@ -41,7 +96,7 @@ Per i versori degli assi coordinati valgono le relazioni di ortonormalità:
 \end{equation}
 
 \paragraph{Proiezione ortogonale.}
-Dato un versore $\hat{n}$, la proiezione scalare di un generico vettore $\vec{a}$ lungo la direzione individuata da $\hat{n}$ è fornita direttamente da:
+Se vogliamo sapere quanta parte di $\vec a$ è diretta lungo una certa retta orientata, scegliamo su quella retta il versore $\hat n$. C'è un vantaggio a usare proprio un versore. Nel prodotto scalare il suo modulo vale uno e ci resta esattamente la proiezione cercata, con il suo segno.
 \begin{equation}
     a_n = \vec{a} \cdot \hat{n} = |\vec{a}| |\hat{n}| \cos\theta = |\vec{a}| \cos\theta.
 \end{equation}
@@ -70,70 +125,17 @@ Analogamente, per il modulo quadro del vettore differenza $|\vec{a} - \vec{b}|^2
 \begin{equation}
     |\vec{a} - \vec{b}|^2 = a^2 + b^2 - 2ab\cos\theta,
 \end{equation}
-che esprime formalmente il celebre teorema del coseno (o di Carnot).
-
-\Needspace{24\baselineskip}
-\subsection{Esempi ed applicazioni geometriche}
-
-
-\begin{esercizioteoria}{L’angolo fra due vettori}
-\textbf{Prova tu.} I vettori $\vec a=(4,3)$ e $\vec b=(2,2)$ sono quasi paralleli: quanto misura esattamente l'angolo fra loro?
-
-\textbf{Svolgimento.} Calcoliamo prodotto scalare e moduli:
-\begin{align}
-    \vec{a} \cdot \vec{b} &= a_x b_x + a_y b_y = 4\cdot 2 + 3\cdot 2 = 8 + 6 = 14, \\
-    |\vec{a}| &= \sqrt{4^2 + 3^2} = \sqrt{25} = 5, \\
-    |\vec{b}| &= \sqrt{2^2 + 2^2} = \sqrt{8} = 2\sqrt{2}.
-\end{align}
-Dalla definizione geometrica:
-\begin{equation}
-    \cos\theta = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}| |\vec{b}|} = \frac{14}{5 \cdot 2\sqrt{2}} = \frac{14}{10\sqrt{2}} \approx 0{,}9899.
-\end{equation}
-Invertendo la funzione coseno:
-\begin{equation}
-    \theta = \arccos\!\left(\frac{7}{5\sqrt2}\right) \approx 0{,}142\text{ rad} \approx 8{,}13^\circ.
-\end{equation}
-\end{esercizioteoria}
-
-\begin{esercizioteoria}{Lo spigolo e la diagonale del cubo}
-\textbf{Prova tu.} In un cubo, che angolo forma la diagonale interna con uno spigolo che parte dallo stesso vertice? Scegli prima gli assi più comodi.
-
-\textbf{Svolgimento.} Consideriamo un cubo di spigolo $L$. Posizioniamo l'origine degli assi cartesiani in uno dei vertici del cubo, in modo che:
-\begin{itemize}
-    \item Lo spigolo lungo l'asse $x$ sia descritto dal vettore: $\vec{L} = (L, 0, 0)$;
-    \item La diagonale principale che congiunge l'origine con il vertice opposto sia: $\vec{d} = (L, L, L)$.
-\end{itemize}
-I rispettivi moduli valgono:
-\begin{equation}
-    |\vec{L}| = L, \qquad |\vec{d}| = \sqrt{L^2 + L^2 + L^2} = L\sqrt{3}.
-\end{equation}
-Il prodotto scalare calcolato con le coordinate cartesiane fornisce:
-\begin{equation}
-    \vec{L} \cdot \vec{d} = L\cdot L + 0\cdot L + 0\cdot L = L^2.
-\end{equation}
-Eguagliando con l'espressione geometrica:
-\begin{equation}
-    \vec{L} \cdot \vec{d} = |\vec{L}| |\vec{d}| \cos\theta \implies L^2 = L (L\sqrt{3}) \cos\theta = L^2 \sqrt{3} \cos\theta.
-\end{equation}
-Semplificando $L^2$, si ottiene:
-\begin{equation}
-    \cos\theta = \frac{1}{\sqrt{3}} \implies \theta = \arccos\left(\frac{1}{\sqrt{3}}\right) \approx 54{,}74^\circ.
-\end{equation}
-
-\par\noindent\begin{minipage}{\linewidth}\centering
-\input{figures/ch04_fig02}
-\captionof{figure}{La diagonale principale del cubo forma lo stesso angolo con ciascuno spigolo uscente dal vertice.}
-\label{c04:cube}
-\end{minipage}\par
-\end{esercizioteoria}
+che è il teorema del coseno (o di Carnot). Per $\theta=\pi/2$ ritroviamo il teorema di Pitagora. Per un angolo qualunque, trascurare il termine con il coseno equivarrebbe a supporre perpendicolari i due vettori.
 
 \section{Cinematica del punto materiale}
 \label{reg:kinematics-intro}
 
-La cinematica è la branca della meccanica che descrive quantitativamente il moto dei corpi, astraendo dalle cause che lo generano (le forze).
+In cinematica vogliamo descrivere come si muove un corpo. Rimandiamo alla dinamica lo studio delle forze che ne determinano il moto.
 
 \subsection{Il modello di punto materiale e la posizione}
-Il \textbf{punto materiale} rappresenta un corpo mediante un punto dotato di massa. Il modello è adeguato quando estensione, rotazioni e deformazioni non incidono sul fenomeno studiato.
+Se vogliamo sapere a che punto del viaggio da Roma a New York si trova un aereo, possiamo rappresentarlo con un punto. Non ci interessa neppure se nel frattempo un passeggero si è alzato e ha percorso il corridoio. Per seguire un corridore lungo il percorso di una gara possiamo fare la stessa cosa. Se invece vogliamo studiarne la falcata, dobbiamo distinguere il moto del piede da quello del resto del corpo.
+
+È dunque la domanda che ci poniamo a stabilire se possiamo trattare un corpo come un \textbf{punto materiale}, cioè come un punto dotato di massa, trascurandone estensione, rotazioni e deformazioni.
 
 \begin{figure}[htbp]
 \centering
@@ -142,11 +144,11 @@ Il \textbf{punto materiale} rappresenta un corpo mediante un punto dotato di mas
 \label{c04:fig:traiettoria_3d}
 \end{figure}
 
-Fissato un punto di osservazione $O$, la posizione di un punto materiale $P$ all'istante temporale $t$ è data dal raggio vettore:
+Per descriverne la posizione facciamo come per la telecamera del capitolo precedente, con la differenza che ora il punto $P$ si muove. Fissata l'origine $O$, scriviamo
 \begin{equation}
     \vec{r}(t) = \overrightarrow{OP}(t) = (x(t), y(t), z(t)).
 \end{equation}
-La funzione vettoriale continua $\vec{r}: \mathbb{R} \to \mathbb{R}^3$ prende il nome di \textbf{legge oraria}. Il luogo geometrico dei punti occupati nello spazio da $P$ al variare di $t$ è detto \textbf{traiettoria}.
+La funzione $\vec r(t)$ che dà la posizione a ogni istante dell'intervallo considerato prende il nome di \textbf{legge oraria}. L'insieme dei punti occupati da $P$ al variare di $t$ è la \textbf{traiettoria}. Due corridori possono seguire la stessa traiettoria e tagliare il traguardo in istanti diversi. In tal caso hanno leggi orarie diverse.
 
 \subsection{Cinematica unidimensionale (moto rettilineo)}
 Nel moto rettilineo si sceglie l'asse $x$ lungo la traiettoria. Si ha $\vec r(t)=(x(t),0,0)$ e basta studiare la coordinata algebrica $x(t)$.
@@ -166,7 +168,7 @@ La \textbf{velocità media} in un intervallo temporale finito $\Delta t = t_2 - 
 \end{equation}
 L'unità di misura nel S.I. è il metro al secondo ($\text{m/s}$).
 
-La \textbf{velocità istantanea} si ottiene passando al limite per $\Delta t\to0$:
+Anche conoscendo la velocità media su tutto un tragitto, sappiamo dire a che velocità siamo passati all'incrocio del supermercato? Possiamo rifare la media su un tratto più breve, per esempio dal passaggio all'incrocio fino a un secondo dopo, poi fino a un decimo di secondo dopo e così via. Se il limite esiste, otteniamo la \textbf{velocità istantanea} all'istante $t$ del passaggio,
 \begin{equation}
     v(t) = \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t} = \frac{dx}{dt} = \dot{x}(t).
 \end{equation}
@@ -199,8 +201,19 @@ Sia assegnata la legge oraria $x(t) = A t^2 + B t^3$, con $A$ e $B$ costanti. Ca
 \end{align}
 \end{esempioteoria}
 
-\subsection{Problema inverso (integrazione e condizioni iniziali)}
-Nel problema inverso si ricostruisce la legge oraria integrando la velocità o l'accelerazione assegnata e imponendo le condizioni iniziali.
+\subsection{Il problema inverso}
+Proviamo a fare il percorso inverso. Conosciamo la velocità e vogliamo ricostruire la posizione in funzione del tempo.
+
+\subsubsection{Dalla velocità alla posizione}
+Immaginiamo di viaggiare da Pisa verso Firenze alla velocità costante di $100\,\mathrm{km/h}$. Per semplicità schematizziamo la strada come una retta, orientata nel senso del viaggio. Dove ci troviamo alle due del pomeriggio?
+
+Anche in questo caso così semplice manca un dato. Sappiamo dire quanto ci spostiamo in dieci minuti, ma non dove siamo alla fine di quei dieci minuti. Ci basterebbe sapere a che ora siamo partiti da Pisa. Andrebbe altrettanto bene sapere a che ora siamo passati da Empoli. In entrambi i casi conosceremmo una posizione $x_0$ e l'istante $t_0$ in cui ci trovavamo lì. È ciò che si chiama una \textbf{condizione iniziale}, $x(t_0)=x_0$.
+
+Per il \textbf{moto rettilineo uniforme} la velocità media su qualunque intervallo coincide con la velocità costante $v_0$. Dunque
+\[
+  x(t)-x_0=v_0(t-t_0).
+\]
+Il secondo membro è l'area orientata di un rettangolo nel grafico velocità-tempo, di base $t-t_0$ e altezza $v_0$ per il nostro viaggio. Che cosa cambia se durante il viaggio acceleriamo e rallentiamo?
 
 \begin{figure}[htbp]
 \centering
@@ -209,20 +222,16 @@ Nel problema inverso si ricostruisce la legge oraria integrando la velocità o l
 \label{c04:fig:integrale_velocita}
 \end{figure}
 
-\subsubsection{Dalla velocità alla posizione}
-Consideriamo la relazione differenziale infinitesima $dx = v(t)\,dt$. Integrando entrambi i membri tra l'istante iniziale $t_0$ e l'istante generico $t$:
+Su un intervallo abbastanza breve possiamo approssimare lo spostamento con il prodotto della velocità all'inizio dell'intervallo per la sua durata. La somma dei contributi è una somma di Riemann. Al limite otteniamo l'integrale della velocità. In termini di differenziali, da $dx=v(t)\,dt$ otteniamo
 \begin{equation}
     \Delta x = \int_{x(t_0)}^{x(t)} dx = \int_{t_0}^t v(s)\,ds.
 \end{equation}
-Poiché $\Delta x = x(t) - x(t_0)$, ricaviamo la legge oraria:
+L'integrale ci ha dato esattamente quello che potevamo aspettarci, lo \emph{spostamento}. Per sapere dove siamo dobbiamo ancora aggiungere la posizione conosciuta.
 \begin{equation}
     x(t) = x(t_0) + \int_{t_0}^t v(s)\,ds.
 \end{equation}
-L'integrale fornisce lo spostamento. La \textbf{condizione iniziale}
-$x(t_0)=x_0$ permette di ricavare anche la posizione.
 
-\paragraph{Caso particolare: Moto rettilineo uniforme.}
-Se $v(t) = v_0 = \text{costante}$, l'integrale diventa immediato:
+Controlliamo che la formula generale ci restituisca quella che già conosciamo. Se la velocità è costante possiamo portarla fuori dall'integrale e rimane da integrare soltanto $ds$.
 \begin{equation}
     x(t) = x_0 + \int_{t_0}^t v_0\,ds = x_0 + v_0(t - t_0).
 \end{equation}
@@ -231,13 +240,13 @@ $(t_0,x_0)$. Nello spazio il punto percorre un tratto di retta se
 $v_0\ne0$ e rimane in $x_0$ se $v_0=0$.
 
 \subsubsection{Dall'accelerazione alla legge oraria}
-Conoscendo la funzione accelerazione $a(t)$, la relazione differenziale $dv = a(t)\,dt$ viene integrata:
+Supponiamo ora di conoscere l'accelerazione istante per istante. Integrando $dv=a(t)\,dt$ ricaviamo la variazione della velocità. Per la velocità stessa abbiamo bisogno di un primo dato, il suo valore $v_0$ all'istante $t_0$. Si ha quindi
 \begin{equation}
     \Delta v = \int_{v(t_0)}^{v(t)} dv = \int_{t_0}^t a(s)\,ds \implies v(t) = v_0 + \int_{t_0}^t a(s)\,ds,
 \end{equation}
 dove $v_0 = v(t_0)$ è la condizione iniziale sulla velocità.
 
-Sostituendo l'espressione di $v(t)$ nell'integrale della posizione, si perviene alla forma a doppio integrale:
+A questo punto ci ritroviamo nel problema di prima. Conosciamo $v(t)$ e per arrivare a $x(t)$ ci manca ancora $x_0$. Integrando una seconda volta otteniamo
 \begin{equation}
     x(t) = x_0 + \int_{t_0}^t \left[ v_0 + \int_{t_0}^{t'} a(t'')\,dt'' \right] dt'.
 \end{equation}
@@ -245,4 +254,4 @@ Per $a(t)$ assegnata e continua, l'equazione del secondo ordine
 $\ddot x=a(t)$ ha due costanti di integrazione. Le condizioni iniziali
 $x(t_0)=x_0$ e $\dot x(t_0)=v_0$ selezionano una soluzione.
 
-In dinamica si incontrano anche equazioni del tipo $\ddot x=f(x,\dot x,t)$. In questo caso l'integrazione diretta rispetto al solo tempo non basta; esistenza e unicità richiedono opportune condizioni su $f$.
+Abbiamo fatto un'ipotesi importante. Per calcolare il primo integrale dovevamo già conoscere $a$ in funzione del tempo. In dinamica incontreremo anche equazioni del tipo $\ddot x=f(x,\dot x,t)$. Se per conoscere l'accelerazione occorre sapere dove ci troviamo o con quale velocità ci muoviamo, nel secondo membro compaiono proprio le incognite. In generale le due integrazioni dirette non sono più possibili e l'esistenza e l'unicità della soluzione richiedono opportune condizioni su $f$.

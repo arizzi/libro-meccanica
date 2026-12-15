@@ -1,5 +1,5 @@
 \chapter{Esercizi di dinamica e moto relativo}\label{c11}
-I problemi seguenti applicano la procedura sviluppata nel capitolo precedente: scelta degli assi, diagrammi di corpo libero, equazioni di Newton e vincoli cinematici. I primi due esercizi mostrano come la dinamica si colleghi all'ottimizzazione e alle equazioni differenziali; il terzo richiede anche il moto relativo.
+Su un piano più ripido scendiamo con un'accelerazione maggiore. Conviene allora scegliere il piano più ripido possibile per arrivare prima a destinazione? Dipende da dove dobbiamo arrivare. Nel primo problema, una volta in fondo al piano, ci resta ancora della strada da fare.
 
 \section[Esercizio 1: guida raccordata]{Esercizio 1: Minimizzazione del tempo di percorrenza su piano inclinato raccordato}
 
@@ -16,7 +16,7 @@ Si assume che il raccordo sia privo di attrito, non dissipi energia e abbia este
 \subsection{Dinamica lungo il piano inclinato}
 Fissiamo un asse $u$ parallelo alla superficie del piano inclinato orientato verso il basso e un asse perpendicolare ad esso. L'angolo di inclinazione del piano rispetto all'orizzontale è denotato con $\theta$.
 
-Le forze agenti sulla massa $m$ lungo il piano $AC$ sono la forza peso $\vec{P} = m\vec{g}$ e la reazione vincolare normale $\vec{N}$ (essendo la superficie liscia, la componente tangenziale dell'attrito è nulla). Proiettando il secondo principio lungo l'asse $u$:
+Sul corpo agiscono il peso $\vec P=m\vec g$ e la reazione normale $\vec N$. Per proiettare il peso lungo $u$ ci occorre il seno o il coseno di $\theta$? Quando l'angolo è generico, conviene disegnare un piano poco inclinato oppure molto ripido. Se scegliamo proprio $45^\circ$, nello schizzo i due angoli acuti sono indistinguibili e possiamo scambiarli senza accorgercene. Per un piano quasi orizzontale la componente del peso lungo $u$ dev'essere quasi nulla. Ritroviamo infatti il seno nella proiezione del secondo principio
 \begin{equation}
     F_u = m g \sin\theta = m a_u \implies a_u = g \sin\theta
 \end{equation}
@@ -38,7 +38,7 @@ Il modulo della velocità raggiunta nel punto $C$ è dato da:
 \begin{equation}
     v_C = a_u \, t_{A \to C} = \left(\frac{gh}{\sqrt{x^2 + h^2}}\right) \sqrt{\frac{2(x^2 + h^2)}{gh}} = \sqrt{2gh}
 \end{equation}
-Si noti che tale valore coincide con la velocità derivante dal teorema di conservazione dell'energia meccanica per caduta libera da quota $h$, ossia $v_C = \sqrt{2gh}$, ed è indipendente dall'inclinazione del piano (quindi indipendente da $x$).
+È sparita $x$! Ritroviamo lo stesso modulo della velocità che avremmo lasciando cadere il corpo verticalmente dalla quota $h$. Come si concilia questo risultato con un'accelerazione minore di $g$? Basta scrivere $v_C^2=2a_u\overline{AC}$. Quanto più dolce è la pendenza, tanto più lungo è il tratto sul quale il corpo accelera, e il prodotto $g\sin\theta\,\overline{AC}$ vale sempre $gh$. Per il tempo di discesa, invece, la dipendenza da $x$ è rimasta.
 
 Nel tratto orizzontale da $C$ a $B$, la forza risultante è nulla (la reazione normale bilancia esattamente la gravità) e il corpo compie un moto rettilineo uniforme percorrendo la distanza residua $L - x$ a velocità $v_C$:
 \begin{equation}
@@ -50,7 +50,7 @@ Il tempo complessivo per compiere il tragitto da $A$ a $B$ è dunque:
 \end{equation}
 
 \subsection{Minimizzazione della funzione tempo}
-Per individuare la configurazione geometrica ottimale, studiamo il segno della derivata prima rispetto alla variabile $x$:
+Se poniamo la derivata del tempo uguale a zero, come decidiamo poi se abbiamo trovato un minimo? Possiamo risparmiarci il calcolo della derivata seconda studiando subito il segno della prima. Sapremo così per quali valori di $x$ il tempo diminuisce all'aumentare di $x$ e per quali aumenta. Deriviamo
 \begin{equation}
     \frac{d t_{A \to B}}{dx} = \frac{1}{\sqrt{gh}} \left( \frac{1}{2\sqrt{2(x^2 + h^2)}} \cdot 4x - \frac{1}{\sqrt{2}} \right) = \frac{1}{\sqrt{gh}} \left( \frac{2x}{\sqrt{2(x^2 + h^2)}} - \frac{1}{\sqrt{2}} \right)
 \end{equation}
@@ -62,17 +62,17 @@ Elevando al quadrato entrambi i membri (essendo entrambi positivi per $x > 0$):
 \begin{equation}
     8x^2 \ge 2(x^2 + h^2) \iff 4x^2 \ge x^2 + h^2 \iff 3x^2 \ge h^2 \iff x \ge \frac{h}{\sqrt{3}}
 \end{equation}
-La derivata prima risulta strettamente negativa per $x < \frac{h}{\sqrt{3}}$ e strettamente positiva per $x > \frac{h}{\sqrt{3}}$. Si conclude che in:
+A sinistra di $h/\sqrt{3}$ la derivata è negativa, a destra è positiva. Prima di concludere, controlliamo che il raccordo cada effettivamente fra $O$ e $B$. Il punto
 \begin{equation}
     x^* = \frac{h}{\sqrt{3}}
 \end{equation}
-la funzione ammette un minimo assoluto interno, purché $L>h/\sqrt{3}$.
+dà il minimo assoluto interno soltanto se $L>h/\sqrt{3}$.
 
-Dal punto di vista trigonometrico, l'angolo di inclinazione ottimale $\theta^*$ soddisfa:
+Nel caso di minimo interno, l'angolo di inclinazione ottimale $\theta^*$ soddisfa:
 \begin{equation}
     \tan\theta^* = \frac{h}{x^*} = \sqrt{3} \implies \theta^* = 60^\circ
 \end{equation}
-Se si ammette anche un tratto orizzontale di lunghezza nulla, il dominio è $0\le x\le L$ e il minimo vincolato si scrive
+Se ammettiamo anche un tratto orizzontale di lunghezza nulla, il dominio diventa $0<x\le L$ e il minimo vincolato si scrive
 \[
  x_{\min}=\min\!\left\{\frac{h}{\sqrt{3}},L\right\}.
 \]
@@ -112,7 +112,7 @@ Applicando tale espressione al momento dell'uscita ($t = T$ e $v_x = v_1$):
     \label{c11:eq:tempo_T}
     T = \frac{m}{k} \left( \frac{1}{v_1} - \frac{1}{v_0} \right)
 \end{equation}
-Tale risultato dipende però dal parametro incognito $k$.
+Abbiamo isolato $T$, ma al secondo membro compare ancora l'incognita $k$. Torniamo ai dati del problema. Quale informazione abbiamo lasciato da parte? Fin qui non abbiamo mai usato $H$.
 
 \subsection{Determinazione del parametro di resistenza $k$}
 Per determinare il rapporto $\frac{m}{k}$ in funzione delle grandezze note ($H, v_0, v_1$), si possono seguire due procedimenti.
@@ -228,14 +228,18 @@ da cui si ricavano le accelerazioni dei due corpi:
     a_{1y} &= g \, \frac{2 - \eta}{\eta + 4} \\
     a_{2y} &= -2g \, \frac{2 - \eta}{\eta + 4}
 \end{align}
-Poiché $\eta = 1{,}8 < 2$, si nota che $a_{1y} > 0$ (la massa 1 accelera verso l'alto) e $a_{2y} < 0$ (la sbarra 2 accelera verso il basso). Nonostante $m_1>m_2$, il rapporto tra le tensioni rende possibile questo verso delle accelerazioni. Il valore di soglia è $m_1=2m_2$, non $m_1=m_2$.
+Con $\eta=1{,}8$ troviamo $a_{1y}>0$ e $a_{2y}<0$. Abbiamo lasciato libero il sistema da fermo e sale il corpo più pesante! Prima di cambiare qualche segno, chiediamoci con quali masse il sistema resterebbe in equilibrio. Occorrerebbe $T_2=m_2g$ per sostenere la sbarra. Sulla carrucola mobile tirano però due tratti di fune, quindi $T_1=2m_2g$ e l'equilibrio richiederebbe $m_1=2m_2$. Ecco perché dobbiamo confrontare $1{,}8$ con $2$.
 
 \subsection{Moto relativo e determinazione del tempo di transito}
-Il moto reciproco è descritto dalla cinematica relativa unidimensionale. Fissato un sistema di riferimento solidale alla sbarra 2, l'accelerazione relativa del corpo 1 rispetto al corpo 2 è:
+Il corpo 1 deve percorrere un metro. Rispetto a che cosa? Mentre il corpo sale, l'estremità superiore della sbarra gli viene incontro. È rispetto alla sbarra che lo spostamento deve valere $L$.
+
+Pensiamo a un carrello che viaggi a $50\,\mathrm{km/h}$ e a una persona che corra sul carrello nello stesso verso, a $70\,\mathrm{km/h}$ rispetto a terra. Rispetto al carrello corre a $70-50=20\,\mathrm{km/h}$. Allo stesso modo, prendendo come riferimento la sbarra, scriviamo $v_{\text{rel}}=v_{1y}-v_{2y}$. Derivando questa relazione otteniamo
 \begin{equation}
     a_{\text{rel}} = a_{1y} - a_{2y} = a_{1y} - (-2 a_{1y}) = 3 a_{1y} = 3g \, \frac{2 - \eta}{\eta + 4}
 \end{equation}
-Essendo l'accelerazione relativa costante e partendo da quiete relativa ($v_{\text{rel}}(0) = 0$), la legge oraria del moto relativo è:
+\Needspace{17\baselineskip}
+L'accelerazione relativa è costante e i due corpi partono da fermi.
+Lo spostamento del corpo 1 rispetto alla sbarra vale quindi
 \begin{equation}
     s_{\text{rel}}(t) = \frac{1}{2} a_{\text{rel}} t^2
 \end{equation}
@@ -253,4 +257,6 @@ Sostituendo i dati numerici forniti ($L = 1\text{ m}$, $\eta = 1{,}8$, $g \appro
     T^* = \sqrt{\frac{2 \cdot 1 \cdot (1{,}8 + 4)}{3 \cdot 9{,}81 \cdot (2 - 1{,}8)}} = \sqrt{\frac{11{,}6}{5{,}886}} \approx 1{,}40\text{ s}
 \end{equation}
 
-Il risultato temporale richiede $\eta<2$ e funi sempre tese. Per $\eta=2$ il sistema lasciato da fermo resta in equilibrio; per $\eta>2$ il moto relativo iniziale avviene nel verso opposto e l'allineamento richiesto non è raggiunto a partire da queste condizioni iniziali.
+Possiamo controllare anche gli spostamenti. La sbarra scende del doppio di quanto sale il corpo 1, dunque all'istante $T^*$ il corpo è salito di $L/3$ e la sbarra è scesa di $2L/3$.
+
+Il risultato richiede $\eta<2$ e funi sempre tese. Per $\eta=2$ il sistema lasciato da fermo resta in equilibrio. Per $\eta>2$ il moto relativo avviene nel verso opposto e l'allineamento richiesto non è raggiunto a partire da queste condizioni iniziali.

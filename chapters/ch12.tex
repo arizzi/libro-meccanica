@@ -1,5 +1,5 @@
 \chapter{Attrito, sistemi meccanici e centro di massa}\label{c12}
-La descrizione del punto materiale si estende ora a sistemi collegati, al contatto con attrito e ai riferimenti accelerati. Il centro di massa permetterà infine di descrivere il moto complessivo di un sistema, anche quando i suoi componenti si muovono gli uni rispetto agli altri.
+Se colleghiamo due molle allo stesso corpo, possiamo sostituirle con una sola? Perché la sostituzione sia utile, la nuova molla deve esercitare sul corpo la stessa forza a parità di spostamento. Cerchiamo quale costante elastica deve avere.
 
 \section{Molle in serie e in parallelo}
 
@@ -11,27 +11,26 @@ dove $k > 0$ è la costante elastica della molla, con dimensioni fisiche:
 \begin{equation}
 [k] = \frac{\text{N}}{\text{m}}.
 \end{equation}
-Considerando esclusivamente l'intensità della forza elastica in modulo rispetto alla variazione scalare di lunghezza $\Delta\ell$, scriveremo $|F_e|=k|\Delta\ell|$; nel seguito, per ricavare le equivalenze, consideriamo deformazioni di trazione $\Delta\ell>0$.
+In modulo scriviamo $F_e=k|\Delta\ell|$. Per fissare le idee tiriamo le molle, in modo che $\Delta\ell>0$.
 
 
 \bookfigure{
 \input{figures/ch12_fig01}
-}{In serie si sommano le deformazioni e si trasmette la stessa forza; in parallelo è comune la deformazione e si sommano le forze.\label{c12:fig-molle}}
+}{Due modi di collegare alla massa $m$ le stesse due molle.\label{c12:fig-molle}}
 
 \subsection{Molle in serie}
 Due o più molle si dicono collegate \emph{in serie} quando sono congiunte una di seguito all'altra lungo la medesima linea d'azione meccanica, con un estremo vincolato al telaio e l'altro collegato al corpo di massa $m$.
 
-Consideriamo due molle ideali di massa nulla collegate in serie, con costanti elastiche rispettivamente pari a $k_1$ e $k_2$:
-\begin{itemize}
-    \item \textbf{Condizione sull'allungamento:} L'allungamento totale subito dal sistema equivalente è la somma degli allungamenti parziali di ciascuna molla:
-    \begin{equation}
+Con due molle di costanti $k_1$ e $k_2$ verrebbe spontaneo provare $k_{\text{eq}}=k_1+k_2$. Facciamo una previsione con due molle uguali. Secondo questa ipotesi, a parità di forza, l'allungamento sarebbe la metà di quello di una sola molla. Guardiamo invece come si spostano gli estremi delle due molle quando tiriamo.
+
+L'estremo di destra della prima molla si sposta di $\Delta\ell_1$. La seconda molla parte già da lì e si allunga a sua volta di $\Delta\ell_2$. Perciò
+\begin{equation}
     \Delta\ell_{\text{tot}} = \Delta\ell_1 + \Delta\ell_2.
-    \end{equation}
-    \item \textbf{Condizione sulle forze:} Poiché le molle hanno massa trascurabile ($m_{\text{molla}} \to 0$), per il secondo principio della dinamica la forza netta agente su ciascun elemento infinitesimo privo di massa deve essere nulla ($\vec{F}_r = m \vec{a} = 0$). Di conseguenza, e in virtù del terzo principio della dinamica (azione e reazione), la medesima tensione meccanica $F_e$ si trasmette uniformemente lungo l'intera catena cinematica:
-    \begin{equation}
-    F_e = k_1 \Delta\ell_1 = k_2 \Delta\ell_2 = k_{\text{eq}} \Delta\ell_{\text{tot}}.
-    \end{equation}
-\end{itemize}
+\end{equation}
+Sul punto di giunzione, di massa trascurabile, le due molle tirano in versi opposti. La risultante dev'essere nulla, per cui le tensioni hanno lo stesso modulo. Trascurando anche la massa delle molle, ritroviamo la stessa tensione $F_e$ lungo tutto il collegamento.
+\begin{equation}
+F_e = k_1 \Delta\ell_1 = k_2 \Delta\ell_2 = k_{\text{eq}} \Delta\ell_{\text{tot}}.
+\end{equation}
 
 Esprimendo gli allungamenti in funzione della forza comune applicata:
 \begin{equation}
@@ -46,26 +45,26 @@ Semplificando il fattore scalare comune $F_e > 0$, si perviene alla legge fondam
 \frac{1}{k_{\text{eq}}} = \frac{1}{k_1} + \frac{1}{k_2} \implies k_{\text{eq}} = \frac{k_1 k_2}{k_1 + k_2}.
 \end{equation}
 
-Per un sistema costituito da un numero arbitrario $n$ di molle disposte in serie, la relazione si generalizza sommando gli inversi delle singole costanti elastiche:
+Se $k_1=k_2=k$ otteniamo $k_{\text{eq}}=k/2$. L'allungamento a parità di forza è dunque doppio. Con $n$ molle in serie lo stesso ragionamento ci porta a
 \begin{equation}
 \frac{1}{k_{\text{eq}}} = \sum_{i=1}^{n} \frac{1}{k_i}.
 \end{equation}
 
 \subsection{Molle in parallelo}
-Due o più molle si dicono collegate \emph{in parallelo} quando i rispettivi estremi sono vincolati rigidamente tra loro da un lato alla parete fissa e dall'altro al corpo di massa $m$. Si assume una configurazione comune in cui tutte le molle siano a riposo: lo spostamento del corpo produce allora lo stesso allungamento in ciascuna molla.
+Fissiamo ora ciascuna molla da un lato alla parete e dall'altro al corpo di massa $m$, come nella figura~\ref{c12:fig-molle}. Supponiamo che ci sia una posizione del corpo in cui tutte le molle sono a riposo e che il corpo trasli parallelamente agli assi delle molle.
 
-Nel collegamento in parallelo:
-\begin{itemize}
-    \item Tutte le molle subiscono per costruzione cinematica il medesimo allungamento:
-    \begin{equation}
-    \Delta\ell_1 = \Delta\ell_2 = \dots = \Delta\ell_n \equiv \Delta\ell.
-    \end{equation}
-    \item La forza elastica totale risultante esercitata sulla massa è la somma delle singole forze sviluppate da ciascuna molla:
-    \begin{equation}
-    F_{\text{tot}} = F_1 + F_2 + \dots + F_n = k_1 \Delta\ell + k_2 \Delta\ell + \dots + k_n \Delta\ell.
-    \end{equation}
-\end{itemize}
-Imponendo l'equivalenza con un unico elemento di costante $k_{\text{eq}}$:
+Proviamo a ricavare da soli $k_{\text{eq}}$ per questo collegamento \emph{in parallelo}. Conviene chiedersi quale grandezza sia la stessa per tutte le molle e quante molle tirino direttamente sul corpo.
+
+\paragraph{Verifica.}
+Se spostiamo il corpo di $\Delta\ell$, ogni molla si allunga di $\Delta\ell$. Abbiamo dunque
+\begin{equation}
+\Delta\ell_1 = \Delta\ell_2 = \dots = \Delta\ell_n \equiv \Delta\ell.
+\end{equation}
+Tutte le molle tirano direttamente sul corpo nello stesso verso. Sommando i moduli delle forze otteniamo
+\begin{equation}
+F_{\text{tot}} = F_1 + F_2 + \dots + F_n = k_1 \Delta\ell + k_2 \Delta\ell + \dots + k_n \Delta\ell.
+\end{equation}
+La molla equivalente deve esercitare questa stessa forza quando si allunga di $\Delta\ell$. Di conseguenza
 \begin{equation}
 F_{\text{tot}} = k_{\text{eq}} \Delta\ell = \left(\sum_{i=1}^n k_i\right) \Delta\ell \implies k_{\text{eq}} = \sum_{i=1}^{n} k_i.
 \end{equation}
@@ -74,24 +73,20 @@ Per due sole molle collegate in parallelo:
 k_{\text{eq}} = k_1 + k_2.
 \end{equation}
 
-\emph{Nota comparativa:} Il comportamento delle costanti elastiche delle molle ricalca formalmente quello delle capacità nei condensatori elettrici (parallelo: somma diretta; serie: somma degli inversi), mentre è formalmente opposto rispetto a quello dei resistori ohmici.
+Ecco dove ritroviamo la somma che avevamo provato a usare per le molle in serie. Per due molle uguali in parallelo $k_{\text{eq}}=2k$. Per chi conosce i circuiti elettrici, le regole di composizione sono quelle delle capacità dei condensatori e sono scambiate rispetto a quelle delle resistenze.
 
 \section{Forze di contatto e attrito}
 
-Nel contatto tra un corpo solido e una superficie di appoggio, l'interazione microscopica complessiva è descritta macroscopicamente dalla forza di contatto $\vec{F}_c$. In generale obliqua rispetto alla superficie di contatto, essa viene canonicamente proiettata nelle sue due componenti ortogonali:
+Torniamo al blocchetto che tenevamo fermo premendolo obliquamente con un dito. Avevamo scomposto la forza di contatto del piano nelle due componenti ortogonali
 \begin{equation}
 \vec{F}_c = \vec{N} + \vec{F}_A,
 \end{equation}
-dove:
-\begin{itemize}
-    \item $\vec{N}$ è la \textbf{reazione vincolare normale}, ortogonale alla superficie di contatto, orientata in modo da impedire la compenetrazione dei corpi;
-    \item $\vec{F}_A$ è la \textbf{forza di attrito radente}, giacente nel piano tangente alla superficie, avente la funzione di ostacolare il moto relativo (o la tendenza al moto relativo) tra i corpi a contatto.
-\end{itemize}
+dove $\vec N$ è la \textbf{reazione normale}, perpendicolare alla superficie, e $\vec F_A$ è la \textbf{forza di attrito radente}, tangente alla superficie. L'attrito si oppone allo scorrimento relativo delle superfici o alla tendenza a scorrere.
 
-Se il piano è geometricamente ideale e privo di asperità (\emph{piano liscio}), la forza d'attrito è nulla per definizione ($\vec{F}_A = \vec{0}$). Nei casi fisici reali di superficie scabra (\emph{piano ruvido}), il comportamento dell'interazione tangenziale dipende dallo stato cinematico relativo.
+Su un piano \emph{liscio} assumiamo per definizione $\vec F_A=\vec 0$. Su un piano \emph{ruvido} come facciamo a determinare $\vec F_A$?
 
 \subsection{Corpo su piano orizzontale}
-Consideriamo un blocco di massa $m$ in quiete su un piano orizzontale privo di sollecitazioni laterali:
+Appoggiamo un blocco di massa $m$ su un piano orizzontale ruvido e lasciamolo fermo, senza spingerlo. Quanto vale l'attrito? Se il piano esercitasse una forza orizzontale, nessun'altra forza potrebbe equilibrarla. Rimangono quindi soltanto la normale e il peso
 \begin{equation}
 \vec{F}_r = \vec{N} + m\vec{g} = \vec{0}.
 \end{equation}
@@ -99,19 +94,19 @@ Proiettando lungo l'asse verticale $y$ diretto verso l'alto:
 \begin{equation}
 N - mg = 0 \implies N = mg.
 \end{equation}
-Poiché non vi è alcuna componente di forza applicata lungo la direzione orizzontale $x$, per garantire l'equilibrio $\vec{F}_{rx} = 0$ la forza d'attrito statico deve essere identicamente nulla:
+Per la componente orizzontale abbiamo appena trovato
 \begin{equation}
 F_A = 0.
 \end{equation}
-Ciò dimostra che su una superficie ruvida la forza di attrito non assume a priori un valore predeterminato, ma interviene unicamente se richiesta per bilanciare altre forze attive.
+Teniamo presente questo risultato. Fra poco avremo una formula con cui confrontarlo.
 
 
 \bookfigure{
 \input{figures/ch12_fig02}
-}{L’attrito statico è nullo sul piano orizzontale senza forze laterali; sul piano inclinato può equilibrare la componente tangenziale del peso.\label{c12:fig-piani}}
+}{Lo stesso blocco in equilibrio per due diverse inclinazioni del piano.\label{c12:fig-piani}}
 
 \subsection{Equilibrio sul piano inclinato}
-Si consideri un blocco di massa $m$ appoggiato su un piano inclinato di un angolo $\theta$, con $0\le\theta<\pi/2$, rispetto all’orizzontale. Introduciamo un sistema di assi cartesiani opportunamente ruotato:
+Solleviamo di poco un'estremità dello stesso piano e fermiamoci. Il blocco è ancora in quiete. Adesso quanto attrito ci vuole per tenerlo fermo? Indichiamo con $\theta$ l'inclinazione del piano rispetto all'orizzontale, con $0\le\theta<\pi/2$, e scegliamo gli assi nel modo seguente.
 \begin{itemize}
     \item Asse $x$ parallelo al piano, orientato verso il basso (verso la discesa);
     \item Asse $y$ ortogonale al piano, orientato verso l'alto.
@@ -133,14 +128,16 @@ F_A = mg \sin\theta \\
 N = mg \cos\theta
 \end{cases}
 \end{equation}
-In questa fase sia $N$ sia $F_A$ sono strettamente incognite vincolari, determinate unicamente dalle condizioni di equilibrio cinematico.
+Abbiamo trovato l'attrito necessario senza conoscere nulla dei materiali a contatto. Solleviamo ancora un poco il piano. Se il blocco rimane fermo, $mg\sin\theta$ è aumentato e la normale $mg\cos\theta$ è diminuita. Fino a quale inclinazione possiamo continuare così?
 
 \subsection{Attrito statico e soglia di scorrimento}
-Sperimentalmente si riscontra che l'attrito statico può opporsi allo scorrimento fino a un valore massimo proporzionale all'intensità della compressione normale vincolare. La condizione di aderenza statica è retta da una disuguaglianza fondamentale:
+È a questo punto che conta la natura delle superfici. Sperimentalmente troviamo che l'attrito statico ha un valore massimo che, nel modello più semplice, è proporzionale alla normale. Perché sia possibile l'equilibrio deve quindi valere
 \begin{equation}
 |\vec F_A| \le \mu_s N,
 \end{equation}
-dove $\mu_s$ è il \textbf{coefficiente di attrito statico}, numero puro adimensionale dipendente dalla natura chimico-fisica dei materiali e dallo stato di lavorazione e finitura delle superfici.
+dove $\mu_s$ è il \textbf{coefficiente di attrito statico}, un numero adimensionale che dipende dai materiali e dallo stato delle superfici.
+
+Facciamo attenzione alla disuguaglianza. Se scrivessimo subito $F_A=\mu_s N$, che cosa succederebbe riappoggiando il piano in orizzontale? Con $\mu_s>0$ otterremmo $F_A=\mu_s mg>0$. In quale verso dovrebbe agire questa forza? Abbiamo già visto che vale zero. L'uguaglianza ci dà l'attrito al limite dello scorrimento.
 
 Inserendo le espressioni ricavate dall'equilibrio:
 \begin{equation}
@@ -150,10 +147,10 @@ Semplificando la quantità positiva $mg$ e dividendo entrambi i membri per $\cos
 \begin{equation}
 \tan\theta \le \mu_s.
 \end{equation}
-Fintanto che l'angolo di inclinazione verifica tale condizione, il corpo permane in quiete; se l'inclinazione supera il valore critico ($\tan\theta > \mu_s$), l'aderenza statica cede e il corpo si pone in moto accelerato di discesa.
+Possiamo allora misurare $\mu_s$ inclinando lentamente il piano. Se $\theta_c$ è l'angolo limite al quale il blocco riesce ancora a restare fermo, abbiamo $\mu_s=\tan\theta_c$. Superato quell'angolo, il blocco comincia a scivolare.
 
 \subsection{Regime di attrito dinamico}
-Nel momento in cui tra il corpo e la superficie si instaura un moto relativo di scivolamento con velocità tangenziale relativa $\vec{v}$, l'interazione tangenziale passa al regime di attrito dinamico. A differenza del caso statico, l'intensità della forza è descritta da una relazione scalare deterministica:
+Quando il blocco scivola, indichiamo con $\vec v$ la sua velocità rispetto al piano. Nel modello dell'attrito dinamico possiamo ora scrivere un'uguaglianza per il modulo della forza
 \begin{equation}
 F_A = \mu_d N,
 \end{equation}
@@ -163,13 +160,11 @@ e la direzione vettoriale della forza è costantemente opposta al vettore veloci
 \end{equation}
 I coefficienti $\mu_d$ e $\mu_s$ sono adimensionali e vanno determinati sperimentalmente. In molte coppie di materiali si osserva $\mu_d\le\mu_s$, ma non esiste un limite superiore universale pari a uno o a due. Il modello a coefficienti costanti descrive soltanto un intervallo di condizioni sperimentali.
 
-\emph{Osservazione sui limiti del modello elementare:} Nella modellizzazione di Coulomb-Amontons qui trattata, la forza di attrito risulta del tutto indipendente dall'estensione nominale dell'area di contatto. Tale indipendenza è una prima approssimazione sperimentale; per superfici estese ad elevata deformabilità viscoelastica (come i battistrada degli pneumatici racing), l'area e la temperatura di lavoro modificano sensibilmente l'aderenza effettiva.
+Nelle formule che abbiamo scritto, dove compare l'area della superficie d'appoggio? A parità di normale e di coefficiente, il modello prevede la stessa forza di attrito dinamico e la stessa soglia statica qualunque sia l'area nominale di contatto. Potremmo allora montare su una vettura di Formula~1 pneumatici strettissimi e contare sulla stessa aderenza? Nel caso della gomma intervengono, fra l'altro, le deformazioni del battistrada e la temperatura. Cambiando pneumatico non è affatto scontato che si possa tenere fisso lo stesso coefficiente.
 
 \section{Dinamica nei riferimenti non inerziali}
 
-La forma $\sum\vec F_{\mathrm{reali}}=m\vec a$ si applica direttamente in un riferimento inerziale. In un riferimento accelerato si deve distinguere l'accelerazione relativa da quella misurata in un riferimento inerziale; la reciprocità delle forze di interazione tra corpi resta una proprietà delle interazioni reali.
-
-Qualora risulti conveniente descrivere il moto rispetto a un sistema non inerziale solidale a una terna di assi $x'y'$, occorre integrare l'equazione di Newton associando alle \emph{forze reali} (originate da mutue interazioni fisiche) le cosiddette \textbf{forze fittizie, apparenti o d'inerzia}.
+Torniamo al tavolo liscio sul carrello del capitolo~\ref{c09}. Chi sta a terra misura un'accelerazione nulla dell'oggetto. Chi viaggia sul carrello misura $-A$ lungo $x$. Come scriviamo il secondo principio se ci fa comodo usare proprio quest'ultima accelerazione?
 
 
 \bookfigure{
@@ -177,7 +172,13 @@ Qualora risulti conveniente descrivere il moto rispetto a un sistema non inerzia
 }{In un riferimento in pura traslazione accelerata la forza apparente è opposta all’accelerazione dell’origine.\label{c12:fig-traslazione}}
 
 \subsection{Forza d'inerzia da traslazione accelerata}
-Sia dato un sistema di riferimento non inerziale in pura traslazione, con assi che non ruotano, avente accelerazione $\vec A$ dell'origine rispetto a una terna inerziale fissa. Su un punto materiale di massa $m$, l'effetto cinematico del trascinamento del riferimento si traduce nell'aggiunta della forza d'inerzia di traslazione:
+Consideriamo un riferimento che trasla senza ruotare, con accelerazione $\vec A$ rispetto a un riferimento inerziale. Dalla cinematica relativa sappiamo che $\vec a=\vec A+\vec a_{\text{rel}}$. Scriviamo il secondo principio nel riferimento inerziale e isoliamo il termine che ci interessa,
+\[
+  \sum\vec F_{\text{reali}}=m(\vec A+\vec a_{\text{rel}})
+  \quad\Longrightarrow\quad
+  \sum\vec F_{\text{reali}}-m\vec A=m\vec a_{\text{rel}}.
+\]
+Il termine che abbiamo portato a sinistra ha le dimensioni di una forza. Lo chiamiamo \textbf{forza apparente, fittizia o d'inerzia} di traslazione
 \begin{equation}
 \vec{F}_I = -m \vec A.
 \end{equation}
@@ -185,48 +186,52 @@ Nel sistema accelerato, la seconda legge della dinamica assume dunque la forma:
 \begin{equation}
 \sum \vec{F}_{\text{reali}} + \vec{F}_I = m \vec{a}_{\text{rel}},
 \end{equation}
-essendo $\vec{a}_{\text{rel}}$ l'accelerazione misurata dall'osservatore non inerziale.
+dove $\vec a_{\text{rel}}$ è l'accelerazione misurata nel riferimento mobile. Sul carrello, per esempio, la risultante delle forze reali è nulla e ritroviamo $a_{\text{rel},x}=-A$. A quale altro corpo dovremmo applicare la reazione a $\vec F_I$? A nessuno. Quel termine nasce dal cambio di riferimento. Per le interazioni fra corpi continua a valere il terzo principio.
 
 \subsection{Forza centrifuga nei sistemi rotanti}
-Per un sistema di riferimento rotante con velocità angolare costante $\vec{\omega} = \omega \hat{k}$ attorno a un asse prefissato, un punto materiale individuato dal raggio vettore $\vec r$, con $\vec r_\perp$ sua componente perpendicolare all'asse di rotazione, risente di una forza apparente che tende ad allontanarlo dal centro di rotazione: la \textbf{forza centrifuga}:
+Consideriamo un punto fermo rispetto a una piattaforma che ruota con velocità angolare costante $\vec\omega$ attorno a un asse fisso. Da terra gli attribuiamo un'accelerazione centripeta di modulo $\omega^2 r_\perp$, dove $r_\perp$ è la distanza dall'asse. La risultante delle forze reali è quindi diretta verso l'asse. Sulla piattaforma vediamo il punto fermo. Per scriverne l'equilibrio occorre aggiungere la \textbf{forza centrifuga}, diretta verso l'esterno,
 \begin{equation}
-\vec{F}_{\mathrm{cf}}=-m\vec\omega\times(\vec\omega\times\vec r)=m\omega^2\vec r_{\perp}.
+\vec{F}_{\mathrm{cf}}=m\omega^2\vec r_{\perp}.
 \end{equation}
-In generale, per corpi in moto relativo all'interno del telaio rotante con velocità $\vec{v}_{\text{rel}}$, interviene altresì la forza di Coriolis ($\vec{F}_{\text{Cor}} = -2m \vec{\omega} \times \vec{v}_{\text{rel}}$), che si annulla se il punto è fermo nel riferimento rotante. Per una velocità angolare variabile compare inoltre il termine di Eulero $-m\dot{\vec\omega}\times\vec r$; qui si considera $\vec\omega$ costante.
+Qui $\vec r_\perp$ va dall'asse al punto. Abbiamo potuto limitarci alla forza centrifuga perché la rotazione è uniforme e il punto è fermo rispetto alla piattaforma.
+
+\paragraph{Approfondimento sul moto relativo in un riferimento rotante.}
+Se scegliamo l'origine fissa sull'asse e indichiamo con $\vec r$ la posizione del punto, la forma vettoriale generale della forza centrifuga è $-m\vec\omega\times(\vec\omega\times\vec r)$. Per un punto che si muove sulla piattaforma con velocità $\vec v_{\text{rel}}$ dobbiamo considerare anche la forza di Coriolis $\vec F_{\text{Cor}}=-2m\vec\omega\times\vec v_{\text{rel}}$. Questa forza, per esempio, è presente anche per uno spostamento radiale con velocità relativa non nulla. Se varia la velocità angolare compare inoltre il termine di Eulero $-m\dot{\vec\omega}\times\vec r$.
 
 \section{Dinamica dei sistemi e centro di massa}
 
-\subsection{Definizione per un sistema discreto di punti}
-Un sistema meccanico generale è costituito da un insieme finito o infinito di sottoinsiemi materiali o particelle di massa $m_i$ collocate nelle posizioni $\vec{r}_i$ rispetto a una prefissata origine di assi cartesiani.
+Pensiamo a un tuffatore. Una volta staccatosi dal trampolino si raccoglie, ruota, si distende. A quale punto del tuffatore dovremmo attribuire l'accelerazione $\vec g$? La testa e i piedi possono avere accelerazioni molto diverse fra loro. Cerchiamo se c'è un punto di cui possiamo seguire il moto senza dover descrivere tutti questi movimenti.
 
-Definiamo massa totale del sistema la somma:
-\begin{equation}
-m_{\text{tot}} = \sum_{i=1}^{n} m_i.
-\end{equation}
-Il \textbf{Centro di Massa} (CM) del sistema è il punto geometrico la cui coordinata vettoriale $\vec{r}_{\text{CM}}$ verifica la relazione baricentrica pesata:
-\begin{equation}
-m_{\text{tot}} \vec{r}_{\text{CM}} \equiv \sum_{i=1}^{n} m_i \vec{r}_i \implies \vec{r}_{\text{CM}} = \frac{1}{m_{\text{tot}}} \sum_{i=1}^{n} m_i \vec{r}_i.
-\end{equation}
+\subsection{Come scegliamo il sistema}
+Siamo noi a decidere che cosa includere nel \textbf{sistema meccanico} che studiamo. Possiamo scegliere come sistema un'automobile intera oppure, se ci interessa il motore, il solo motore. La forza che il telaio esercita sul motore è interna al sistema nel primo caso ed esterna nel secondo. Una volta fatta la scelta possiamo pensare a ogni corpo del sistema come a un insieme di punti materiali. Cominciamo con due.
 
 \begin{esempioteoria}{Dove si trova il centro di massa?}
-Poniamo una massa $m_1$ nell'origine degli assi ($x_1 = 0$) e una seconda massa $m_2$ a distanza $D$ lungo l'asse delle ascisse ($x_2 = D$). La coordinata del centro di massa risulta:
+Poniamo una massa $m_1$ nell'origine dell'asse $x$ e una massa $m_2$ in $x=D$. Se le masse sono uguali ci aspettiamo di trovare il centro di massa a metà strada. Se aumentiamo $m_1$ vorremmo che si avvicinasse all'origine. Definiamo allora la coordinata del \textbf{centro di massa} (CM) come la media delle due coordinate pesata con le rispettive masse,
 \begin{equation}
 X_{\text{CM}} = \frac{m_1 \cdot 0 + m_2 \cdot D}{m_1 + m_2} = \frac{m_2}{m_1 + m_2} D.
 \end{equation}
-\begin{itemize}
-    \item Se le masse sono identiche ($m_1 = m_2 = m$), $X_{\text{CM}} = \frac{m}{2m} D = \frac{D}{2}$ (il CM è esattamente a metà);
-    \item Se $m_1 \gg m_2$, $X_{\text{CM}} \to 0$ (il CM collassa in prossimità della massa maggiore);
-    \item Se $m_2 \gg m_1$, $X_{\text{CM}} \to D$.
-\end{itemize}
-
+Per $m_1=m_2$ ritroviamo $X_{\text{CM}}=D/2$. Se $m_1$ è molto maggiore di $m_2$, la frazione che moltiplica $D$ è prossima a zero. Se invece $m_2$ è molto maggiore di $m_1$, quella frazione è prossima a uno e il centro di massa è vicino a $D$.
 
 \bookfigure{
 \input{figures/ch12_fig04}
 }{Il centro di massa di due punti giace sul segmento che li unisce ed è più vicino alla massa maggiore.\label{c12:fig-cmdue}}
 \end{esempioteoria}
 
+È necessario che nel centro di massa ci sia della materia? Pensiamo a uno pneumatico omogeneo. Il suo centro di massa sta nel centro della ruota e lì non c'è nemmeno un pezzetto di gomma.
+
+\subsection{Dal sistema di due punti a un sistema di molti punti}
+Per $n$ punti di masse $m_i$ e posizioni $\vec r_i$ estendiamo la stessa media a tutte e tre le coordinate. Indicando con $m_{\text{tot}}$ la massa totale,
+\begin{equation}
+m_{\text{tot}} = \sum_{i=1}^{n} m_i,
+\end{equation}
+otteniamo
+\begin{equation}
+m_{\text{tot}} \vec{r}_{\text{CM}} \equiv \sum_{i=1}^{n} m_i \vec{r}_i \implies \vec{r}_{\text{CM}} = \frac{1}{m_{\text{tot}}} \sum_{i=1}^{n} m_i \vec{r}_i.
+\end{equation}
+Perché scegliere proprio le masse come pesi di questa media? Proviamo a calcolare l'accelerazione del punto che abbiamo appena definito.
+
 \subsection{Prima equazione cardinale della dinamica}
-Derivando nel tempo la definizione di $\vec{r}_{\text{CM}}$ per masse a composizione invariante nel tempo ($m_i = \text{costante}$):
+Manteniamo fisse le masse $m_i$ e deriviamo rispetto al tempo la definizione di $\vec r_{\text{CM}}$. Otteniamo
 \begin{equation}
 m_{\text{tot}} \frac{d\vec{r}_{\text{CM}}}{dt} = \sum_{i=1}^{n} m_i \frac{d\vec{r}_i}{dt} \implies m_{\text{tot}} \vec{v}_{\text{CM}} = \sum_{i=1}^{n} m_i \vec{v}_i.
 \end{equation}
@@ -239,19 +244,15 @@ Per il secondo principio di Newton applicato a ciascun punto materiale, il termi
 \begin{equation}
 m_{\text{tot}} \vec{a}_{\text{CM}} = \sum_{i=1}^{n} \vec{F}_{ri} = \sum \vec{F}_{\text{tutte}}.
 \end{equation}
-Le forze agenti sulle particelle del sistema possono essere partizionate in:
-\begin{enumerate}
-    \item \textbf{Forze interne} ($\vec{F}_{\text{int}}$): forze di mutua interazione scambiate fra coppie di punti appartenenti entrambi al sistema. In base al terzo principio di Newton, ad ogni azione interna $\vec{F}_{i \to j}$ corrisponde una reazione opposta $\vec{F}_{j \to i} = -\vec{F}_{i \to j}$, cosicché:
-    \begin{equation}
+Nel sommare le forze torna utile la scelta del sistema. Quando consideriamo il motore da solo, la forza che il telaio esercita sul motore è una \textbf{forza esterna}. Se includiamo anche il telaio, nella somma compare pure la forza che il motore esercita sul telaio. Ora abbiamo due \textbf{forze interne} che, per il terzo principio, sono uguali e opposte. Lo stesso vale per ogni coppia di punti $i,j$ del sistema, poiché $\vec F_{i\to j}=-\vec F_{j\to i}$. Pertanto
+\begin{equation}
     \sum \vec{F}_{\text{interne}} = \vec{0}.
-    \end{equation}
-    \item \textbf{Forze esterne} ($\vec{F}_{\text{ext}}$): forze scambiate tra elementi costitutivi del sistema e corpi esterni.
-\end{enumerate}
-Ne discende direttamente la \textbf{prima equazione cardinale della dinamica}:
+\end{equation}
+Resta soltanto la risultante delle forze esterne. Otteniamo così la \textbf{prima equazione cardinale della dinamica}
 \begin{equation}
 \vec{F}_{r,\text{ext}} = m_{\text{tot}} \vec{a}_{\text{CM}}.
 \end{equation}
-Il centro di massa di un sistema si muove come se fosse un singolo punto materiale in cui è concentrata l'intera massa del sistema e su cui agisce esclusivamente la risultante delle forze esterne applicate.
+Il centro di massa si muove come un punto materiale di massa $m_{\text{tot}}$ sul quale agisce la risultante delle forze esterne. Torniamo al tuffatore in volo. Trascurando la resistenza dell'aria e assumendo uniforme il campo di gravità, la forza esterna è $m_{\text{tot}}\vec g$. Dunque $\vec a_{\text{CM}}=\vec g$. Se al distacco c'è una componente orizzontale della velocità del centro di massa, questo descrive una parabola, comunque il tuffatore si raccolga o si distenda.
 
 
 \bookfigure{
@@ -299,13 +300,13 @@ In ogni caso $M=\int dm$. Per densità non uniforme, $\rho$, $\sigma$ o $\lambda
 \paragraph{Traccia del problema.}
 Si determini la posizione del centro di massa di una barra sottile e omogenea di massa totale $M$ e raggio $R$, conformata a semianello circolare giacente nel semipiano superiore $y \ge 0$ con centro nell'origine $O(0,0)$ del piano cartesiano $xy$.
 
-
+Prima di impostare l'integrale proviamo a stabilire quale delle due coordinate conosciamo già e fra quali valori deve cadere l'altra.
 \bookfigure{
 \input{figures/ch12_fig07}
 }{Il centro di massa di un filo semicircolare omogeneo si trova sull’asse di simmetria, nello spazio interno all’arco.\label{c12:fig-semianello}}
 
 \subsection{Simmetria e densità lineare}
-Dalla perfetta simmetria speculare della distribuzione rispetto all'asse delle ordinate $y$, segue immediatamente:
+Per ogni trattino d'arco a destra dell'asse $y$ ne troviamo a sinistra uno di uguale massa, con la stessa ordinata e ascissa opposta. I contributi all'ascissa del centro di massa si cancellano a coppie. Le ordinate, invece, sono comprese fra $0$ e $R$ e la loro media deve cadere strettamente fra questi estremi. In particolare
 \begin{equation}
 X_{\text{CM}} = 0.
 \end{equation}
@@ -353,4 +354,4 @@ Il Centro di Massa del semianello si colloca dunque nel punto geometrico:
 \begin{equation}
 \vec{r}_{\text{CM}} = \left(0, \, \frac{2}{\pi}R\right) \approx (0, \, 0{,}637 R).
 \end{equation}
-\emph{Osservazione geometrica:} Si noti che il punto $\vec{r}_{\text{CM}}$ giace nello spazio vuoto interno alla curva, non appartenendo fisicamente ad alcun punto materiale della sbarra; il centro di massa è a tutti gli effetti un baricentro geometrico pesato.
+Come previsto, la quota è compresa fra $0$ e $R$. Sull'asse $y$ la sbarra passa soltanto alla quota $R$. Anche qui, come per lo pneumatico, nel centro di massa non c'è materiale.

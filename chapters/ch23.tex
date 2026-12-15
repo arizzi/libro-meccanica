@@ -12,12 +12,16 @@
 Una fune flessibile, inestensibile e di massa trascurabile scorre con
 rapidità costante su una carrucola bloccata. La fune resta tesa e il
 coefficiente di attrito dinamico $\mu_d$ è uniforme lungo il contatto.
-Sul lato che resiste allo scorrimento la tensione è $T_0>0$.
-Si vuole determinare la tensione all'altro capo quando l'angolo
-d'avvolgimento è $\Theta$.
+In un punto del contatto la tensione vale $T$. Di quanto aumenta se
+ci spostiamo nel verso dello scorrimento di un piccolo angolo
+$\Delta\theta$? Cerchiamo $\Delta T$ in funzione di $T$, $\mu_d$ e
+$\Delta\theta$.
 
 \subsection{Forze su un piccolo arco}
-Consideriamo un elemento che sottende l'angolo $\Delta\theta$.
+Prima di elencare le forze, scegliamo il sistema su cui scrivere le
+equazioni. Se prendiamo tutta la fune, le due tensioni che ci interessano
+sono forze interne. Per farle comparire entrambe nel bilancio, isoliamo
+proprio il tratto di fune compreso fra i due punti.
 Orientiamo $x$ lungo la tangente nel punto medio, nel verso in cui
 scorre la fune, e $y$ lungo la normale uscente. Le tensioni $T$ e
 $T+\Delta T$ tirano l'elemento lungo le due tangenti alle estremità.
@@ -56,17 +60,26 @@ I termini del primo ordine danno
  F_A\simeq\Delta T,\qquad
  \Delta T\simeq\mu_d T\Delta\theta.
 \]
-Nel limite differenziale,
+
+\subsection{Avvolgimento finito}
+Passiamo ora alla situazione disegnata a sinistra nella figura.
+Un carico scende a velocità costante. Tratteniamo l'altro capo della
+fune con una forza $T_0$ e vogliamo conoscere la tensione $T_1$ che
+sostiene il carico. La fune avvolge la carrucola per un quarto di giro.
+
+Non cediamo alla tentazione di sostituire $\pi/2$ a $\Delta\theta$ nella
+formula appena trovata. Abbiamo usato il fatto che l'angolo è piccolo.
+Inoltre, alla fine di un primo archetto la tensione è già cambiata.
+Per calcolare l'aumento sul successivo dobbiamo partire da questa
+nuova tensione. Scriviamo dunque la relazione nel limite differenziale.
 \begin{equation}
  \frac{dT}{T}=\mu_d\,d\theta.
  \label{c23:capstan-differential}
 \end{equation}
 
-\subsection{Avvolgimento finito}
-Lungo l'intero contatto $T$ varia da punto a punto. Perciò suddividiamo
-l'arco in elementi infinitesimi e integriamo
-la~\eqref{c23:capstan-differential}, con $\theta$ crescente nel verso
-di scorrimento,
+Integriamo la~\eqref{c23:capstan-differential} per un angolo di
+avvolgimento qualsiasi $\Theta$, con $\theta$ crescente nel verso
+di scorrimento.
 \begin{equation}
  \int_{T_0}^{T_1}\frac{du}{u}=\mu_d\int_0^\Theta d\theta
  \quad\Longrightarrow\quad
@@ -97,16 +110,26 @@ e $B$, poi fra $B$ e $C$. Le masse $m_A$ e $m_C$ sono assegnate. Si cerca
 quale massa intermedia massimizzi la velocità di $C$ immediatamente
 dopo il secondo urto.
 
+Prima dei conti, proviamo a capire perché ci aspettiamo un massimo.
+Se $B$ ha una massa molto grande, $A$ le rimbalza contro e $B$ si
+mette appena in moto. Difficilmente potrà comunicare una grande velocità
+a $C$. Prendiamo allora $B$ molto leggera. Questa volta parte più veloce
+di $A$, ma porta con sé pochissima quantità di moto e rimbalza a sua volta
+contro $C$. In entrambi i casi la velocità di $C$ sarà piccola.
+Conviene cercare una massa fra questi due estremi.
+
 \bookfigure{%
 \input{figures/ch23_fig02}}%
 {La velocità acquistata da $B$ nel primo urto è il dato iniziale per
 il secondo. In ogni fase sono indicate le sfere che servono al calcolo.}
 
 \subsection{Velocità dopo ciascun urto}
-Per un urto elastico unidimensionale con il secondo corpo inizialmente
-fermo, la quantità di moto e l'energia cinetica della coppia si
-conservano. Con $u>0$ velocità iniziale del primo corpo, il sistema
-lineare del capitolo~\ref{c19} è
+Completiamo il calcolo lasciato per esercizio alla fine del
+capitolo~\ref{c19}. Ci servirà due volte. In ogni urto l'impulso esterno
+lungo la guida è nullo e l'urto è elastico. Perciò si conservano sia la
+quantità di moto lungo la guida sia l'energia cinetica della coppia.
+Con $u>0$ velocità iniziale del primo corpo e il secondo inizialmente
+fermo, il sistema~\eqref{c19:linear-system} diventa
 \[
  m_1u=m_1v_1+m_2v_2,\qquad v_2-v_1=u.
 \]
@@ -132,9 +155,8 @@ La guida liscia conserva $v_{B1}$ fino all'incontro con $C$. Il valore
 $v_{C2}$ riguarda l'istante subito dopo quel contatto.
 
 \subsection{Scelta della massa intermedia}
-Se $m_B$ è molto grande, la prima collisione le comunica poca velocità.
-Se $m_B$ è molto piccola, trasferisce poca quantità di moto a $C$.
-In entrambi i limiti $v_{C2}$ tende a zero. Per trovare il massimo,
+Come previsto, la~\eqref{c23:relay-speed} tende a zero sia per $m_B\to0^+$
+sia per $m_B\to\infty$. Per trovare il massimo,
 poniamo $D(m_B)=(m_A+m_B)(m_B+m_C)$ e deriviamo,
 \begin{align}
  \frac{dv_{C2}}{dm_B}
@@ -160,15 +182,23 @@ Un'asta sottile, rigida e omogenea di massa $m$ e lunghezza $L$ è
 collegata all'estremità $O$ a uno snodo fisso ideale che può esercitare
 una forza. L'asta è rivolta verso il basso e ruota a velocità angolare
 costante $\omega$ attorno alla verticale per $O$, mantenendo un angolo
-$\beta$ con la verticale discendente. Si cercano la relazione fra
-$\omega$ e $\beta$ e la retta d'azione della forza centrifuga risultante.
+$\beta$ con la verticale discendente. Si cerca la relazione fra
+$\omega$ e $\beta$.
 
-\subsection{Forze nel riferimento che ruota con l'asta}
-Nel riferimento solidale alla rotazione l'asta rimane ferma. Lavoriamo
-nel suo piano, con $y$ verticale verso l'alto e $r$ radialmente verso
-l'esterno. Il perno è fermo, $\omega$ è costante e la velocità relativa
-di ogni punto è nulla, quindi la sola forza apparente è quella
-centrifuga. Le forze reali sono la reazione $\vec R$ del perno e il peso.
+\subsection{Scelta del riferimento}
+Dal laboratorio vediamo l'asta descrivere un cono e ogni suo punto
+percorrere una circonferenza di raggio diverso. Da dove ci converrebbe
+osservare il moto? Immaginiamo di girare attorno alla verticale per $O$
+alla stessa velocità angolare dell'asta. La vediamo sempre nello stesso
+piano verticale e in quel piano la vediamo ferma. Abbiamo ridotto un
+problema di dinamica in tre dimensioni a un problema di statica nel piano.
+
+Il riferimento scelto è però non inerziale. Prima di imporre l'equilibrio
+dobbiamo aggiungere le forze apparenti. Il perno è fermo, $\omega$ è
+costante e la velocità relativa di ogni punto è nulla, quindi rimane
+soltanto la forza centrifuga. Scegliamo $y$ verticale verso l'alto e $r$
+radialmente verso l'esterno. Le forze reali sono la reazione $\vec R$ del
+perno e il peso.
 Il campo gravitazionale uniforme equivale a una forza $m\vec g$
 applicata al centro di massa, a distanza $L/2$ dal perno.
 
@@ -192,7 +222,12 @@ Integrando su tutti gli elementi otteniamo la risultante
  =\omega^2m\frac L2\sin\beta=\omega^2m r_{\mathrm{CM}}.
  \label{c23:centrifugal-resultant}
 \end{equation}
-Usando componenti con segno, il bilancio delle forze dà $R_y=mg$ e
+Abbiamo ottenuto esattamente il valore che avremmo trovato concentrando
+tutta la massa nel punto medio dell'asta. Possiamo dunque disegnare la
+forza centrifuga in quel punto, come abbiamo fatto per il peso?
+Per decidere dove disegnarla dobbiamo ancora calcolare il momento.
+
+Intanto il bilancio delle forze dà $R_y=mg$ e
 $R_r=-F_c$. Nel laboratorio è proprio la componente radiale della
 reazione a fornire l'accelerazione centripeta al centro di massa.
 
@@ -223,28 +258,41 @@ Per un cono con $\beta>0$ si ricava invece
 \end{equation}
 Alla soglia il ramo inclinato incontra la configurazione verticale.
 Per grandi $|\omega|$, l'angolo si avvicina a $90^\circ$.
-Queste conclusioni riguardano le configurazioni a inclinazione
-costante. Dicono quale configurazione può esistere per una $\omega$
-assegnata.
+Abbiamo individuato le configurazioni a inclinazione costante.
+Per sapere se siano stabili dovremmo studiare il moto in seguito a
+una piccola perturbazione.
 
 \Needspace{.55\textheight}
 \subsection{Punto di applicazione equivalente}
-Cerchiamo l'intersezione fra l'asta e la retta d'azione di una forza
-orizzontale di modulo $F_c$ che produca lo stesso momento della
-distribuzione. Se $x_c$ è la distanza dal perno, deve valere
-$x_c\cos\beta\,F_c=\tau_c$. Sul ramo inclinato, usando
-le~\eqref{c23:centrifugal-resultant} e~\eqref{c23:centrifugal-torque},
+Torniamo al dubbio sul punto medio. Mettiamo la forza orizzontale $F_c$
+a una distanza ancora incognita $x_c$ dal perno, misurata lungo l'asta.
+Il suo braccio è $x_c\cos\beta$. Per avere lo stesso equilibrio sul ramo
+inclinato, il suo momento deve bilanciare quello del peso.
+\[
+ x_c\cos\beta\,\omega^2m\frac L2\sin\beta
+ =mg\frac L2\sin\beta
+ \quad\Longrightarrow\quad
+ x_c\omega^2\cos\beta=g.
+\]
+Conosciamo già $\cos\beta$ dalla~\eqref{c23:inclination}. Sostituendo
+troviamo
 \begin{equation}
- x_c=\frac{\int_0^L x\,dF_c}{\int_0^L dF_c}
- =\frac{\int_0^L x^2\,dx}{\int_0^L x\,dx}
- =\boxed{\frac{2L}{3}}.
+ x_c\omega^2\frac{3g}{2\omega^2L}=g
+ \quad\Longrightarrow\quad \boxed{x_c=\frac{2L}{3}}.
  \label{c23:centrifugal-center}
 \end{equation}
-Lo stesso risultato si ritrova usando l'equilibrio dei momenti,
-$x_c\omega^2\cos\beta=g$, e la~\eqref{c23:inclination}.
-La media pesata mostra direttamente che $x_c$ dipende dalla distribuzione
-della forza lungo l'asta. Gli elementi più lontani dall'asse ricevono
-una forza maggiore e spostano la retta d'azione verso l'estremità.
+Se avessimo disegnato la forza nel punto medio, avremmo trovato la
+risultante giusta e un momento troppo piccolo. Per capire perché la
+retta d'azione passa più in basso, rileggiamo il risultato come una media
+pesata. Dalla condizione $x_c\cos\beta\,F_c=\tau_c$ segue
+\[
+ x_c=\frac{\int_0^L x\,dF_c}{\int_0^L dF_c}
+ =\frac{\int_0^L x^2\,dx}{\int_0^L x\,dx}
+ =\frac{2L}{3}.
+\]
+Due tratti di uguale lunghezza hanno lo stesso peso, ma quello più
+lontano dall'asse riceve una forza centrifuga maggiore e conta di più
+in questa media.
 
 \bookfigure{%
 \input{figures/ch23_fig04}}%
